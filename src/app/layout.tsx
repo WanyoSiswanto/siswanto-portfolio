@@ -1,34 +1,68 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque, Source_Serif_4 } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import {
+  Playfair_Display,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 
-const bricolageGrotesque = Bricolage_Grotesque({
+const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
-  axes: ["opsz", "wdth"],
-  variable: "--font-bricolage",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
-const sourceSerif4 = Source_Serif_4({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-source-serif",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Siswanto, Validation & Qualification Specialist",
+  title: "Siswanto — Validation & Qualification Specialist",
   description:
-    "Dua belas tahun pengalaman validasi farmasi GMP, kualifikasi peralatan, sterilisasi, HVAC, CSV, dan pengolahan data SQL di Bandung Barat.",
+    "Portofolio profesional Siswanto, Validation & Qualification Specialist dengan 12+ tahun pengalaman manufaktur farmasi CPOB/GMP (IQ/OQ/PQ, Sterilisasi, Media Fill, HVAC Cleanroom, Kalibrasi, CSV) serta pengolahan data SQL, Python, dan Microsoft Excel. Berdomisili di Cisarua, Kabupaten Bandung Barat.",
+  keywords: [
+    "Siswanto",
+    "Validation Specialist",
+    "Qualification Specialist",
+    "GMP",
+    "CPOB",
+    "IQ OQ PQ",
+    "HVAC Cleanroom",
+    "Sterilization Validation",
+    "Media Fill",
+    "CSV",
+    "GAMP 5",
+    "21 CFR Part 11",
+    "SQL",
+    "Python",
+    "Bandung Barat",
+  ],
   authors: [{ name: "Siswanto" }],
   openGraph: {
-    title: "Siswanto, Validation & Qualification Specialist",
+    title: "Siswanto — Validation & Qualification Specialist",
     description:
-      "Portofolio profesional Siswanto di bidang validasi farmasi GMP, kualifikasi peralatan, sterilisasi, CSV, dan pengolahan data SQL.",
+      "12+ tahun pengalaman validasi & kualifikasi farmasi GMP/CPOB, dipadukan dengan rekayasa sistem dan pengolahan data SQL, Python, dan Excel.",
     type: "website",
     locale: "id_ID",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#F5F3EF",
 };
 
 export default function RootLayout({
@@ -39,9 +73,9 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${bricolageGrotesque.variable} ${sourceSerif4.variable} h-full antialiased`}
+      className={`${playfairDisplay.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
-      <body className="min-h-full bg-[var(--color-paper)] text-[var(--color-ink-2)]">
+      <body className="min-h-screen bg-[#F5F3EF] text-[#181D24] font-sans antialiased selection:bg-[#E9ECFA] selection:text-[#181D24]">
         {children}
       </body>
     </html>

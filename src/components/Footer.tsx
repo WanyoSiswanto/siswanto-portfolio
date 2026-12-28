@@ -1,9 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import {
+  ArrowRight,
+  ArrowUp,
+  Check,
+  Copy,
+  FileDown,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
-export function Footer() {
+export default function Footer() {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -12,127 +22,193 @@ export function Footer() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2400);
     } catch {
-      window.location.href = PROFILE.emailHref;
+      window.location.href = `mailto:${PROFILE.email}`;
     }
   };
 
   return (
-    <footer
-      id="kontak"
-      className="bg-[var(--color-paper-2)] text-[var(--color-ink)] border-t-4 border-[var(--color-ink)]"
-    >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12 pt-14 pb-12 sm:pt-20 sm:pb-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-[var(--color-rule-2)]">
-          <div className="lg:col-span-6">
-            <h2 className="editorial-display text-[clamp(2.35rem,4.5vw,3.6rem)] leading-[0.96]">
-              Diskusi validasi atau peluang kerja.
-            </h2>
-            <p className="mt-5 text-[17px] sm:text-[18px] leading-[1.6] text-[var(--color-ink-2)] max-w-[44ch]">
-              Hubungi saya melalui surat elektronik, telepon, WhatsApp, atau
-              LinkedIn untuk kebutuhan validasi farmasi, kualifikasi peralatan,
-              dan pengolahan data mutu.
-            </p>
-          </div>
+    <footer id="kontak" className="bg-[#F5F3EF] pt-20 pb-10 sm:pt-24">
+      <div className="editorial-container">
+        {/* Elevated Editorial Contact Card */}
+        <div className="relative overflow-hidden rounded-3xl border border-[#181D24]/[0.07] bg-white p-7 shadow-[0_14px_38px_-18px_rgba(24,29,36,0.10)] sm:p-11 lg:p-14">
+          {/* Subtle ambient lavender-blush wash in top-right corner */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,#E9ECFA_0%,transparent_70%)] opacity-80"
+          />
 
-          <dl className="lg:col-span-6 divide-y divide-[var(--color-rule)] border-t border-[var(--color-rule)] lg:border-t-0">
-            <div className="py-4 first:lg:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
-              <dt className="sm:col-span-4 editorial-ui text-sm text-[var(--color-muted)]">
-                Email
-              </dt>
-              <dd className="sm:col-span-8 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <a
-                  href={PROFILE.emailHref}
-                  className="editorial-ui text-base editorial-link"
-                >
-                  {PROFILE.email}
-                </a>
-                <button
-                  type="button"
-                  id="footer-copy-email"
-                  onClick={handleCopyEmail}
-                  className="editorial-ui text-sm text-[var(--color-muted)] hover:text-[var(--color-accent)] cursor-pointer transition-[color] duration-150"
-                >
-                  {copied ? "Tersalin" : "Salin alamat"}
-                </button>
-              </dd>
-            </div>
+          <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Invitation & Primary Actions */}
+            <div className="lg:col-span-6">
+              <p className="eyebrow-label">KONTAK</p>
+              <h2 className="font-editorial mt-3 text-[1.9rem] leading-[1.14] font-medium tracking-[-0.018em] text-[#181D24] sm:text-[2.45rem]">
+                Mari berdiskusi tentang validasi atau peluang kolaborasi.
+              </h2>
+              <p className="mt-4 max-w-md text-[15px] leading-[1.68] text-[#4E5563]">
+                Terbuka untuk diskusi seputar peran Validation &amp;
+                Qualification, pemenuhan CPOB/GMP, maupun kolaborasi proyek data
+                dan sistem pemantauan kalibrasi.
+              </p>
 
-            <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
-              <dt className="sm:col-span-4 editorial-ui text-sm text-[var(--color-muted)]">
-                Telepon dan WhatsApp
-              </dt>
-              <dd className="sm:col-span-8 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <a
-                  href={PROFILE.phoneHref}
-                  className="editorial-ui text-base editorial-link"
-                >
-                  {PROFILE.phoneRaw}
-                </a>
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <a
                   href={PROFILE.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  id="footer-cta-whatsapp"
-                  className="editorial-ui text-sm editorial-link"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#181D24] px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#2A313C]"
                 >
-                  Kirim WhatsApp
+                  <span>Kirim WhatsApp</span>
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </a>
-              </dd>
-            </div>
 
-            <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
-              <dt className="sm:col-span-4 editorial-ui text-sm text-[var(--color-muted)]">
-                LinkedIn
-              </dt>
-              <dd className="sm:col-span-8">
                 <a
-                  href={PROFILE.linkedinHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="editorial-ui text-base editorial-link"
+                  href={PROFILE.cvPath}
+                  download
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#181D24]/20 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#181D24] transition-colors hover:border-[#4F56B8] hover:text-[#4F56B8]"
                 >
-                  {PROFILE.linkedinDisplay}
+                  <FileDown className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <span>Unduh CV PDF</span>
                 </a>
-              </dd>
+              </div>
             </div>
 
-            <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
-              <dt className="sm:col-span-4 editorial-ui text-sm text-[var(--color-muted)]">
-                Domisili
-              </dt>
-              <dd className="sm:col-span-8 text-base text-[var(--color-ink)]">
-                {PROFILE.location}
-              </dd>
-            </div>
+            {/* Right Direct Contact Rows */}
+            <div className="lg:col-span-6">
+              <dl className="divide-y divide-[#181D24]/[0.08]">
+                {/* Email + 1-click Copy */}
+                <div className="flex flex-col justify-between gap-2 py-4 first:pt-0 sm:flex-row sm:items-center">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E9ECFA] text-[#4F56B8]">
+                      <Mail className="h-4 w-4" strokeWidth={1.7} />
+                    </span>
+                    <div>
+                      <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#747B8A]">
+                        Email
+                      </dt>
+                      <dd className="mt-0.5">
+                        <a
+                          href={`mailto:${PROFILE.email}`}
+                          className="text-[14.5px] font-medium text-[#181D24] transition-colors hover:text-[#4F56B8]"
+                        >
+                          {PROFILE.email}
+                        </a>
+                      </dd>
+                    </div>
+                  </div>
 
-            <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
-              <dt className="sm:col-span-4 editorial-ui text-sm text-[var(--color-muted)]">
-                Curriculum Vitae
-              </dt>
-              <dd className="sm:col-span-8">
-                <a
-                  href={PROFILE.cvHref}
-                  download="CV-Siswanto-Validation-Qualification.pdf"
-                  id="footer-cta-cv"
-                  className="editorial-ui text-base editorial-link"
-                >
-                  Unduh CV dalam format PDF
-                </a>
-              </dd>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#181D24]/15 bg-[#F5F3EF] px-3.5 py-1.5 text-xs font-medium text-[#181D24] transition-colors hover:border-[#4F56B8] hover:text-[#4F56B8]"
+                  >
+                    {copied ? (
+                      <>
+                        <Check
+                          className="h-3.5 w-3.5 text-[#22A06B]"
+                          strokeWidth={2}
+                        />
+                        <span>Tersalin</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        <span>Salin</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* Phone / WhatsApp */}
+                <div className="flex items-start gap-3 py-4">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E9ECFA] text-[#4F56B8]">
+                    <Phone className="h-4 w-4" strokeWidth={1.7} />
+                  </span>
+                  <div>
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#747B8A]">
+                      Telepon / WhatsApp
+                    </dt>
+                    <dd className="mt-0.5">
+                      <a
+                        href={PROFILE.phoneHref}
+                        className="text-[14.5px] font-medium text-[#181D24] transition-colors hover:text-[#4F56B8]"
+                      >
+                        {PROFILE.phone}
+                      </a>
+                    </dd>
+                  </div>
+                </div>
+
+                {/* LinkedIn */}
+                <div className="flex items-start gap-3 py-4">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E9ECFA] text-[#4F56B8]">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-4 w-4"
+                    >
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                      <rect width="4" height="12" x="2" y="9" />
+                      <circle cx="4" cy="4" r="2" />
+                    </svg>
+                  </span>
+                  <div>
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#747B8A]">
+                      LinkedIn
+                    </dt>
+                    <dd className="mt-0.5">
+                      <a
+                        href={PROFILE.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[14.5px] font-medium text-[#181D24] transition-colors hover:text-[#4F56B8]"
+                      >
+                        {PROFILE.linkedinLabel}
+                      </a>
+                    </dd>
+                  </div>
+                </div>
+
+                {/* Location */}
+                <div className="flex items-start gap-3 py-4 last:pb-0">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E9ECFA] text-[#4F56B8]">
+                    <MapPin className="h-4 w-4" strokeWidth={1.7} />
+                  </span>
+                  <div>
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#747B8A]">
+                      Lokasi
+                    </dt>
+                    <dd className="mt-0.5 text-[14.5px] font-medium text-[#181D24]">
+                      {PROFILE.location}
+                    </dd>
+                  </div>
+                </div>
+              </dl>
             </div>
-          </dl>
+          </div>
         </div>
 
-        <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="editorial-ui text-sm text-[var(--color-muted)]">
-            Siswanto, 2026.
-          </p>
+        {/* Minimal Footer Bottom Bar */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#181D24]/[0.08] pt-6 text-xs text-[#747B8A] sm:flex-row">
+          <div className="flex items-center gap-3">
+            <span className="font-editorial text-lg font-bold text-[#181D24]">
+              S<span className="text-[#666ED4]">.</span>
+            </span>
+            <span>
+              © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.title}
+            </span>
+          </div>
+
           <a
-            href="#top"
-            id="footer-back-to-top"
-            className="editorial-ui text-sm editorial-link"
+            href="#beranda"
+            className="inline-flex items-center gap-1.5 font-medium text-[#4E5563] transition-colors hover:text-[#181D24]"
           >
-            Kembali ke atas
+            <span>Kembali ke atas</span>
+            <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.75} />
           </a>
         </div>
       </div>

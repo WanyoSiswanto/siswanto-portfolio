@@ -1,91 +1,176 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ArrowRight, FileDown, Menu, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "@/data/portfolio";
 
-export function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+export default function Navbar() {
+  const [activeId, setActiveId] = useState<string>("beranda");
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const sectionIds = NAV_ITEMS.map((item) => item.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0 && visible[0].target.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0.1, 0.25, 0.5],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-[var(--color-paper)]/95 backdrop-blur-sm border-b border-[var(--color-rule)]">
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <div className="flex h-16 items-center justify-between gap-6">
-          <a
-            href="#top"
-            id="nav-brand-home"
-            aria-label="Siswanto, beranda"
-            className="editorial-display text-2xl leading-none tracking-[-0.02em] text-[var(--color-ink)] no-underline"
-          >
-            {PROFILE.name}
-          </a>
+    <header className="sticky top-0 z-40 border-b border-[#181D24]/[0.07] bg-[#F5F3EF]/85 backdrop-blur-md">
+      <div className="editorial-container flex h-[72px] items-center justify-between gap-4">
+        {/* Left: Editorial Monogram */}
+        <a
+          href="#beranda"
+          aria-label={`${PROFILE.name} — Beranda`}
+          className="font-editorial text-[26px] font-bold leading-none tracking-tight text-[#181D24] transition-opacity hover:opacity-80"
+        >
+          S<span className="text-[#666ED4]">.</span>
+        </a>
 
-          <nav
-            aria-label="Navigasi utama"
-            className="hidden md:flex items-center gap-7"
-          >
-            {NAV_ITEMS.map((item) => (
+        {/* Center: Desktop Uppercase Tracked Navigation */}
+        <nav
+          aria-label="Navigasi utama"
+          className="hidden items-center gap-7 md:flex lg:gap-9"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id;
+            return (
               <a
-                key={item.href}
+                key={item.id}
                 href={item.href}
-                id={`nav-link-${item.href.replace("#", "")}`}
-                className="editorial-ui text-[15px] text-[var(--color-ink-2)] no-underline hover:text-[var(--color-accent)] transition-[color] duration-150"
+                onClick={() => setActiveId(item.id)}
+                className={`relative py-1.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                  isActive
+                    ? "text-[#181D24]"
+                    : "text-[#4E5563] hover:text-[#181D24]"
+                }`}
               >
                 {item.label}
+                <span
+                  aria-hidden="true"
+                  className={`absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-[#666ED4] transition-transform duration-200 origin-left ${
+                    isActive ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
               </a>
-            ))}
-            <a
-              href={PROFILE.cvHref}
-              download="CV-Siswanto-Validation-Qualification.pdf"
-              id="nav-download-cv"
-              className="editorial-ui text-[15px] editorial-link"
-            >
-              Unduh CV
-            </a>
-          </nav>
+            );
+          })}
+        </nav>
 
-          <div className="flex md:hidden items-center gap-4">
-            <a
-              href={PROFILE.cvHref}
-              download="CV-Siswanto-Validation-Qualification.pdf"
-              id="nav-download-cv-mobile"
-              className="editorial-ui text-sm editorial-link whitespace-nowrap"
-            >
-              Unduh CV
-            </a>
-            <button
-              type="button"
-              id="nav-mobile-toggle"
-              aria-expanded={menuOpen}
-              aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
-              onClick={() => setMenuOpen((prev) => !prev)}
-              className="editorial-ui h-10 px-3 border border-[var(--color-ink)] bg-transparent text-sm text-[var(--color-ink)] cursor-pointer transition-[background-color,color] duration-150 hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)]"
-            >
-              {menuOpen ? "Tutup" : "Menu"}
-            </button>
-          </div>
+        {/* Right: Primary Dark Pill CTA (Desktop) */}
+        <div className="hidden items-center md:flex">
+          <a
+            href="#kontak"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#181D24] px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#2A313C]"
+          >
+            <span>Hubungi Saya</span>
+            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+          </a>
         </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation-drawer"
+          aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#181D24] transition-colors hover:bg-[#181D24]/[0.06] md:hidden"
+        >
+          {mobileOpen ? (
+            <X className="h-5 w-5" strokeWidth={1.75} />
+          ) : (
+            <Menu className="h-5 w-5" strokeWidth={1.75} />
+          )}
+        </button>
       </div>
 
-      {menuOpen ? (
-        <nav
-          aria-label="Navigasi seluler"
-          className="md:hidden border-t border-[var(--color-rule)] bg-[var(--color-paper)] px-5 py-3"
+      {/* Mobile Slide-Down Drawer */}
+      {mobileOpen && (
+        <div
+          id="mobile-navigation-drawer"
+          className="border-t border-[#181D24]/[0.08] bg-[#F5F3EF]/98 backdrop-blur-md md:hidden"
         >
-          <ul className="divide-y divide-[var(--color-rule)]">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
+          <div className="editorial-container flex flex-col gap-1 py-4">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
                 <a
+                  key={item.id}
                   href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="editorial-ui block py-3.5 text-base text-[var(--color-ink)] no-underline hover:text-[var(--color-accent)] transition-[color] duration-150"
+                  onClick={() => {
+                    setActiveId(item.id);
+                    setMobileOpen(false);
+                  }}
+                  className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
+                    isActive
+                      ? "bg-[#E9ECFA]/80 text-[#4F56B8]"
+                      : "text-[#181D24] hover:bg-[#181D24]/[0.04]"
+                  }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-[#666ED4]"
+                    />
+                  )}
                 </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ) : null}
+              );
+            })}
+
+            <div className="mt-3 grid grid-cols-1 gap-2.5 border-t border-[#181D24]/[0.08] pt-4 sm:grid-cols-2">
+              <a
+                href="#kontak"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#181D24] px-4 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#2A313C]"
+              >
+                <span>Hubungi Saya</span>
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+              </a>
+              <a
+                href={PROFILE.cvPath}
+                download
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#181D24]/20 bg-white px-4 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#181D24] transition-colors hover:border-[#4F56B8] hover:text-[#4F56B8]"
+              >
+                <FileDown className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <span>Unduh CV PDF</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

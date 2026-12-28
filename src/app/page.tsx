@@ -1,19 +1,21 @@
-import { AboutSection } from "@/components/AboutSection";
-import { ExpertiseSection } from "@/components/ExpertiseSection";
-import { Footer } from "@/components/Footer";
-import { Hero } from "@/components/Hero";
-import { Navbar } from "@/components/Navbar";
-import { SelectedWorks } from "@/components/SelectedWorks";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import SelectedWorks from "@/components/SelectedWorks";
+import AboutSection from "@/components/AboutSection";
+import CareerSection from "@/components/CareerSection";
+import ExpertiseSection from "@/components/ExpertiseSection";
+import Footer from "@/components/Footer";
 
-export default function HomePage() {
+export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--color-paper)]">
+    <div className="min-h-screen bg-[#F5F3EF] text-[#181D24]">
       <Navbar />
-      <main className="flex-1">
+      <main>
         <Hero />
-        <AboutSection />
-        <ExpertiseSection />
         <SelectedWorks />
+        <AboutSection />
+        <CareerSection />
+        <ExpertiseSection />
       </main>
       <Footer />
     </div>

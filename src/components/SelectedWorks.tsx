@@ -1,199 +1,300 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { WORK_ROWS, type WorkRow } from "@/data/portfolio";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ExternalLink,
+  Info,
+  X,
+} from "lucide-react";
+import {
+  PROFILE,
+  PROJECT_CATEGORIES,
+  PROJECTS,
+  type ProjectCategory,
+  type ProjectItem,
+} from "@/data/portfolio";
+import ProjectVisual from "@/components/ProjectVisual";
 
-export function SelectedWorks() {
-  const [selected, setSelected] = useState<WorkRow | null>(null);
+export default function SelectedWorks() {
+  const [activeCategory, setActiveCategory] =
+    useState<ProjectCategory>("Semua");
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
+    null
+  );
+
+  const filteredProjects =
+    activeCategory === "Semua"
+      ? PROJECTS
+      : PROJECTS.filter((project) => project.category === activeCategory);
 
   useEffect(() => {
-    if (!selected) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelected(null);
+    if (!selectedProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedProject(null);
+      }
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selected]);
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedProject]);
 
   return (
-    <section id="karya" className="bg-[var(--color-paper)] pb-16 sm:pb-22 lg:pb-28">
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <div className="rule-heavy pt-8 sm:pt-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-end mb-10 sm:mb-12">
-            <h2 className="lg:col-span-7 editorial-display text-[clamp(2.35rem,4.4vw,3.5rem)] leading-[0.98]">
-              Karya dan perjalanan karier
+    <section
+      id="proyek"
+      className="border-b border-[#181D24]/[0.06] bg-[#F8F7F4] py-20 sm:py-24"
+    >
+      <div className="editorial-container">
+        {/* Section Header Row */}
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="eyebrow-label">PORTOFOLIO &amp; STUDI KASUS</p>
+            <h2 className="font-editorial mt-2.5 text-[1.85rem] leading-[1.12] font-medium tracking-[-0.018em] text-[#181D24] sm:text-[2.45rem]">
+              Proyek &amp; Inisiatif Terpilih
             </h2>
-            <p className="lg:col-span-5 text-[17px] leading-[1.55] text-[var(--color-ink-2)]">
-              Pilih setiap baris untuk membaca rincian tanggung jawab, cakupan
-              pengujian, dan catatan teknisnya.
-            </p>
           </div>
 
-          {/* Desktop & Mobile Responsive Editorial Ruled Table */}
-          <div className="w-full">
-            <div className="hidden md:grid md:grid-cols-12 gap-6 pb-3.5 rule-table-head editorial-ui text-sm text-[var(--color-muted)]">
-              <div className="col-span-6 whitespace-nowrap">
-                Peran atau inisiatif
+          <a
+            href={PROFILE.cvPath}
+            download
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#4F56B8] transition-colors hover:text-[#181D24]"
+          >
+            <span>Unduh CV Lengkap</span>
+            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.85} />
+          </a>
+        </div>
+
+        {/* Interactive Category Filter Pills */}
+        <div
+          role="tablist"
+          aria-label="Filter kategori proyek"
+          className="mt-7 flex flex-wrap items-center gap-2"
+        >
+          {PROJECT_CATEGORIES.map((category) => {
+            const isActive = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveCategory(category)}
+                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
+                  isActive
+                    ? "bg-[#181D24] text-white shadow-xs"
+                    : "text-[#4E5563] hover:bg-[#181D24]/[0.06] hover:text-[#181D24]"
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 3-Column Visual Preview Grid */}
+        <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          {filteredProjects.map((project, index) => (
+            <motion.button
+              key={project.id}
+              type="button"
+              onClick={() => setSelectedProject(project)}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{
+                duration: 0.4,
+                delay: Math.min(index * 0.05, 0.25),
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[#181D24]/[0.07] bg-white text-left shadow-[0_2px_12px_-4px_rgba(24,29,36,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#181D24]/[0.14] hover:shadow-[0_14px_32px_-12px_rgba(24,29,36,0.12)]"
+            >
+              {/* Bespoke 16:10 Coded Preview */}
+              <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#181D24]/[0.06]">
+                <ProjectVisual type={project.visualType} />
               </div>
-              <div className="col-span-3 whitespace-nowrap">Bidang</div>
-              <div className="col-span-3 text-right whitespace-nowrap">
-                Periode
-              </div>
-            </div>
 
-            <div className="border-t-2 md:border-t-0 border-[var(--color-ink)] divide-y divide-[var(--color-rule)] border-b border-b-[var(--color-rule)]">
-              {WORK_ROWS.map((row) => (
-                <button
-                  key={row.id}
-                  id={`work-row-${row.id}`}
-                  type="button"
-                  onClick={() => setSelected(row)}
-                  className="group w-full text-left py-6 px-2 sm:px-3 -mx-2 sm:-mx-3 transition-[background-color] duration-150 hover:bg-[var(--color-paper-2)] cursor-pointer"
-                >
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-6 items-baseline">
-                    <div className="md:col-span-6">
-                      <span className="editorial-display block text-[1.5rem] sm:text-[1.8rem] leading-[1.06] group-hover:text-[var(--color-accent)] transition-[color] duration-150">
-                        {row.title}
-                      </span>
-                      <span className="mt-1 block text-[15px] text-[var(--color-ink-2)]">
-                        {row.role}
-                      </span>
-                    </div>
-
-                    <div className="md:col-span-3 editorial-ui text-[15px] text-[var(--color-muted)]">
-                      {row.field}
-                    </div>
-
-                    <div className="md:col-span-3 flex items-baseline justify-between md:justify-end gap-4">
-                      <span className="editorial-ui text-[15px] text-[var(--color-ink)]">
-                        {row.period}
-                      </span>
-                      <span className="editorial-ui text-sm editorial-link md:hidden">
-                        Rincian
-                      </span>
-                    </div>
+              {/* Card Body */}
+              <div className="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-[16px] leading-[1.32] font-semibold tracking-[-0.01em] text-[#181D24] transition-colors group-hover:text-[#4F56B8]">
+                      {project.title}
+                    </h3>
+                    <ArrowUpRight
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#747B8A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#4F56B8]"
+                      strokeWidth={1.75}
+                    />
                   </div>
-                </button>
-              ))}
-            </div>
-          </div>
+
+                  <p className="mt-1.5 text-[12.5px] font-medium text-[#747B8A]">
+                    {project.subtitle}
+                  </p>
+                </div>
+
+                {/* Mandatory visible honest disclaimer on the 21 CFR Part 11 / GAMP 5 Web App card */}
+                {project.cardDisclaimer && (
+                  <div className="mt-3.5 rounded-lg border-l-2 border-[#666ED4] bg-[#F5F3EF] px-3 py-2">
+                    <p className="text-[11.5px] leading-[1.45] text-[#4E5563]">
+                      <span className="font-semibold text-[#181D24]">
+                        Catatan jujur:{" "}
+                      </span>
+                      {project.cardDisclaimer}
+                    </p>
+                  </div>
+                )}
+              </div>
+            </motion.button>
+          ))}
         </div>
       </div>
 
-      {/* Sharp Square Editorial Detail Sheet */}
-      {selected ? (
+      {/* Accessible Project Detail Modal */}
+      {selectedProject && (
         <div
-          onClick={() => setSelected(null)}
           role="dialog"
           aria-modal="true"
-          aria-labelledby="work-sheet-title"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--color-ink)]/65 p-0 sm:p-6"
+          aria-labelledby="project-modal-title"
+          onClick={() => setSelectedProject(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#181D24]/45 p-4 backdrop-blur-xs sm:p-6"
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-[var(--color-paper)] border-t-4 border-[var(--color-ink)] sm:border sm:border-t-4 p-6 sm:p-10"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#181D24]/10 bg-white shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-6 pb-6 border-b border-[var(--color-rule)]">
-              <div>
-                <p className="editorial-ui text-sm text-[var(--color-muted)]">
-                  {selected.field}, {selected.period}
-                </p>
-                <h3
-                  id="work-sheet-title"
-                  className="editorial-display mt-2 text-[1.9rem] sm:text-[2.3rem] leading-[1.02]"
-                >
-                  {selected.title}
-                </h3>
-                <p className="editorial-ui mt-1.5 text-[15px] text-[var(--color-ink-2)]">
-                  {selected.role}
-                </p>
+            {/* Dedicated Modal Top Bar (prevents close button from overlapping preview badges) */}
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#181D24]/[0.08] bg-white/95 px-5 py-3.5 backdrop-blur-sm sm:px-6">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4F56B8]">
+                <span>{selectedProject.category}</span>
+                <span aria-hidden="true" className="text-[#747B8A]">
+                  ·
+                </span>
+                <span className="text-[#747B8A]">{selectedProject.period}</span>
               </div>
-
               <button
                 type="button"
-                id="work-modal-close"
-                aria-label="Tutup rincian"
-                onClick={() => setSelected(null)}
-                className="editorial-ui h-10 px-3.5 shrink-0 border border-[var(--color-ink)] bg-transparent text-sm text-[var(--color-ink)] cursor-pointer transition-[background-color,color] duration-150 hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)]"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Tutup detail proyek"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#181D24]/10 bg-[#F5F3EF] text-[#181D24] transition-colors hover:bg-[#E9ECFA] hover:text-[#4F56B8]"
               >
-                Tutup
+                <X className="h-4 w-4" strokeWidth={2} />
               </button>
             </div>
 
-            <div className="mt-6 space-y-6">
-              <p className="text-[17px] sm:text-[18px] leading-[1.65] text-[var(--color-ink)]">
-                {selected.summary}
+            {/* Modal Visual Header */}
+            <div className="aspect-[16/8] w-full overflow-hidden border-b border-[#181D24]/[0.08]">
+              <ProjectVisual type={selectedProject.visualType} />
+            </div>
+
+            {/* Modal Content */}
+            <div className="p-6 sm:p-8">
+              <h3
+                id="project-modal-title"
+                className="font-editorial text-2xl leading-tight font-medium text-[#181D24] sm:text-[1.75rem]"
+              >
+                {selectedProject.title}
+              </h3>
+
+              <p className="mt-1 text-xs font-medium text-[#747B8A]">
+                {selectedProject.organization}
               </p>
 
-              {selected.disclaimer ? (
-                <div className="bg-[var(--color-paper-2)] border-l-[3px] border-[var(--color-accent)] p-4 sm:p-5">
-                  <p className="text-[15px] leading-[1.6] text-[var(--color-ink)]">
-                    {selected.disclaimer}
+              <p className="mt-4 text-[15px] leading-[1.7] text-[#4E5563]">
+                {selectedProject.summary}
+              </p>
+
+              {/* Full Honest Transparency Disclaimer Callout */}
+              {selectedProject.fullDisclaimer && (
+                <div className="mt-5 flex items-start gap-3 rounded-xl border-l-[3px] border-[#666ED4] bg-[#F5F3EF] p-4">
+                  <Info
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#4F56B8]"
+                    strokeWidth={1.85}
+                  />
+                  <p className="text-[13px] leading-[1.6] text-[#181D24]">
+                    {selectedProject.fullDisclaimer}
                   </p>
                 </div>
-              ) : null}
+              )}
 
-              <div>
-                <h4 className="editorial-ui text-sm text-[var(--color-muted)] pb-2 border-b border-[var(--color-rule)]">
-                  Rincian pelaksanaan
+              {/* Key Highlights */}
+              <div className="mt-6">
+                <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#181D24]">
+                  Ruang Lingkup &amp; Kontribusi
                 </h4>
-                <ul className="mt-3 divide-y divide-[var(--color-rule)]">
-                  {selected.responsibilities.map((item) => (
+                <ul className="mt-3 space-y-2.5">
+                  {selectedProject.highlights.map((item) => (
                     <li
                       key={item}
-                      className="py-3 text-[16px] leading-[1.6] text-[var(--color-ink-2)]"
+                      className="flex items-start gap-2.5 text-[14px] leading-[1.6] text-[#4E5563]"
                     >
-                      {item}
+                      <CheckCircle2
+                        className="mt-1 h-4 w-4 shrink-0 text-[#4F56B8]"
+                        strokeWidth={1.75}
+                      />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {selected.topics ? (
-                <div>
-                  <h4 className="editorial-ui text-sm text-[var(--color-muted)] pb-2 border-b border-[var(--color-rule)]">
-                    Topik seri edukasi
-                  </h4>
-                  <dl className="mt-2 divide-y divide-[var(--color-rule)]">
-                    {selected.topics.map((topic) => (
-                      <div key={topic.title} className="py-3">
-                        <dt className="editorial-ui text-[15px] text-[var(--color-ink)]">
-                          {topic.title}
-                        </dt>
-                        <dd className="mt-1 text-[15px] leading-[1.55] text-[var(--color-ink-2)]">
-                          {topic.note}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+              {/* Standards & Tools Chips */}
+              <div className="mt-6">
+                <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#181D24]">
+                  Standar &amp; Perangkat
+                </h4>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {selectedProject.standards.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-[#E9ECFA]/80 px-3 py-1 text-xs font-medium text-[#4F56B8]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
-              ) : null}
+              </div>
 
-              <div className="pt-5 border-t border-[var(--color-rule-2)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <p className="editorial-ui text-xs text-[var(--color-muted)]">
-                    Acuan dan perangkat
-                  </p>
-                  <p className="text-[15px] text-[var(--color-ink)] mt-0.5">
-                    {selected.standards}.
-                  </p>
-                </div>
-
-                {selected.externalLink ? (
+              {/* Modal Footer Actions */}
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#181D24]/[0.08] pt-5">
+                {selectedProject.externalUrl ? (
                   <a
-                    href={selected.externalLink.href}
+                    href={selectedProject.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-editorial btn-editorial-secondary shrink-0"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#181D24] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#2A313C]"
                   >
-                    {selected.externalLink.label}
+                    <span>
+                      {selectedProject.externalLabel ?? "Buka Tautan"}
+                    </span>
+                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
                   </a>
-                ) : null}
+                ) : (
+                  <span className="text-xs text-[#747B8A]">
+                    Dokumentasi &amp; rincian teknis tersedia saat diskusi.
+                  </span>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  className="rounded-lg border border-[#181D24]/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#181D24] transition-colors hover:bg-[#F5F3EF]"
+                >
+                  Tutup
+                </button>
               </div>
             </div>
           </div>
         </div>
-      ) : null}
+      )}
     </section>
   );
 }
