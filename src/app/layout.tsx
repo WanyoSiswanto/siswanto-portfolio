@@ -1,45 +1,31 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-plus-jakarta-sans",
+  axes: ["opsz", "wdth"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-const jetBrainsMono = JetBrains_Mono({
+const sourceSerif4 = Source_Serif_4({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jetbrains-mono",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-source-serif",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Siswanto — Validation & Qualification Specialist | GMP & CSV",
+  title: "Siswanto, Validation & Qualification Specialist",
   description:
-    "Portofolio personal branding Siswanto, Validation & Qualification Specialist dengan 12+ tahun pengalaman industri farmasi GMP (IQ, OQ, PQ, Sterilization Validation, Media Fill, HVAC, CSV) serta lulusan S1 Teknik Informatika & Data Analytics.",
-  keywords: [
-    "Siswanto",
-    "Validation Specialist",
-    "Qualification Specialist",
-    "GMP Compliance",
-    "IQ OQ PQ",
-    "Sterilization Validation",
-    "Media Fill",
-    "HVAC Cleanroom",
-    "CSV",
-    "21 CFR Part 11",
-    "GAMP 5",
-    "Data Analytics Farmasi",
-    "Bandung Barat",
-  ],
+    "Dua belas tahun pengalaman validasi farmasi GMP, kualifikasi peralatan, sterilisasi, HVAC, CSV, dan pengolahan data SQL di Bandung Barat.",
   authors: [{ name: "Siswanto" }],
   openGraph: {
-    title: "Siswanto — Your Validation & Quality Partner",
+    title: "Siswanto, Validation & Qualification Specialist",
     description:
-      "12+ tahun pengalaman validasi & kualifikasi farmasi GMP dipadukan dengan S1 Teknik Informatika dan analitik data.",
+      "Portofolio profesional Siswanto di bidang validasi farmasi GMP, kualifikasi peralatan, sterilisasi, CSV, dan pengolahan data SQL.",
     type: "website",
     locale: "id_ID",
   },
@@ -53,9 +39,9 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${plusJakartaSans.variable} ${jetBrainsMono.variable} h-full antialiased`}
+      className={`${bricolageGrotesque.variable} ${sourceSerif4.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#0F1B29] text-[#111827] font-sans selection:bg-[#C89B4B] selection:text-[#0F1B29]">
+      <body className="min-h-full bg-[var(--color-paper)] text-[var(--color-ink-2)]">
         {children}
       </body>
     </html>

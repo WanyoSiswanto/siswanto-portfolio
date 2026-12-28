@@ -1,98 +1,186 @@
+/* hallmark: v2.0.0 | theme: editorial | genre: editorial | shape: stage-index | nav: edge-aligned | footer: mast
+   critique: warm uncoated stock, condensed Bricolage Grotesque 800 over Source Serif 4, 4px heavy rules and 1px hairlines, 0px corners, one printer green signal under 5 percent */
+
 @import "tailwindcss";
 
 :root {
-  --navy-deep: #0F1B29;
-  --navy-elevated: #152538;
-  --navy-darker: #0B1420;
-  --gold-accent: #C89B4B;
-  --gold-hover: #D8AD5E;
-  --light-surface: #FFFFFF;
-  --light-muted: #F5F7FA;
-  --ink-dark: #111827;
-  --ink-secondary: #4B5563;
+  --color-paper: oklch(97% 0.007 86);
+  --color-paper-2: oklch(94% 0.010 86);
+  --color-paper-3: oklch(91% 0.012 84);
+  --color-ink: oklch(16% 0.012 280);
+  --color-ink-2: oklch(29% 0.011 280);
+  --color-muted: oklch(48% 0.010 75);
+  --color-rule: oklch(85% 0.009 85);
+  --color-rule-2: oklch(64% 0.010 80);
+  --color-accent: oklch(49% 0.130 152);
+  --color-accent-ink: oklch(98% 0.005 88);
+  --color-focus: oklch(52% 0.135 152);
+
+  --rule-hair: 1px;
+  --rule-heavy: 4px;
+  --dur-short: 180ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-navy: var(--navy-deep);
-  --color-navy-elevated: var(--navy-elevated);
-  --color-navy-darker: var(--navy-darker);
-  --color-gold: var(--gold-accent);
-  --color-gold-hover: var(--gold-hover);
-  --color-surface-light: var(--light-surface);
-  --color-surface-soft: var(--light-muted);
-  --color-ink: var(--ink-dark);
-  --color-ink-muted: var(--ink-secondary);
-  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-paper: var(--color-paper);
+  --color-paper-2: var(--color-paper-2);
+  --color-paper-3: var(--color-paper-3);
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-muted: var(--color-muted);
+  --color-rule: var(--color-rule);
+  --color-rule-2: var(--color-rule-2);
+  --color-accent: var(--color-accent);
+  --color-accent-ink: var(--color-accent-ink);
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", ui-sans-serif, sans-serif;
+  --font-body: var(--font-source-serif), "Source Serif 4", ui-serif, Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--navy-deep);
-  color: var(--ink-dark);
+  scroll-padding-top: 5rem;
+  background-color: var(--color-paper);
+  color: var(--color-ink-2);
 }
 
 body {
-  background-color: var(--navy-deep);
-  color: var(--ink-dark);
-  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  font-optical-sizing: auto;
+  font-variant-numeric: oldstyle-nums;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle executive dark texture for Navy bands */
-.navy-texture {
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(200, 155, 75, 0.08), transparent 55%),
-    radial-gradient(rgba(255, 255, 255, 0.045) 0.75px, transparent 0.75px);
-  background-size: 100% 100%, 28px 28px;
+/* Hallmark Editorial Display Typography */
+.editorial-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  letter-spacing: -0.015em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-ink);
 }
 
-/* Smooth hero backdrop gradient */
-.hero-navy-bg {
-  background:
-    radial-gradient(62% 58% at 50% 42%, rgba(30, 56, 86, 0.72) 0%, rgba(15, 27, 41, 0.94) 68%, #0B1420 100%),
-    linear-gradient(180deg, #132234 0%, #0F1B29 55%, #0B1420 100%);
+.editorial-display-inv {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 75, "opsz" 96;
+  letter-spacing: -0.015em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-paper);
 }
 
-/* Hide scrollbars cleanly for horizontal editorial carousel */
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.editorial-ui {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variation-settings: "wdth" 100, "opsz" 12;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+.editorial-standfirst {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--color-ink);
+  line-height: 1.28;
 }
 
-/* Selection styling */
+/* Editorial Rules */
+.rule-heavy {
+  border-top: var(--rule-heavy) solid var(--color-ink);
+}
+
+.rule-hair {
+  border-color: var(--color-rule);
+}
+
+.rule-table-head {
+  border-bottom: 2px solid var(--color-ink);
+}
+
+/* Editorial Controls (0px sharp rectangles, explicit transitions only) */
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.75rem;
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  font-variation-settings: "wdth" 100, "opsz" 12;
+  line-height: 1;
+  transition: background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out);
+  cursor: pointer;
+}
+
+.btn-editorial-primary {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn-editorial-primary:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.btn-editorial-secondary {
+  background-color: transparent;
+  color: var(--color-ink);
+}
+
+.btn-editorial-secondary:hover {
+  background-color: var(--color-paper-2);
+  border-color: var(--color-ink);
+}
+
+/* Underlined links turning printer green on hover */
+.editorial-link {
+  color: var(--color-ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-rule-2);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out);
+}
+
+.editorial-link:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+/* Focus ring (outline only, never border shift) */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Photo frame */
+.editorial-plate {
+  background-color: var(--color-paper-2);
+  outline: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
+  outline-offset: -1px;
+}
+
+/* Selection */
 ::selection {
-  background-color: #C89B4B;
-  color: #0F1B29;
+  background-color: color-mix(in oklab, var(--color-accent) 22%, transparent);
+  color: var(--color-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
-
-/* Clean custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0B1420;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #334861;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #C89B4B;
 }

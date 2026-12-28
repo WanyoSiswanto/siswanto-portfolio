@@ -3,56 +3,48 @@ export interface NavItem {
   href: string;
 }
 
-export interface HeroStat {
-  value: string;
+export interface FigureItem {
+  figure: string;
   label: string;
-  sublabel: string;
-  icon: "Award" | "Building2" | "ShieldCheck" | "Cpu";
 }
 
-export interface ExpertiseCard {
+export interface ExpertiseItem {
   id: string;
-  number: string;
-  category: string;
   title: string;
   summary: string;
-  highlights: string[];
-  tags: string[];
-  icon: "Wrench" | "Flame" | "ClipboardCheck" | "Database";
+  scope: {
+    label: string;
+    detail: string;
+  }[];
+  equipment: string;
 }
 
-export interface WorkHighlightItem {
+export interface WorkRow {
   id: string;
-  index: string;
   title: string;
-  subtitle: string;
-  category: string;
+  role: string;
+  field: string;
   period: string;
-  type: "project" | "career" | "education";
-  overview: string;
-  details: string[];
-  tags: string[];
+  summary: string;
+  responsibilities: string[];
+  standards: string;
   disclaimer?: string;
   externalLink?: {
     label: string;
     href: string;
   };
-  linkedInTopics?: {
+  topics?: {
     title: string;
-    topic: string;
-    summary: string;
+    note: string;
   }[];
 }
 
 export const PROFILE = {
   name: "Siswanto",
-  title: "Validation & Qualification Specialist",
-  heroBadge: "GMP & CSV SPECIALIST",
+  role: "Validation & Qualification Specialist",
+  currentOrg: "Qualification Staff, PT Holi Pharma",
   location: "Cisarua, Kabupaten Bandung Barat",
-  locationShort: "Cisarua — Bandung Barat",
-  locationNote: "Dekat area Padalarang",
   phoneRaw: "081214625570",
-  phoneDisplay: "0812-1462-5570",
   phoneHref: "tel:+6281214625570",
   whatsappHref:
     "https://wa.me/6281214625570?text=Halo%20Pak%20Siswanto%2C%20saya%20menghubungi%20melalui%20website%20portofolio%20Anda.",
@@ -66,234 +58,254 @@ export const PROFILE = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "About", href: "#about" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Experience", href: "#experience" },
-  { label: "Works", href: "#works" },
-  { label: "Contact", href: "#contact" },
+  { label: "Profil", href: "#profil" },
+  { label: "Keahlian", href: "#keahlian" },
+  { label: "Karya", href: "#karya" },
+  { label: "Kontak", href: "#kontak" },
 ];
 
-export const HERO_STATS: HeroStat[] = [
+export const KEY_FIGURES: FigureItem[] = [
   {
-    value: "12+",
-    label: "Tahun Pengalaman",
-    sublabel: "Industri farmasi GMP sejak 2014",
-    icon: "Award",
+    figure: "12+",
+    label: "Tahun di manufaktur farmasi GMP sejak 2014",
   },
   {
-    value: "3",
-    label: "Perusahaan Farmasi",
-    sublabel: "Holi Pharma · Meprofarm · Rohto",
-    icon: "Building2",
+    figure: "3",
+    label: "Perusahaan farmasi: Holi Pharma, Meprofarm, Rohto",
   },
   {
-    value: "IQ/OQ/PQ",
-    label: "& Sterilisasi",
-    sublabel: "Media Fill, HVAC, HEPA & CSV",
-    icon: "ShieldCheck",
+    figure: "IQ, OQ, PQ",
+    label: "Sterilisasi, Media Fill, HVAC, kalibrasi, dan CSV",
   },
   {
-    value: "S1 Informatika",
-    label: "& Data",
-    sublabel: "UNIKOM · SQL, Python, Power BI",
-    icon: "Cpu",
+    figure: "SQL",
+    label: "S1 Teknik Informatika UNIKOM, Python, dan Excel",
   },
 ];
 
-export const ABOUT_FACTS = [
+export const PROFILE_LEDGER = [
   {
-    label: "Pendidikan Formal",
-    value: "S1 Teknik Informatika UNIKOM (Nov 2025) · SMK Chemica Bandung (Analis Kimia)",
+    term: "Pendidikan",
+    description:
+      "S1 Teknik Informatika, Universitas Komputer Indonesia (lulus November 2025); Analis Kimia, SMK Chemica Bandung",
   },
   {
-    label: "Pelatihan Data",
-    value: "Data Analyst Course — Refocus Academy Digital (Jun–Sep 2023)",
+    term: "Pelatihan Data",
+    description:
+      "Data Analyst Course, Refocus Academy Digital (2023): SQL, Python, dan Spreadsheet",
   },
   {
-    label: "Kemampuan Bahasa",
-    value: "Indonesia (Native) · Inggris (Pasif — membaca dokumen teknis & regulasi)",
+    term: "Bahasa",
+    description:
+      "Indonesia (aktif); Inggris (pasif untuk membaca SOP, protokol validasi, dan pedoman regulasi)",
   },
   {
-    label: "Kesiapan Kerja",
-    value: "Cisarua, Bandung Barat (dekat Padalarang) · SIM A & C · Tidak Merokok",
-  },
-];
-
-export const EXPERTISE_CARDS: ExpertiseCard[] = [
-  {
-    id: "equipment-utility",
-    number: "01",
-    category: "FACILITY & EQUIPMENT",
-    title: "Equipment & Utility Qualification",
-    summary:
-      "Pelaksanaan dan koordinasi kualifikasi penuh peralatan produksi, laboratorium, serta sarana penunjang kritis agar setiap sistem beroperasi sesuai batas spesifikasi GMP.",
-    highlights: [
-      "Eksekusi IQ, OQ, PQ mesin produksi (Capsule Filling, Tablet Press, Blister, Stripping Machine)",
-      "Kualifikasi HVAC, Cleanroom, Compressed Air System, HEPA Integrity, Differential Pressure (DP) & Airflow",
-      "Airflow Visualization (Smoke Study), FAT/SAT vendor, pembacaan dasar P&ID & wiring diagram",
-    ],
-    tags: ["IQ / OQ / PQ", "HVAC & HEPA", "DP & Airflow", "Smoke Study", "FAT / SAT"],
-    icon: "Wrench",
-  },
-  {
-    id: "sterilization-lab",
-    number: "02",
-    category: "STERILE & LABORATORY",
-    title: "Sterilization & Lab Evaluation",
-    summary:
-      "Evaluasi presisi pengujian termal dan pengujian pendukung laboratorium untuk menjamin keamanan proses sterilisasi dan keandalan instrumen ukur.",
-    highlights: [
-      "Temperature Distribution & Heat Penetration Test pada Autoclave, Oven, Climatic Chamber & Incubator",
-      "Evaluasi Biological Indicator (BI), Endotoxin Test, serta dukungan Sterilization Validation (Media Fill)",
-      "Kualifikasi & verifikasi instrumen lab (Particle Counter, Dissolution Tester, Microbial Air Sampler)",
-    ],
-    tags: ["Temperature Mapping", "Heat Penetration", "Biological Indicator", "Endotoxin", "Media Fill"],
-    icon: "Flame",
-  },
-  {
-    id: "quality-deviation",
-    number: "03",
-    category: "GMP GOVERNANCE",
-    title: "Quality System & Deviation",
-    summary:
-      "Pengelolaan dokumentasi sistem mutu yang sistematis, analisis akar masalah penyimpangan, dan koordinasi lintas fungsi agar seluruh target validasi selesai tepat waktu.",
-    highlights: [
-      "Penyusunan & peninjauan protokol pengujian, laporan kualifikasi, laporan validasi, dan evaluasi sertifikat kalibrasi",
-      "Analisis akar permasalahan teknis penyimpangan serta koordinasi tindak lanjut perbaikan bersama QA, Engineering & vendor",
-      "Pengelolaan jadwal kualifikasi bulanan, pemantauan progres, dan arahan operasional kepada operator",
-    ],
-    tags: ["Protokol & Laporan", "Root Cause Analysis", "Vendor & QA", "Calibration Control"],
-    icon: "ClipboardCheck",
-  },
-  {
-    id: "digital-validation",
-    number: "04",
-    category: "CSV & ANALYTICS",
-    title: "Digital Validation & Data",
-    summary:
-      "Memadukan pemahaman kepatuhan regulasi sistem terkomputerisasi dengan kemampuan rekayasa web dan pengolahan data untuk pemantauan validasi yang terukur.",
-    highlights: [
-      "Dukungan Computer System Validation (CSV) serta perancangan sistem monitoring mengacu prinsip 21 CFR Part 11 & GAMP 5",
-      "Pengolahan & pembersihan data pengukuran validasi menggunakan Microsoft Excel, SQL, dan Python",
-      "Visualisasi tren data kalibrasi, temperature mapping, dan kepatuhan jadwal melalui dashboard Power BI",
-    ],
-    tags: ["21 CFR Part 11", "GAMP 5", "SQL & Python", "Power BI", "Excel"],
-    icon: "Database",
+    term: "Domisili & Kesiapan",
+    description:
+      "Cisarua, Kabupaten Bandung Barat; SIM A dan SIM C aktif; tidak merokok",
   },
 ];
 
-export const WORK_HIGHLIGHTS: WorkHighlightItem[] = [
+export const EXPERTISE_LIST: ExpertiseItem[] = [
   {
-    id: "web-monitoring-validasi",
-    index: "01",
-    title: "Web App Monitoring Kualifikasi & Validasi",
-    subtitle: "Inisiatif Digitalisasi Pemantauan Aset, Kalibrasi & Jadwal Validasi",
-    category: "IT & GMP Compliance",
+    id: "peralatan-utilitas",
+    title: "Kualifikasi peralatan dan utilitas",
+    summary:
+      "Mengawal instalasi, operasional, hingga kinerja mesin produksi serta sarana penunjang farmasi sesuai protokol GMP.",
+    scope: [
+      {
+        label: "Siklus kualifikasi",
+        detail:
+          "Eksekusi dan koordinasi IQ, OQ, PQ serta dukungan FAT dan SAT bersama vendor sebelum operasional rutin",
+      },
+      {
+        label: "Tata udara & utilitas",
+        detail:
+          "Kualifikasi HVAC, Cleanroom, Compressed Air System, uji integritas HEPA Filter, Differential Pressure, Airflow, dan Smoke Study",
+      },
+      {
+        label: "Verifikasi teknis",
+        detail:
+          "Pembacaan dasar P&ID dan wiring diagram serta verifikasi performa peralatan pasca perbaikan",
+      },
+    ],
+    equipment:
+      "Capsule Filling, Tablet Press, Blister Packaging, Stripping Machine, HVAC, Compressed Air System",
+  },
+  {
+    id: "sterilisasi-lab",
+    title: "Validasi sterilisasi dan laboratorium",
+    summary:
+      "Mengevaluasi pengujian termal dan pengujian laboratorium pendukung agar tingkat jaminan sterilitas selalu terpenuhi.",
+    scope: [
+      {
+        label: "Pemetaan termal",
+        detail:
+          "Pengujian Temperature Distribution dan Heat Penetration pada Autoclave, Oven, Climatic Chamber, dan Incubator",
+      },
+      {
+        label: "Proses aseptis & uji mikrobiologi",
+        detail:
+          "Penggunaan Biological Indicator (BI), pengujian endotoksin, serta dukungan Sterilization Validation dan Media Fill",
+      },
+      {
+        label: "Instrumen laboratorium",
+        detail:
+          "Kualifikasi dan verifikasi kinerja alat ukur laboratorium kimia dan mikrobiologi",
+      },
+    ],
+    equipment:
+      "Autoclave, Oven, Climatic Chamber, Incubator, Particle Counter, Dissolution Tester, Microbial Air Sampler",
+  },
+  {
+    id: "sistem-mutu-deviasi",
+    title: "Sistem mutu dan penanganan deviasi",
+    summary:
+      "Menjaga kelengkapan dokumen Quality System, mengelola jadwal bulanan, dan menuntaskan penyimpangan bersama lintas fungsi.",
+    scope: [
+      {
+        label: "Dokumentasi GMP",
+        detail:
+          "Penyusunan dan peninjauan protokol pengujian, laporan kualifikasi, laporan validasi, dan evaluasi sertifikat kalibrasi",
+      },
+      {
+        label: "Investigasi penyimpangan",
+        detail:
+          "Analisis akar permasalahan teknis serta koordinasi tindak lanjut perbaikan bersama QA, Engineering, Produksi, dan vendor",
+      },
+      {
+        label: "Pengendalian kalibrasi",
+        detail:
+          "Pelaksanaan kalibrasi menggunakan standar, pemasangan sensor atau data logger, dan pengolahan data pengukuran",
+      },
+    ],
+    equipment:
+      "Standar kalibrasi suhu dan tekanan, data logger, dokumen protokol dan laporan Quality System",
+  },
+  {
+    id: "validasi-digital-sql",
+    title: "Validasi digital dan pengolahan SQL",
+    summary:
+      "Memadukan pemahaman Computer System Validation dengan kueri SQL, Python, dan Excel untuk pelacakan kepatuhan berbasis data.",
+    scope: [
+      {
+        label: "Computer System Validation",
+        detail:
+          "Dukungan evaluasi CSV dan perancangan sistem pemantauan yang mengacu prinsip kepatuhan 21 CFR Part 11 dan GAMP 5",
+      },
+      {
+        label: "Pengolahan basis data SQL",
+        detail:
+          "Penarikan, agregasi, dan penelusuran data historis jadwal kalibrasi, rekualifikasi aset, serta status deviasi menggunakan SQL",
+      },
+      {
+        label: "Analisis tren pengukuran",
+        detail:
+          "Data cleaning dan evaluasi tren hasil pemetaan suhu maupun kalibrasi memakai Python dan Microsoft Excel",
+      },
+    ],
+    equipment:
+      "SQL, Python, Microsoft Excel, Spreadsheet, rancangan aplikasi web monitoring validasi",
+  },
+];
+
+export const WORK_ROWS: WorkRow[] = [
+  {
+    id: "web-monitoring",
+    title: "Web App Monitoring Kualifikasi dan Validasi",
+    role: "Inisiatif pengembangan pribadi",
+    field: "IT dan kepatuhan GMP",
     period: "2026",
-    type: "project",
-    overview:
-      "Aplikasi berbasis web yang dirancang sebagai inisiatif pribadi untuk memusatkan pemantauan pelaksanaan kualifikasi peralatan, kualifikasi sarana penunjang, status kalibrasi instrumen, dan jadwal rekualifikasi farmasi secara terstruktur.",
-    details: [
-      "Dashboard pemantauan jatuh tempo kualifikasi periodik peralatan produksi, sarana penunjang (HVAC/utility), dan jadwal kalibrasi instrumen.",
-      "Perancangan alur autentikasi, pembagian peran pengguna (Role-Based Access), dan pencatatan jejak perubahan (audit trail) yang mengacu pada prinsip 21 CFR Part 11 & GAMP 5.",
-      "Pelacakan status dokumen protokol/laporan serta tindak lanjut penyimpangan untuk meminimalkan keterlambatan jadwal validasi.",
-      "Dibangun dengan memadukan kebutuhan praktis praktisi validasi lapangan dan kompetensi S1 Teknik Informatika UNIKOM.",
+    summary:
+      "Aplikasi berbasis web untuk memantau jadwal kualifikasi peralatan, sarana penunjang, kalibrasi instrumen, dan status validasi secara terpusat.",
+    responsibilities: [
+      "Merancang struktur basis data SQL dan antarmuka pemantauan jatuh tempo rekualifikasi serta kalibrasi peralatan",
+      "Menerapkan konsep kontrol akses berbasis peran dan pencatatan jejak perubahan (audit trail) mengacu prinsip 21 CFR Part 11 dan GAMP 5",
+      "Menyediakan pelacakan status protokol, laporan, serta tindak lanjut penyimpangan agar tenggat jadwal tetap terkendali",
     ],
-    tags: ["21 CFR Part 11 (Prinsip)", "GAMP 5", "Audit Trail Design", "Web Monitoring", "SQL"],
+    standards: "Prinsip 21 CFR Part 11, GAMP 5, SQL, perancangan web",
     disclaimer:
-      "Catatan Transparansi: Sistem ini merupakan purwarupa dan rancangan inisiatif pribadi yang dibangun dengan mengacu pada prinsip kepatuhan 21 CFR Part 11 dan GAMP 5 sebagai eksplorasi digitalisasi validasi — tidak mengklaim telah melalui atau lulus audit regulasi resmi.",
+      "Catatan transparansi: aplikasi ini merupakan sistem rancangan dan inisiatif pribadi yang dibangun dengan mengacu prinsip 21 CFR Part 11 dan GAMP 5, tanpa klaim telah melalui atau lulus audit regulasi resmi.",
   },
   {
-    id: "pt-holi-pharma",
-    index: "02",
-    title: "PT Holi Pharma — Qualification Staff",
-    subtitle: "Kualifikasi Peralatan Farmasi, Dokumentasi Mutu & Koordinasi GMP",
-    category: "Pharmaceutical Industry",
-    period: "Des 2025 – Sekarang",
-    type: "career",
-    overview:
-      "Bertanggung jawab memastikan seluruh persyaratan pelaksanaan kegiatan kualifikasi dan validasi peralatan farmasi terpenuhi secara akurat sesuai prosedur, protokol, dan ketentuan GMP yang berlaku.",
-    details: [
-      "Melaksanakan dan mengoordinasikan kegiatan Installation Qualification (IQ), Operational Qualification (OQ), dan Performance Qualification (PQ) pada peralatan farmasi.",
-      "Memastikan kelengkapan dokumentasi mutu, pelaksanaan pengujian teknis, evaluasi hasil pengukuran, serta penyusunan laporan kualifikasi secara akurat.",
-      "Memantau progres pelaksanaan kegiatan kualifikasi agar selaras dengan rencana kerja dan tenggat jadwal yang telah ditetapkan.",
-      "Berkoordinasi aktif lintas departemen bersama Quality Assurance (QA), Produksi, dan Engineering guna memastikan kelancaran dan kepatuhan kegiatan kualifikasi.",
+    id: "holi-pharma",
+    title: "PT Holi Pharma",
+    role: "Qualification Staff",
+    field: "Manufaktur farmasi",
+    period: "Des 2025 hingga sekarang",
+    summary:
+      "Memastikan seluruh persyaratan pelaksanaan kualifikasi dan validasi peralatan farmasi terpenuhi sesuai protokol dan ketentuan GMP.",
+    responsibilities: [
+      "Melaksanakan dan mengoordinasikan kegiatan Installation Qualification (IQ), Operational Qualification (OQ), dan Performance Qualification (PQ) pada peralatan farmasi",
+      "Memastikan kelengkapan dokumentasi mutu, pelaksanaan pengujian teknis, evaluasi hasil pengukuran, dan penyusunan laporan kualifikasi secara akurat",
+      "Memantau progres kegiatan kualifikasi agar selaras dengan rencana kerja dan tenggat jadwal yang ditetapkan",
+      "Berkoordinasi aktif dengan departemen Quality Assurance, Produksi, dan Engineering untuk kelancaran serta kepatuhan kegiatan kualifikasi",
     ],
-    tags: ["IQ / OQ / PQ", "GMP Compliance", "Quality Documentation", "Cross-Functional QA"],
+    standards: "IQ, OQ, PQ, GMP Compliance, dokumentasi Quality System",
   },
   {
-    id: "pt-meprofarm",
-    index: "03",
-    title: "PT Meprofarm — Qualification Staff",
-    subtitle: "6+ Tahun Kualifikasi Peralatan, Process Validation, CSV & Evaluasi Teknis",
-    category: "Pharmaceutical Industry",
-    period: "Mei 2019 – Nov 2025",
-    type: "career",
-    overview:
-      "Mengawal siklus penuh kualifikasi peralatan produksi, laboratorium, dan sarana penunjang farmasi serta mendukung Process Validation, Computer System Validation (CSV), kalibrasi, dan investigasi deviasi teknis selama lebih dari 6 tahun.",
-    details: [
-      "Bertanggung jawab atas pelaksanaan IQ, OQ, dan PQ untuk peralatan produksi (Capsule Filling, Tablet Press, Blister, Stripping Machine), peralatan laboratorium, dan sarana penunjang sesuai standar GMP.",
-      "Mendukung kegiatan Process Validation dan Computer System Validation (CSV) serta memastikan kesesuaian parameter operasional terhadap kriteria keberterimaan.",
-      "Menyusun dan meninjau protokol pengujian, laporan hasil pengujian, serta dokumentasi kualifikasi dan kalibrasi sesuai tata kelola Quality System.",
-      "Melaksanakan pengujian teknis (temperature mapping, heat penetration, pengujian laboratorium pendukung) serta mengevaluasi hasil pengukuran secara menyeluruh.",
-      "Menganalisis akar permasalahan teknis, mengoordinasikan tindak lanjut perbaikan bersama Engineering dan vendor hingga terverifikasi efektif.",
-      "Mengelola jadwal kegiatan kualifikasi bulanan, membantu kalibrasi instrumen serta evaluasi sertifikat eksternal, dan memberi arahan operasional kepada operator di area kerja.",
+    id: "meprofarm",
+    title: "PT Meprofarm",
+    role: "Qualification Staff",
+    field: "Manufaktur farmasi",
+    period: "Mei 2019 hingga Nov 2025",
+    summary:
+      "Mengawal kualifikasi peralatan produksi, laboratorium, sarana penunjang, Process Validation, CSV, kalibrasi, serta analisis akar masalah teknis selama lebih dari enam tahun.",
+    responsibilities: [
+      "Melaksanakan IQ, OQ, dan PQ peralatan produksi (Capsule Filling, Tablet Press, Blister, Stripping Machine), peralatan laboratorium, dan sarana penunjang sesuai standar GMP",
+      "Mendukung kegiatan Process Validation dan Computer System Validation (CSV) serta memastikan kesesuaian parameter terhadap kriteria keberterimaan",
+      "Menyusun dan meninjau protokol pengujian, laporan hasil pengujian, serta dokumentasi kualifikasi dan kalibrasi sesuai tata kelola Quality System",
+      "Melaksanakan pengujian teknis (temperature mapping, heat penetration, pengujian laboratorium pendukung) dan mengevaluasi hasil pengukuran secara menyeluruh",
+      "Menganalisis akar permasalahan teknis, mengoordinasikan tindak lanjut perbaikan dengan Engineering dan vendor, serta mengelola jadwal kualifikasi bulanan dan arahan operasional kepada operator",
     ],
-    tags: ["IQ / OQ / PQ", "Process Validation", "CSV", "Temperature Mapping", "FAT / SAT", "Calibration"],
+    standards: "IQ, OQ, PQ, Process Validation, CSV, Temperature Mapping, FAT dan SAT, Kalibrasi",
   },
   {
-    id: "pt-rohto",
-    index: "04",
-    title: "PT Rohto Laboratories Indonesia — Qualification Analyst",
-    subtitle: "Validasi Sterilisasi, Media Fill, HVAC Cleanroom & Room Mapping",
-    category: "Pharmaceutical Industry",
-    period: "Agu 2014 – Mar 2019",
-    type: "career",
-    overview:
-      "Membangun fondasi teknis mendalam di lingkungan manufaktur farmasi steril melalui keterlibatan langsung dalam validasi sterilisasi, simulasi proses aseptis (Media Fill), kualifikasi cleanroom, dan utilitas kritis.",
-    details: [
-      "Terlibat langsung dalam kegiatan validasi proses sterilisasi, termasuk pelaksanaan Media Fill, sesuai protokol dan standar mutu industri farmasi.",
-      "Melaksanakan kualifikasi sarana penunjang dan sistem utilitas (HVAC dan Compressed Air) serta pengujian parameter lingkungan cleanroom sesuai persyaratan GMP.",
-      "Melaksanakan kegiatan room mapping dan temperature mapping, serta mengevaluasi kesesuaian data hasil pengujian terhadap acceptance criteria.",
-      "Menyusun dokumentasi dan laporan hasil pengujian serta kualifikasi secara tertib dan tepat waktu, berkoordinasi dengan departemen terkait.",
+    id: "rohto",
+    title: "PT Rohto Laboratories Indonesia",
+    role: "Qualification Analyst",
+    field: "Manufaktur farmasi",
+    period: "Agu 2014 hingga Mar 2019",
+    summary:
+      "Menangani validasi proses sterilisasi termasuk Media Fill, kualifikasi HVAC dan Compressed Air, serta pemetaan suhu dan ruangan di lingkungan produksi steril.",
+    responsibilities: [
+      "Terlibat dalam kegiatan validasi proses sterilisasi, termasuk pelaksanaan Media Fill, sesuai protokol dan standar mutu industri farmasi",
+      "Melaksanakan kualifikasi sarana penunjang dan sistem utilitas (HVAC dan Compressed Air) serta pengujian parameter lingkungan cleanroom sesuai persyaratan GMP",
+      "Melaksanakan kegiatan room mapping dan temperature mapping serta mengevaluasi kesesuaian data hasil pengujian",
+      "Menyusun dokumentasi dan laporan hasil pengujian serta kualifikasi secara tertib dan tepat waktu bersama departemen terkait",
     ],
-    tags: ["Sterilization Validation", "Media Fill", "HVAC & Cleanroom", "Compressed Air", "Room Mapping"],
+    standards: "Sterilization Validation, Media Fill, HVAC, Compressed Air, Room Mapping",
   },
   {
-    id: "linkedin-education-series",
-    index: "05",
-    title: "Seri Edukasi LinkedIn (CSV, GAMP 5, HVAC)",
-    subtitle: "Artikel & Carousel Berbagi Pengetahuan Praktis Validasi Farmasi",
-    category: "Knowledge Sharing",
+    id: "edukasi-linkedin",
+    title: "Seri Edukasi LinkedIn: CSV, GAMP 5, HVAC",
+    role: "Berbagi pengetahuan praktisi",
+    field: "Publikasi edukasi",
     period: "2026",
-    type: "education",
-    overview:
-      "Inisiatif berbagi pengetahuan di LinkedIn dalam bentuk artikel ringkas dan carousel visual seputar praktik validasi farmasi modern, kepatuhan integritas data, pengujian cleanroom, serta pemanfaatan data analytics di area QA/Validation.",
-    details: [
-      "Membahas konsep praktis Computer System Validation (CSV), siklus hidup GAMP 5, dan penerapan prinsip ALCOA+ dalam dokumentasi elektronik.",
-      "Mengulas parameter kritis kualifikasi HVAC & Cleanroom (HEPA Integrity, Differential Pressure, Airflow, Smoke Study) secara ringkas bagi praktisi pemula maupun lintas fungsi.",
-      "Menunjukkan contoh pemanfaatan Excel, SQL, Python, dan Power BI untuk mempercepat analisis tren pemetaan suhu dan pemantauan jadwal kalibrasi.",
+    summary:
+      "Ringkasan praktik validasi farmasi, integritas data, pengujian ruang bersih, serta pemanfaatan SQL dan Python yang dibagikan secara berkala di LinkedIn.",
+    responsibilities: [
+      "Mengulas konsep praktis Computer System Validation, pendekatan berbasis risiko GAMP 5, dan pencatatan audit trail",
+      "Membagikan ringkasan parameter pengujian HVAC dan Cleanroom (HEPA Integrity, Differential Pressure, Airflow, Smoke Study)",
+      "Menunjukkan contoh pengolahan data jadwal kalibrasi dan pemetaan suhu dengan SQL, Python, dan Excel",
     ],
-    tags: ["CSV & GAMP 5", "HVAC Cleanroom", "ALCOA+", "LinkedIn Carousel"],
+    standards: "CSV, GAMP 5, HVAC Cleanroom, SQL",
     externalLink: {
-      label: "Buka Profil & Aktivitas LinkedIn",
+      label: "Buka aktivitas LinkedIn Siswanto",
       href: "https://www.linkedin.com/in/wanyosiswanto/recent-activity/all/",
     },
-    linkedInTopics: [
+    topics: [
       {
-        title: "Memahami Prinsip GAMP 5 & 21 CFR Part 11 dari Sudut Pandang Praktisi Validasi",
-        topic: "CSV & Data Integrity",
-        summary: "Panduan ringkas mengenai risk-based approach, kontrol akses, dan peran audit trail pada sistem terkomputerisasi.",
+        title: "Penerapan GAMP 5 dan 21 CFR Part 11 pada sistem pemantauan validasi",
+        note: "Membahas pembagian hak akses, keutuhan rekaman elektronik, dan evaluasi risiko sistem.",
       },
       {
-        title: "Checklist Kritis Kualifikasi HVAC & Cleanroom: HEPA, DP, Airflow & Smoke Study",
-        topic: "Facility & Cleanroom",
-        summary: "Ringkasan parameter pengujian ruang bersih yang wajib terverifikasi pada tahap kualifikasi maupun rekualifikasi.",
+        title: "Parameter kunci kualifikasi HVAC dan Cleanroom",
+        note: "Uji integritas HEPA, beda tekanan antar ruang, kecepatan aliran udara, dan Smoke Study.",
       },
       {
-        title: "Mengolah Data Temperature Mapping & Jadwal Kalibrasi dengan Python & Power BI",
-        topic: "Pharma Data Analytics",
-        summary: "Bagaimana analitik data membantu mempercepat evaluasi tren hasil pengukuran dan mencegah keterlambatan jadwal.",
+        title: "Menyusun pelacakan jadwal kalibrasi dengan SQL dan Excel",
+        note: "Cara sederhana mencegah keterlambatan rekualifikasi melalui kueri status aset berkala.",
       },
     ],
   },
