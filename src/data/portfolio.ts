@@ -108,7 +108,7 @@ export const PROJECTS: ProjectItem[] = [
     externalLabel: "Buka Sistem Monitoring",
     guestAccess: {
       username: "tamu2",
-      password: "Tamu1234!",
+      password: "Tamu123!",
       note: "Akun tamu (Mode Read-Only) untuk meninjau tampilan dan modul aplikasi secara langsung.",
     },
   },
