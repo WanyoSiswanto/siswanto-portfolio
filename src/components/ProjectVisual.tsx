@@ -34,36 +34,36 @@ function ValTrackPreview() {
       {/* Mini top app bar */}
       <div className="relative flex items-center justify-between border-b border-white/10 pb-2.5">
         <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-white/30" />
+          <span className="h-2 w-2 rounded-full bg-emerald-400/90" />
           <span className="font-mono text-[9.5px] font-medium tracking-[0.08em] text-white/85">
-            VAL-TRACK · 21 CFR PART 11
+            CQ ENTERPRISE · 21 CFR PART 11
           </span>
         </div>
-        <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-2 py-0.5 text-[8.5px] font-medium text-amber-200">
-          Rancangan Pribadi
+        <span className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[8.5px] font-medium text-white/90">
+          Live Demo
         </span>
       </div>
 
       {/* Status rows */}
       <div className="relative my-2.5 space-y-1.5 font-mono text-[9.5px]">
         <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5">
-          <span className="text-white/90">AUTOCLAVE-01</span>
-          <span className="text-amber-300">PQ DUE · 14D</span>
+          <span className="text-white/90">KALIBRASI · ANNUAL PLAN</span>
+          <span className="text-emerald-300">COMPLETED</span>
         </div>
         <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5">
-          <span className="text-white/90">HVAC-GR-B</span>
-          <span className="text-emerald-300">PASS · OQ</span>
+          <span className="text-white/90">KUALIFIKASI · IQ/OQ/PQ</span>
+          <span className="text-amber-300">IN PROGRESS</span>
         </div>
         <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5">
-          <span className="text-white/90">CAL-THERM-09</span>
-          <span className="text-emerald-300">OK · VALID</span>
+          <span className="text-white/90">VALIDASI · COMPLIANCE</span>
+          <span className="text-emerald-300">MONITORED</span>
         </div>
       </div>
 
       {/* Audit trail footer */}
       <div className="relative flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[8.5px] text-white/55">
         <span>AUDIT TRAIL · GAMP 5</span>
-        <span>SQL · RBAC ACTIVE</span>
+        <span>cq-enterprise.vercel.app</span>
       </div>
     </div>
   );

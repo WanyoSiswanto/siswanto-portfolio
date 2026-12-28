@@ -4,9 +4,12 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
+  Check,
   CheckCircle2,
+  Copy,
   ExternalLink,
   Info,
+  KeyRound,
   X,
 } from "lucide-react";
 import {
@@ -24,6 +27,29 @@ export default function SelectedWorks() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
+  const [copiedField, setCopiedField] = useState<"username" | "password" | null>(
+    null
+  );
+
+  const handleCopy = async (
+    value: string,
+    field: "username" | "password"
+  ) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      window.setTimeout(() => {
+        setCopiedField((current) => (current === field ? null : current));
+      }, 2000);
+    } catch {
+      // Clipboard API may be unavailable in restricted contexts; ignore silently
+    }
+  };
+
+  const closeModal = () => {
+    setSelectedProject(null);
+    setCopiedField(null);
+  };
 
   const filteredProjects =
     activeCategory === "Semua"
@@ -39,6 +65,7 @@ export default function SelectedWorks() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setSelectedProject(null);
+        setCopiedField(null);
       }
     };
 
@@ -107,7 +134,10 @@ export default function SelectedWorks() {
             <motion.button
               key={project.id}
               type="button"
-              onClick={() => setSelectedProject(project)}
+              onClick={() => {
+                setSelectedProject(project);
+                setCopiedField(null);
+              }}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
@@ -139,6 +169,13 @@ export default function SelectedWorks() {
                   <p className="mt-1.5 text-[12.5px] font-medium text-[#747B8A]">
                     {project.subtitle}
                   </p>
+
+                  {project.guestAccess && (
+                    <div className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-[#E9ECFA]/80 px-2.5 py-1 text-[11px] font-semibold text-[#4F56B8]">
+                      <KeyRound className="h-3 w-3 shrink-0" strokeWidth={1.9} />
+                      <span>Tersedia Live Demo &amp; Akun Tamu</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Mandatory visible honest disclaimer on the 21 CFR Part 11 / GAMP 5 Web App card */}
@@ -164,7 +201,7 @@ export default function SelectedWorks() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
-          onClick={() => setSelectedProject(null)}
+          onClick={closeModal}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#181D24]/45 p-4 backdrop-blur-xs sm:p-6"
         >
           <div
@@ -182,7 +219,7 @@ export default function SelectedWorks() {
               </div>
               <button
                 type="button"
-                onClick={() => setSelectedProject(null)}
+                onClick={closeModal}
                 aria-label="Tutup detail proyek"
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#181D24]/10 bg-[#F5F3EF] text-[#181D24] transition-colors hover:bg-[#E9ECFA] hover:text-[#4F56B8]"
               >
@@ -211,6 +248,112 @@ export default function SelectedWorks() {
               <p className="mt-4 text-[15px] leading-[1.7] text-[#4E5563]">
                 {selectedProject.summary}
               </p>
+
+              {/* Guest Access Live Demo Box */}
+              {selectedProject.guestAccess && (
+                <div className="mt-5 rounded-xl border border-[#181D24]/10 bg-[#F8F7F4] p-4 sm:p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <KeyRound
+                        className="h-4 w-4 text-[#4F56B8]"
+                        strokeWidth={1.85}
+                      />
+                      <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#181D24]">
+                        Akses Live Demo (Akun Tamu)
+                      </h4>
+                    </div>
+                    {selectedProject.externalUrl && (
+                      <a
+                        href={selectedProject.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F56B8] transition-colors hover:text-[#181D24]"
+                      >
+                        <span className="font-mono">
+                          {selectedProject.externalUrl.replace(/^https?:\/\//, "")}
+                        </span>
+                        <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      </a>
+                    )}
+                  </div>
+
+                  {selectedProject.guestAccess.note && (
+                    <p className="mt-2 text-[13px] leading-[1.55] text-[#4E5563]">
+                      {selectedProject.guestAccess.note}
+                    </p>
+                  )}
+
+                  <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    <div className="flex items-center justify-between rounded-lg border border-[#181D24]/[0.08] bg-white px-3.5 py-2.5">
+                      <div className="min-w-0">
+                        <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#747B8A]">
+                          Username
+                        </p>
+                        <p className="mt-0.5 truncate font-mono text-[13.5px] font-medium text-[#181D24]">
+                          {selectedProject.guestAccess.username}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCopy(
+                            selectedProject.guestAccess!.username,
+                            "username"
+                          )
+                        }
+                        aria-label="Salin username akun tamu"
+                        className="ml-3 inline-flex items-center gap-1 rounded-md border border-[#181D24]/10 bg-[#F5F3EF] px-2.5 py-1.5 text-[11px] font-medium text-[#181D24] transition-colors hover:bg-[#E9ECFA] hover:text-[#4F56B8]"
+                      >
+                        {copiedField === "username" ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-[#22A06B]" />
+                            <span>Tersalin</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>Salin</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+
+                    <div className="flex items-center justify-between rounded-lg border border-[#181D24]/[0.08] bg-white px-3.5 py-2.5">
+                      <div className="min-w-0">
+                        <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#747B8A]">
+                          Password
+                        </p>
+                        <p className="mt-0.5 truncate font-mono text-[13.5px] font-medium text-[#181D24]">
+                          {selectedProject.guestAccess.password}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleCopy(
+                            selectedProject.guestAccess!.password,
+                            "password"
+                          )
+                        }
+                        aria-label="Salin password akun tamu"
+                        className="ml-3 inline-flex items-center gap-1 rounded-md border border-[#181D24]/10 bg-[#F5F3EF] px-2.5 py-1.5 text-[11px] font-medium text-[#181D24] transition-colors hover:bg-[#E9ECFA] hover:text-[#4F56B8]"
+                      >
+                        {copiedField === "password" ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-[#22A06B]" />
+                            <span>Tersalin</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>Salin</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Full Honest Transparency Disclaimer Callout */}
               {selectedProject.fullDisclaimer && (
@@ -285,7 +428,7 @@ export default function SelectedWorks() {
 
                 <button
                   type="button"
-                  onClick={() => setSelectedProject(null)}
+                  onClick={closeModal}
                   className="rounded-lg border border-[#181D24]/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#181D24] transition-colors hover:bg-[#F5F3EF]"
                 >
                   Tutup

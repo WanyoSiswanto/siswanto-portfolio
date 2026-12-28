@@ -52,6 +52,12 @@ export type ProjectVisualType =
   | "linkedin"
   | "sql-analytics";
 
+export interface GuestAccess {
+  username: string;
+  password: string;
+  note?: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -67,23 +73,24 @@ export interface ProjectItem {
   fullDisclaimer?: string;
   externalUrl?: string;
   externalLabel?: string;
+  guestAccess?: GuestAccess;
 }
 
 export const PROJECTS: ProjectItem[] = [
   {
     id: "webapp-monitoring-gmp",
     title: "Web App Monitoring Kualifikasi, Kalibrasi & Validasi",
-    subtitle: "Inisiatif IT · 21 CFR Part 11 & GAMP 5",
+    subtitle: "Live Demo · 21 CFR Part 11 & GAMP 5",
     category: "IT & CSV",
     period: "2025 – Sekarang",
     organization: "Inisiatif Pribadi · Latar Belakang S1 Teknik Informatika",
     visualType: "valtrack",
     summary:
-      "Aplikasi web yang dirancang secara mandiri untuk memantau jadwal kualifikasi peralatan, sarana penunjang, status kalibrasi instrumen, dan validasi secara terpusat. Dibangun dengan mengacu pada prinsip 21 CFR Part 11 dan GAMP 5, mencakup kontrol akses berbasis peran, pencatatan audit trail, serta struktur basis data SQL.",
+      "Aplikasi web (CQ Enterprise) yang dirancang secara mandiri untuk memantau jadwal kalibrasi instrumen, kualifikasi peralatan & sarana penunjang, serta validasi secara terpusat. Dilengkapi ringkasan KPI, Master Data, Program Tahunan, dan Realisasi Eksekusi dengan mengacu pada prinsip 21 CFR Part 11 dan GAMP 5.",
     highlights: [
-      "Pemantauan terpusat jadwal rekualifikasi IQ/OQ/PQ, kalibrasi sensor, dan status validasi berkala dengan indikator tenggat otomatis.",
-      "Penerapan prinsip integritas data 21 CFR Part 11: otentikasi pengguna, pencatatan perubahan (audit trail), dan jejak revisi dokumen.",
-      "Pendekatan siklus hidup sistem berbasis risiko GAMP 5 yang memadukan pemahaman proses GMP di lapangan dengan arsitektur web dan basis data SQL.",
+      "Tiga modul terintegrasi — Kalibrasi, Kualifikasi (IQ/OQ/PQ), dan Validasi — masing-masing dilengkapi Dashboard, Master Data, Program Tahunan, dan Realisasi Eksekusi.",
+      "Pemantauan progres bulanan, tingkat kepatuhan (Compliance Rate), serta penandaan otomatis jadwal Due Soon, In Progress, hingga Overdue.",
+      "Penerapan prinsip integritas data 21 CFR Part 11 & pendekatan GAMP 5: kontrol akses berbasis peran (termasuk Mode Tamu Read-Only), audit trail, dan struktur basis data SQL.",
     ],
     standards: [
       "21 CFR Part 11",
@@ -97,6 +104,13 @@ export const PROJECTS: ProjectItem[] = [
       "Rancangan & inisiatif pribadi (mengacu prinsip 21 CFR Part 11 & GAMP 5, tanpa klaim lulus audit regulasi).",
     fullDisclaimer:
       "Catatan transparansi: Aplikasi ini merupakan sistem rancangan dan inisiatif pribadi yang dibangun dengan mengacu pada prinsip 21 CFR Part 11 dan GAMP 5, tanpa klaim telah melalui atau lulus audit regulasi resmi.",
+    externalUrl: "https://cq-enterprise.vercel.app",
+    externalLabel: "Buka Sistem Monitoring",
+    guestAccess: {
+      username: "tamu2",
+      password: "Tamu1234!",
+      note: "Akun tamu (Mode Read-Only) untuk meninjau tampilan dan modul aplikasi secara langsung.",
+    },
   },
   {
     id: "sterilisasi-media-fill",
