@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portofolio Profesional — Siswanto (Validation & Qualification Specialist)
 
-## Getting Started
+Website portofolio profesional single-page yang dibangun menggunakan **Next.js (App Router)**, **Tailwind CSS**, dan **Lucide Icons**, dikonfigurasi dengan static export (`output: "export"`) sehingga siap di-deploy gratis ke **Vercel** maupun **Cloudflare Pages**.
 
-First, run the development server:
+## Menjalankan Secara Lokal
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka `http://localhost:3000` pada browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Memperbarui Konten & CV
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Data Profil, Pengalaman, Pengujian, & Tautan LinkedIn**: seluruh data terpusat di [`src/data/portfolio.ts`](src/data/portfolio.ts). Anda dapat memperbarui tautan artikel/carousel LinkedIn pada variabel `LINKEDIN_POST_SLOTS`.
+2. **File CV PDF**: ganti file [`public/cv-siswanto.pdf`](public/cv-siswanto.pdf) dengan file CV final Anda menggunakan nama file yang sama (`cv-siswanto.pdf`).
 
-## Learn More
+## Build Produksi (Static Export)
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Hasil build statis akan tersimpan di folder `out/`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy Gratis
 
-## Deploy on Vercel
+### Opsi 1: Vercel
+1. Push repositori ini ke GitHub.
+2. Masuk ke [vercel.com](https://vercel.com), pilih **Add New Project**, lalu impor repositori.
+3. Framework Preset otomatis terdeteksi sebagai **Next.js** — langsung klik **Deploy**.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Opsi 2: Cloudflare Pages
+1. Push repositori ini ke GitHub.
+2. Masuk ke dashboard Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+3. Gunakan pengaturan build berikut:
+   - **Build command**: `npm run build`
+   - **Build output directory**: `out`
+4. Klik **Save and Deploy**.
