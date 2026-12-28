@@ -228,8 +228,8 @@ export default function SelectedWorks() {
             </div>
 
             {/* Modal Visual Header */}
-            <div className="aspect-[16/8] w-full overflow-hidden border-b border-[#181D24]/[0.08]">
-              <ProjectVisual type={selectedProject.visualType} />
+            <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#181D24]/[0.08]">
+              <ProjectVisual type={selectedProject.visualType} variant="modal" />
             </div>
 
             {/* Modal Content */}
