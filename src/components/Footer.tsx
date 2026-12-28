@@ -11,18 +11,21 @@ import {
   MapPin,
   Phone,
 } from "lucide-react";
-import { PROFILE } from "@/data/portfolio";
+import { useLanguage } from "@/context/LanguageContext";
+import { PORTFOLIO_COPY } from "@/data/translations";
 
 export default function Footer() {
+  const { lang } = useLanguage();
+  const { profile, footer } = PORTFOLIO_COPY[lang];
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
+      await navigator.clipboard.writeText(profile.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2400);
     } catch {
-      window.location.href = `mailto:${PROFILE.email}`;
+      window.location.href = `mailto:${profile.email}`;
     }
   };
 
@@ -40,34 +43,32 @@ export default function Footer() {
           <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Invitation & Primary Actions */}
             <div className="lg:col-span-6">
-              <p className="eyebrow-label">KONTAK</p>
+              <p className="eyebrow-label">{footer.eyebrow}</p>
               <h2 className="font-editorial mt-3 text-[1.9rem] leading-[1.14] font-medium tracking-[-0.018em] text-[#181D24] sm:text-[2.45rem]">
-                Mari berdiskusi tentang validasi atau peluang kolaborasi.
+                {footer.heading}
               </h2>
               <p className="mt-4 max-w-md text-[15px] leading-[1.68] text-[#4E5563]">
-                Terbuka untuk diskusi seputar peran Validation &amp;
-                Qualification, pemenuhan CPOB/GMP, maupun kolaborasi proyek data
-                dan sistem pemantauan kalibrasi.
+                {footer.description}
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <a
-                  href={PROFILE.whatsappHref}
+                  href={profile.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-lg bg-[#181D24] px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#2A313C]"
                 >
-                  <span>Kirim WhatsApp</span>
+                  <span>{footer.whatsappCta}</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </a>
 
                 <a
-                  href={PROFILE.cvPath}
-                  download
+                  href={profile.cvPath}
+                  download={profile.cvDownloadName}
                   className="inline-flex items-center gap-2 rounded-lg border border-[#181D24]/20 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#181D24] transition-colors hover:border-[#4F56B8] hover:text-[#4F56B8]"
                 >
                   <FileDown className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  <span>Unduh CV PDF</span>
+                  <span>{footer.downloadCv}</span>
                 </a>
               </div>
             </div>
@@ -83,14 +84,14 @@ export default function Footer() {
                     </span>
                     <div>
                       <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#747B8A]">
-                        Email
+                        {footer.emailLabel}
                       </dt>
                       <dd className="mt-0.5">
                         <a
-                          href={`mailto:${PROFILE.email}`}
+                          href={`mailto:${profile.email}`}
                           className="text-[14.5px] font-medium text-[#181D24] transition-colors hover:text-[#4F56B8]"
                         >
-                          {PROFILE.email}
+                          {profile.email}
                         </a>
                       </dd>
                     </div>
@@ -107,12 +108,12 @@ export default function Footer() {
                           className="h-3.5 w-3.5 text-[#22A06B]"
                           strokeWidth={2}
                         />
-                        <span>Tersalin</span>
+                        <span>{footer.copied}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="h-3.5 w-3.5" strokeWidth={1.75} />
-                        <span>Salin</span>
+                        <span>{footer.copy}</span>
                       </>
                     )}
                   </button>
@@ -125,14 +126,14 @@ export default function Footer() {
                   </span>
                   <div>
                     <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#747B8A]">
-                      Telepon / WhatsApp
+                      {footer.phoneLabel}
                     </dt>
                     <dd className="mt-0.5">
                       <a
-                        href={PROFILE.phoneHref}
+                        href={profile.phoneHref}
                         className="text-[14.5px] font-medium text-[#181D24] transition-colors hover:text-[#4F56B8]"
                       >
-                        {PROFILE.phone}
+                        {profile.phone}
                       </a>
                     </dd>
                   </div>
@@ -158,16 +159,16 @@ export default function Footer() {
                   </span>
                   <div>
                     <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#747B8A]">
-                      LinkedIn
+                      {footer.linkedinLabel}
                     </dt>
                     <dd className="mt-0.5">
                       <a
-                        href={PROFILE.linkedinUrl}
+                        href={profile.linkedinUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-[14.5px] font-medium text-[#181D24] transition-colors hover:text-[#4F56B8]"
                       >
-                        {PROFILE.linkedinLabel}
+                        {profile.linkedinLabel}
                       </a>
                     </dd>
                   </div>
@@ -180,10 +181,10 @@ export default function Footer() {
                   </span>
                   <div>
                     <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#747B8A]">
-                      Lokasi
+                      {footer.locationLabel}
                     </dt>
                     <dd className="mt-0.5 text-[14.5px] font-medium text-[#181D24]">
-                      {PROFILE.location}
+                      {profile.location}
                     </dd>
                   </div>
                 </div>
@@ -199,7 +200,7 @@ export default function Footer() {
               S<span className="text-[#666ED4]">.</span>
             </span>
             <span>
-              © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.title}
+              © {new Date().getFullYear()} {profile.name} · {profile.title}
             </span>
           </div>
 
@@ -207,7 +208,7 @@ export default function Footer() {
             href="#beranda"
             className="inline-flex items-center gap-1.5 font-medium text-[#4E5563] transition-colors hover:text-[#181D24]"
           >
-            <span>Kembali ke atas</span>
+            <span>{footer.backToTop}</span>
             <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.75} />
           </a>
         </div>

@@ -1,9 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CAREER_HISTORY } from "@/data/portfolio";
+import { useLanguage } from "@/context/LanguageContext";
+import { PORTFOLIO_COPY } from "@/data/translations";
 
 export default function CareerSection() {
+  const { lang } = useLanguage();
+  const { career } = PORTFOLIO_COPY[lang];
+
   return (
     <section
       id="pengalaman"
@@ -12,20 +16,18 @@ export default function CareerSection() {
       <div className="editorial-container">
         {/* Header */}
         <div className="max-w-2xl">
-          <p className="eyebrow-label">PERJALANAN KARIER</p>
+          <p className="eyebrow-label">{career.eyebrow}</p>
           <h2 className="font-editorial mt-2.5 text-[1.85rem] leading-[1.12] font-medium tracking-[-0.018em] text-[#181D24] sm:text-[2.45rem]">
-            Pengalaman Industri Farmasi
+            {career.heading}
           </h2>
           <p className="mt-3 text-[15px] leading-[1.68] text-[#4E5563]">
-            Rekam jejak lebih dari 12 tahun menangani kualifikasi peralatan,
-            sarana penunjang, validasi proses &amp; sterilisasi, serta
-            dokumentasi mutu CPOB/GMP secara berkesinambungan.
+            {career.intro}
           </p>
         </div>
 
         {/* Vertical Timeline */}
         <div className="relative mt-11 space-y-6 before:absolute before:top-3 before:bottom-3 before:left-[11px] before:w-px before:bg-[#181D24]/12 sm:space-y-7 sm:before:left-[15px]">
-          {CAREER_HISTORY.map((entry, index) => (
+          {career.history.map((entry, index) => (
             <motion.article
               key={entry.id}
               initial={{ opacity: 0, y: 14 }}
@@ -62,7 +64,7 @@ export default function CareerSection() {
                             aria-hidden="true"
                             className="h-1.5 w-1.5 rounded-full bg-[#22A06B]"
                           />
-                          Saat Ini
+                          {career.currentBadge}
                         </span>
                       )}
                     </div>

@@ -12,24 +12,27 @@ import {
   KeyRound,
   X,
 } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import {
-  PROFILE,
-  PROJECT_CATEGORIES,
-  PROJECTS,
-  type ProjectCategory,
-  type ProjectItem,
-} from "@/data/portfolio";
+  PORTFOLIO_COPY,
+  type ProjectCategoryKey,
+} from "@/data/translations";
 import ProjectVisual from "@/components/ProjectVisual";
 
 export default function SelectedWorks() {
+  const { lang } = useLanguage();
+  const copy = PORTFOLIO_COPY[lang];
   const [activeCategory, setActiveCategory] =
-    useState<ProjectCategory>("Semua");
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
+    useState<ProjectCategoryKey>("all");
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
     null
   );
   const [copiedField, setCopiedField] = useState<"username" | "password" | null>(
     null
   );
+
+  const selectedProject =
+    copy.projects.find((project) => project.id === selectedProjectId) ?? null;
 
   const handleCopy = async (
     value: string,
@@ -47,24 +50,26 @@ export default function SelectedWorks() {
   };
 
   const closeModal = () => {
-    setSelectedProject(null);
+    setSelectedProjectId(null);
     setCopiedField(null);
   };
 
   const filteredProjects =
-    activeCategory === "Semua"
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === activeCategory);
+    activeCategory === "all"
+      ? copy.projects
+      : copy.projects.filter(
+          (project) => project.categoryKey === activeCategory
+        );
 
   useEffect(() => {
-    if (!selectedProject) return;
+    if (!selectedProjectId) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setSelectedProject(null);
+        setSelectedProjectId(null);
         setCopiedField(null);
       }
     };
@@ -74,7 +79,7 @@ export default function SelectedWorks() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selectedProject]);
+  }, [selectedProjectId]);
 
   return (
     <section
@@ -85,18 +90,18 @@ export default function SelectedWorks() {
         {/* Section Header Row */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="eyebrow-label">PORTOFOLIO &amp; STUDI KASUS</p>
+            <p className="eyebrow-label">{copy.works.eyebrow}</p>
             <h2 className="font-editorial mt-2.5 text-[1.85rem] leading-[1.12] font-medium tracking-[-0.018em] text-[#181D24] sm:text-[2.45rem]">
-              Proyek &amp; Inisiatif Terpilih
+              {copy.works.heading}
             </h2>
           </div>
 
           <a
-            href={PROFILE.cvPath}
-            download
+            href={copy.profile.cvPath}
+            download={copy.profile.cvDownloadName}
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#4F56B8] transition-colors hover:text-[#181D24]"
           >
-            <span>Unduh CV Lengkap</span>
+            <span>{copy.works.downloadFullCv}</span>
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.85} />
           </a>
         </div>
@@ -104,25 +109,25 @@ export default function SelectedWorks() {
         {/* Interactive Category Filter Pills */}
         <div
           role="tablist"
-          aria-label="Filter kategori proyek"
+          aria-label={copy.works.filterAria}
           className="mt-7 flex flex-wrap items-center gap-2"
         >
-          {PROJECT_CATEGORIES.map((category) => {
-            const isActive = activeCategory === category;
+          {copy.works.categories.map((category) => {
+            const isActive = activeCategory === category.key;
             return (
               <button
-                key={category}
+                key={category.key}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActiveCategory(category)}
+                onClick={() => setActiveCategory(category.key)}
                 className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
                   isActive
                     ? "bg-[#181D24] text-white shadow-xs"
                     : "text-[#4E5563] hover:bg-[#181D24]/[0.06] hover:text-[#181D24]"
                 }`}
               >
-                {category}
+                {category.label}
               </button>
             );
           })}
@@ -135,7 +140,7 @@ export default function SelectedWorks() {
               key={project.id}
               type="button"
               onClick={() => {
-                setSelectedProject(project);
+                setSelectedProjectId(project.id);
                 setCopiedField(null);
               }}
               initial={{ opacity: 0, y: 14 }}
@@ -148,9 +153,9 @@ export default function SelectedWorks() {
               }}
               className="group flex flex-col overflow-hidden rounded-2xl border border-[#181D24]/[0.07] bg-white text-left shadow-[0_2px_12px_-4px_rgba(24,29,36,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#181D24]/[0.14] hover:shadow-[0_14px_32px_-12px_rgba(24,29,36,0.12)]"
             >
-              {/* Bespoke 16:10 Coded Preview */}
+              {/* Bespoke 16:10 Visual Preview */}
               <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#181D24]/[0.06]">
-                <ProjectVisual type={project.visualType} />
+                <ProjectVisual type={project.visualType} variant="card" />
               </div>
 
               {/* Card Body */}
@@ -173,7 +178,7 @@ export default function SelectedWorks() {
                   {project.guestAccess && (
                     <div className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-[#E9ECFA]/80 px-2.5 py-1 text-[11px] font-semibold text-[#4F56B8]">
                       <KeyRound className="h-3 w-3 shrink-0" strokeWidth={1.9} />
-                      <span>Tersedia Live Demo &amp; Akun Tamu</span>
+                      <span>{copy.works.liveDemoBadge}</span>
                     </div>
                   )}
                 </div>
@@ -183,7 +188,7 @@ export default function SelectedWorks() {
                   <div className="mt-3.5 rounded-lg border-l-2 border-[#666ED4] bg-[#F5F3EF] px-3 py-2">
                     <p className="text-[11.5px] leading-[1.45] text-[#4E5563]">
                       <span className="font-semibold text-[#181D24]">
-                        Catatan jujur:{" "}
+                        {copy.works.honestNotePrefix}
                       </span>
                       {project.cardDisclaimer}
                     </p>
@@ -208,10 +213,10 @@ export default function SelectedWorks() {
             onClick={(event) => event.stopPropagation()}
             className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#181D24]/10 bg-white shadow-2xl"
           >
-            {/* Dedicated Modal Top Bar (prevents close button from overlapping preview badges) */}
+            {/* Dedicated Modal Top Bar */}
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#181D24]/[0.08] bg-white/95 px-5 py-3.5 backdrop-blur-sm sm:px-6">
               <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4F56B8]">
-                <span>{selectedProject.category}</span>
+                <span>{selectedProject.categoryLabel}</span>
                 <span aria-hidden="true" className="text-[#747B8A]">
                   ·
                 </span>
@@ -220,7 +225,7 @@ export default function SelectedWorks() {
               <button
                 type="button"
                 onClick={closeModal}
-                aria-label="Tutup detail proyek"
+                aria-label={copy.works.closeModalAria}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#181D24]/10 bg-[#F5F3EF] text-[#181D24] transition-colors hover:bg-[#E9ECFA] hover:text-[#4F56B8]"
               >
                 <X className="h-4 w-4" strokeWidth={2} />
@@ -228,7 +233,7 @@ export default function SelectedWorks() {
             </div>
 
             {/* Modal Visual Header */}
-            <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#181D24]/[0.08]">
+            <div className="aspect-[16/8] w-full overflow-hidden border-b border-[#181D24]/[0.08]">
               <ProjectVisual type={selectedProject.visualType} variant="modal" />
             </div>
 
@@ -259,7 +264,7 @@ export default function SelectedWorks() {
                         strokeWidth={1.85}
                       />
                       <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#181D24]">
-                        Akses Live Demo (Akun Tamu)
+                        {copy.works.guestAccessTitle}
                       </h4>
                     </div>
                     {selectedProject.externalUrl && (
@@ -287,7 +292,7 @@ export default function SelectedWorks() {
                     <div className="flex items-center justify-between rounded-lg border border-[#181D24]/[0.08] bg-white px-3.5 py-2.5">
                       <div className="min-w-0">
                         <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#747B8A]">
-                          Username
+                          {copy.works.usernameLabel}
                         </p>
                         <p className="mt-0.5 truncate font-mono text-[13.5px] font-medium text-[#181D24]">
                           {selectedProject.guestAccess.username}
@@ -301,18 +306,18 @@ export default function SelectedWorks() {
                             "username"
                           )
                         }
-                        aria-label="Salin username akun tamu"
+                        aria-label={copy.works.copyUsernameAria}
                         className="ml-3 inline-flex items-center gap-1 rounded-md border border-[#181D24]/10 bg-[#F5F3EF] px-2.5 py-1.5 text-[11px] font-medium text-[#181D24] transition-colors hover:bg-[#E9ECFA] hover:text-[#4F56B8]"
                       >
                         {copiedField === "username" ? (
                           <>
                             <Check className="h-3.5 w-3.5 text-[#22A06B]" />
-                            <span>Tersalin</span>
+                            <span>{copy.works.copied}</span>
                           </>
                         ) : (
                           <>
                             <Copy className="h-3.5 w-3.5" />
-                            <span>Salin</span>
+                            <span>{copy.works.copy}</span>
                           </>
                         )}
                       </button>
@@ -321,7 +326,7 @@ export default function SelectedWorks() {
                     <div className="flex items-center justify-between rounded-lg border border-[#181D24]/[0.08] bg-white px-3.5 py-2.5">
                       <div className="min-w-0">
                         <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#747B8A]">
-                          Password
+                          {copy.works.passwordLabel}
                         </p>
                         <p className="mt-0.5 truncate font-mono text-[13.5px] font-medium text-[#181D24]">
                           {selectedProject.guestAccess.password}
@@ -335,18 +340,18 @@ export default function SelectedWorks() {
                             "password"
                           )
                         }
-                        aria-label="Salin password akun tamu"
+                        aria-label={copy.works.copyPasswordAria}
                         className="ml-3 inline-flex items-center gap-1 rounded-md border border-[#181D24]/10 bg-[#F5F3EF] px-2.5 py-1.5 text-[11px] font-medium text-[#181D24] transition-colors hover:bg-[#E9ECFA] hover:text-[#4F56B8]"
                       >
                         {copiedField === "password" ? (
                           <>
                             <Check className="h-3.5 w-3.5 text-[#22A06B]" />
-                            <span>Tersalin</span>
+                            <span>{copy.works.copied}</span>
                           </>
                         ) : (
                           <>
                             <Copy className="h-3.5 w-3.5" />
-                            <span>Salin</span>
+                            <span>{copy.works.copy}</span>
                           </>
                         )}
                       </button>
@@ -371,7 +376,7 @@ export default function SelectedWorks() {
               {/* Key Highlights */}
               <div className="mt-6">
                 <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#181D24]">
-                  Ruang Lingkup &amp; Kontribusi
+                  {copy.works.scopeHeading}
                 </h4>
                 <ul className="mt-3 space-y-2.5">
                   {selectedProject.highlights.map((item) => (
@@ -392,7 +397,7 @@ export default function SelectedWorks() {
               {/* Standards & Tools Chips */}
               <div className="mt-6">
                 <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#181D24]">
-                  Standar &amp; Perangkat
+                  {copy.works.standardsHeading}
                 </h4>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {selectedProject.standards.map((tag) => (
@@ -416,13 +421,14 @@ export default function SelectedWorks() {
                     className="inline-flex items-center gap-2 rounded-lg bg-[#181D24] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#2A313C]"
                   >
                     <span>
-                      {selectedProject.externalLabel ?? "Buka Tautan"}
+                      {selectedProject.externalLabel ??
+                        copy.works.defaultExternalLabel}
                     </span>
                     <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
                   </a>
                 ) : (
                   <span className="text-xs text-[#747B8A]">
-                    Dokumentasi &amp; rincian teknis tersedia saat diskusi.
+                    {copy.works.discussionNote}
                   </span>
                 )}
 
@@ -431,7 +437,7 @@ export default function SelectedWorks() {
                   onClick={closeModal}
                   className="rounded-lg border border-[#181D24]/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#181D24] transition-colors hover:bg-[#F5F3EF]"
                 >
-                  Tutup
+                  {copy.works.closeButton}
                 </button>
               </div>
             </div>

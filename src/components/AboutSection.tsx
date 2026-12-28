@@ -7,11 +7,9 @@ import {
   GraduationCap,
   ShieldCheck,
 } from "lucide-react";
-import {
-  EDUCATION_AND_READINESS,
-  HERO_METRICS,
-  type HeroMetric,
-} from "@/data/portfolio";
+import { useLanguage } from "@/context/LanguageContext";
+import type { HeroMetric } from "@/data/portfolio";
+import { PORTFOLIO_COPY } from "@/data/translations";
 
 function MetricIcon({ icon }: { icon: HeroMetric["icon"] }) {
   switch (icon) {
@@ -27,6 +25,9 @@ function MetricIcon({ icon }: { icon: HeroMetric["icon"] }) {
 }
 
 export default function AboutSection() {
+  const { lang } = useLanguage();
+  const { about } = PORTFOLIO_COPY[lang];
+
   return (
     <section
       id="tentang"
@@ -42,64 +43,57 @@ export default function AboutSection() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
           >
-            <p className="eyebrow-label">TENTANG SAYA</p>
+            <p className="eyebrow-label">{about.eyebrow}</p>
 
             <h2 className="font-editorial mt-3 text-[1.6rem] leading-[1.24] font-medium tracking-[-0.012em] text-[#181D24] sm:text-[2.05rem]">
-              Dua belas tahun menjaga kepatuhan CPOB/GMP — memadukan ketelitian
-              validasi farmasi dengan rekayasa data SQL &amp; sistem.
+              {about.heading}
             </h2>
 
             <div className="mt-6 space-y-4 text-[15.5px] leading-[1.72] text-[#4E5563]">
               <p>
-                Memulai perjalanan dari latar belakang Analis Kimia di{" "}
+                {about.paragraph1.beforeSmk}
                 <span className="font-medium text-[#181D24]">
-                  SMK Chemica Bandung
+                  {about.paragraph1.smk}
                 </span>
-                , saya telah berkarya lebih dari 12 tahun di industri manufaktur
-                farmasi GMP melalui peran di{" "}
+                {about.paragraph1.afterSmk}
                 <span className="font-medium text-[#181D24]">
-                  PT Rohto Laboratories Indonesia
+                  {about.paragraph1.rohto}
                 </span>
                 ,{" "}
-                <span className="font-medium text-[#181D24]">PT Meprofarm</span>
-                , hingga saat ini sebagai Qualification Staff di{" "}
                 <span className="font-medium text-[#181D24]">
-                  PT Holi Pharma
+                  {about.paragraph1.meprofarm}
                 </span>
-                . Pengalaman lapangan tersebut membentuk ketelitian saya dalam
-                eksekusi IQ/OQ/PQ, validasi sterilisasi &amp; Media Fill,
-                kualifikasi HVAC cleanroom, kalibrasi, hingga koordinasi lintas
-                fungsi bersama QA, Produksi, Engineering, dan vendor.
+                {about.paragraph1.beforeHoli}
+                <span className="font-medium text-[#181D24]">
+                  {about.paragraph1.holi}
+                </span>
+                {about.paragraph1.afterHoli}
               </p>
 
               <p>
-                Untuk menjawab kebutuhan digitalisasi mutu farmasi modern, saya
-                menyelesaikan pendidikan{" "}
+                {about.paragraph2.beforeUnikom}
                 <span className="font-medium text-[#181D24]">
-                  S1 Teknik Informatika di Universitas Komputer Indonesia
-                  (UNIKOM)
-                </span>{" "}
-                pada November 2025 serta pelatihan{" "}
+                  {about.paragraph2.unikom}
+                </span>
+                {about.paragraph2.afterUnikom}
                 <span className="font-medium text-[#181D24]">
-                  Data Analyst Course di Refocus Academy Digital
-                </span>{" "}
-                (Juni–September 2023). Perpaduan domain GMP dengan keahlian{" "}
+                  {about.paragraph2.refocus}
+                </span>
+                {about.paragraph2.afterRefocus}
                 <span className="font-medium text-[#181D24]">
-                  SQL, Python, dan Microsoft Excel
-                </span>{" "}
-                memungkinkan saya mengolah data pengukuran validasi, memantau
-                jadwal kalibrasi, serta mendukung penerapan CSV berbasis prinsip
-                21 CFR Part 11 dan GAMP 5 secara sistematis.
+                  {about.paragraph2.skills}
+                </span>
+                {about.paragraph2.afterSkills}
               </p>
             </div>
 
             {/* Compact Personal Readiness & Attributes Strip */}
             <div className="mt-8 rounded-2xl border border-[#181D24]/[0.07] bg-white p-5 sm:p-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4F56B8]">
-                Ringkasan Kesiapan &amp; Profil Pribadi
+                {about.readinessTitle}
               </p>
               <dl className="mt-4 divide-y divide-[#181D24]/[0.07]">
-                {EDUCATION_AND_READINESS.attributes.map((attr) => (
+                {about.attributes.map((attr) => (
                   <div
                     key={attr.label}
                     className="grid grid-cols-1 gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-12 sm:gap-4"
@@ -125,7 +119,7 @@ export default function AboutSection() {
             className="flex flex-col justify-between gap-4 lg:col-span-5"
           >
             <div className="space-y-4">
-              {HERO_METRICS.map((metric) => (
+              {about.metrics.map((metric) => (
                 <div
                   key={metric.label}
                   className="flex items-start gap-4 rounded-2xl border border-[#181D24]/[0.07] bg-white p-5 shadow-[0_2px_12px_-6px_rgba(24,29,36,0.05)]"
@@ -151,10 +145,10 @@ export default function AboutSection() {
             {/* Compact Education Ledger Card */}
             <div className="rounded-2xl border border-[#181D24]/[0.07] bg-[#EFECE6]/75 p-5 sm:p-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4F56B8]">
-                Pendidikan &amp; Pelatihan
+                {about.educationTitle}
               </p>
               <ul className="mt-4 space-y-4">
-                {EDUCATION_AND_READINESS.education.map((edu) => (
+                {about.education.map((edu) => (
                   <li
                     key={edu.institution}
                     className="border-l-2 border-[#666ED4]/45 pl-3.5"

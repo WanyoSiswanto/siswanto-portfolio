@@ -1,64 +1,21 @@
+"use client";
+
 import Image from "next/image";
-import { ProjectVisualType } from "@/data/portfolio";
+import { useLanguage } from "@/context/LanguageContext";
+import type { ProjectVisualType } from "@/data/portfolio";
+import { PORTFOLIO_COPY } from "@/data/translations";
 
 interface ProjectVisualProps {
   type: ProjectVisualType;
   variant?: "card" | "modal";
 }
 
-interface ProjectVisualConfig {
-  src: string;
-  alt: string;
-  badge: string;
-  objectPosition: "object-top" | "object-center";
-  isLiveApp?: boolean;
-}
-
-const PROJECT_VISUALS: Record<ProjectVisualType, ProjectVisualConfig> = {
-  valtrack: {
-    src: "/images/thumb-cq-enterprise.png",
-    alt: "Tangkapan layar antarmuka aplikasi web CQ Enterprise menampilkan dasbor monitoring kualifikasi, tingkat kepatuhan, kartu KPI, dan grafik status eksekusi program bulanan",
-    badge: "Live App · 21 CFR Part 11",
-    objectPosition: "object-top",
-    isLiveApp: true,
-  },
-  sterilization: {
-    src: "/images/thumb-sterilization.png",
-    alt: "Ilustrasi ruang sterilisasi autoclave baja tahan karat di laboratorium farmasi GMP dengan vial uji media fill dan sensor termokopel validasi suhu",
-    badge: "Autoclave & Media Fill",
-    objectPosition: "object-center",
-  },
-  hvac: {
-    src: "/images/thumb-hvac.png",
-    alt: "Ilustrasi interior cleanroom farmasi GMP dengan panel filter HEPA di plafon, pengukur tekanan diferensial pada dinding, serta instrumen pemantau aliran udara dan partikel",
-    badge: "HVAC & Cleanroom",
-    objectPosition: "object-center",
-  },
-  lifecycle: {
-    src: "/images/thumb-lifecycle.png",
-    alt: "Ilustrasi mesin produksi farmasi baja tahan karat di ruang produksi GMP dengan perangkat dokumentasi kualifikasi IQ/OQ/PQ di meja inspeksi",
-    badge: "FAT/SAT · IQ/OQ/PQ",
-    objectPosition: "object-center",
-  },
-  linkedin: {
-    src: "/images/thumb-linkedin.png",
-    alt: "Ilustrasi meja kerja editorial dengan laptop menampilkan skema edukasi teknis CSV dan GAMP 5 bersama buku catatan serta gambar teknik HVAC",
-    badge: "CSV · GAMP 5 · HVAC",
-    objectPosition: "object-center",
-  },
-  "sql-analytics": {
-    src: "/images/thumb-sql-analytics.png",
-    alt: "Ilustrasi layar monitor menampilkan grafik tren suhu dan kepatuhan kalibrasi berbasis SQL dan Python bersama data logger laboratorium di meja kerja",
-    badge: "SQL · Python · Excel",
-    objectPosition: "object-center",
-  },
-};
-
 export default function ProjectVisual({
   type,
   variant = "card",
 }: ProjectVisualProps) {
-  const visual = PROJECT_VISUALS[type];
+  const { lang } = useLanguage();
+  const visual = PORTFOLIO_COPY[lang].projectVisuals[type];
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#F5F3EF]">

@@ -1,9 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { EXPERTISE_PILLARS } from "@/data/portfolio";
+import { useLanguage } from "@/context/LanguageContext";
+import { PORTFOLIO_COPY } from "@/data/translations";
 
 export default function ExpertiseSection() {
+  const { lang } = useLanguage();
+  const { expertise } = PORTFOLIO_COPY[lang];
+
   return (
     <section
       id="keahlian"
@@ -13,20 +17,19 @@ export default function ExpertiseSection() {
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="eyebrow-label">KOMPETENSI INTI</p>
+            <p className="eyebrow-label">{expertise.eyebrow}</p>
             <h2 className="font-editorial mt-2.5 text-[1.85rem] leading-[1.12] font-medium tracking-[-0.018em] text-[#181D24] sm:text-[2.45rem]">
-              Keahlian Validasi Farmasi &amp; Data
+              {expertise.heading}
             </h2>
           </div>
           <p className="max-w-md text-[14.5px] leading-[1.65] text-[#4E5563]">
-            Empat pilar kapabilitas utama yang memadukan standar mutu CPOB/GMP
-            di lapangan dengan pengolahan data SQL, Python, dan Microsoft Excel.
+            {expertise.intro}
           </p>
         </div>
 
         {/* Numbered 01-04 Editorial Grid */}
         <div className="mt-11 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7">
-          {EXPERTISE_PILLARS.map((pillar, index) => (
+          {expertise.pillars.map((pillar, index) => (
             <motion.div
               key={pillar.number}
               initial={{ opacity: 0, y: 14 }}
@@ -45,7 +48,7 @@ export default function ExpertiseSection() {
                     {pillar.number}
                   </span>
                   <span className="text-[11px] font-medium text-[#747B8A]">
-                    CPOB / GMP &amp; Teknis
+                    {expertise.pillarTag}
                   </span>
                 </div>
 

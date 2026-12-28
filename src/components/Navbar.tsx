@@ -1,15 +1,66 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, FileDown, Menu, X } from "lucide-react";
-import { NAV_ITEMS, PROFILE } from "@/data/portfolio";
+import { ArrowRight, FileDown, Globe, Menu, X } from "lucide-react";
+import { useLanguage, type Language } from "@/context/LanguageContext";
+import { PORTFOLIO_COPY } from "@/data/translations";
+
+function LanguageSwitcher({
+  lang,
+  setLang,
+  ariaLabel,
+  compact = false,
+}: {
+  lang: Language;
+  setLang: (next: Language) => void;
+  ariaLabel: string;
+  compact?: boolean;
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      className={`inline-flex items-center rounded-lg border border-[#181D24]/12 bg-white/85 p-0.5 shadow-2xs ${
+        compact ? "gap-0.5" : "gap-1"
+      }`}
+    >
+      {!compact && (
+        <Globe
+          aria-hidden="true"
+          className="ml-1.5 h-3.5 w-3.5 text-[#747B8A]"
+          strokeWidth={1.75}
+        />
+      )}
+      {(["id", "en"] as const).map((code) => {
+        const active = lang === code;
+        return (
+          <button
+            key={code}
+            type="button"
+            onClick={() => setLang(code)}
+            aria-pressed={active}
+            className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors ${
+              active
+                ? "bg-[#181D24] text-white"
+                : "text-[#4E5563] hover:text-[#181D24]"
+            }`}
+          >
+            {code.toUpperCase()}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function Navbar() {
+  const { lang, setLang } = useLanguage();
+  const copy = PORTFOLIO_COPY[lang];
   const [activeId, setActiveId] = useState<string>("beranda");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const sectionIds = NAV_ITEMS.map((item) => item.id);
+    const sectionIds = copy.navItems.map((item) => item.id);
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -33,7 +84,7 @@ export default function Navbar() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [copy.navItems]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -51,7 +102,7 @@ export default function Navbar() {
         {/* Left: Editorial Monogram */}
         <a
           href="#beranda"
-          aria-label={`${PROFILE.name} — Beranda`}
+          aria-label={copy.nav.homeAria}
           className="font-editorial text-[26px] font-bold leading-none tracking-tight text-[#181D24] transition-opacity hover:opacity-80"
         >
           S<span className="text-[#666ED4]">.</span>
@@ -59,10 +110,10 @@ export default function Navbar() {
 
         {/* Center: Desktop Uppercase Tracked Navigation */}
         <nav
-          aria-label="Navigasi utama"
-          className="hidden items-center gap-7 md:flex lg:gap-9"
+          aria-label={copy.nav.mainNavAria}
+          className="hidden items-center gap-6 md:flex lg:gap-8"
         >
-          {NAV_ITEMS.map((item) => {
+          {copy.navItems.map((item) => {
             const isActive = activeId === item.id;
             return (
               <a
@@ -87,32 +138,47 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right: Primary Dark Pill CTA (Desktop) */}
-        <div className="hidden items-center md:flex">
+        {/* Right: Language Switcher + Primary Dark Pill CTA (Desktop) */}
+        <div className="hidden items-center gap-3 md:flex">
+          <LanguageSwitcher
+            lang={lang}
+            setLang={setLang}
+            ariaLabel={copy.nav.langSwitchAria}
+          />
           <a
             href="#kontak"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#181D24] px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#2A313C]"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#181D24] px-4 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#2A313C] lg:px-5"
           >
-            <span>Hubungi Saya</span>
+            <span>{copy.nav.contactCta}</span>
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
           </a>
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation-drawer"
-          aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#181D24] transition-colors hover:bg-[#181D24]/[0.06] md:hidden"
-        >
-          {mobileOpen ? (
-            <X className="h-5 w-5" strokeWidth={1.75} />
-          ) : (
-            <Menu className="h-5 w-5" strokeWidth={1.75} />
-          )}
-        </button>
+        {/* Mobile Right Controls: Compact Language Switcher + Menu Button */}
+        <div className="flex items-center gap-2 md:hidden">
+          <LanguageSwitcher
+            lang={lang}
+            setLang={setLang}
+            ariaLabel={copy.nav.langSwitchAria}
+            compact
+          />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation-drawer"
+            aria-label={
+              mobileOpen ? copy.nav.closeMenuAria : copy.nav.openMenuAria
+            }
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#181D24] transition-colors hover:bg-[#181D24]/[0.06]"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" strokeWidth={1.75} />
+            ) : (
+              <Menu className="h-5 w-5" strokeWidth={1.75} />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Slide-Down Drawer */}
@@ -122,7 +188,7 @@ export default function Navbar() {
           className="border-t border-[#181D24]/[0.08] bg-[#F5F3EF]/98 backdrop-blur-md md:hidden"
         >
           <div className="editorial-container flex flex-col gap-1 py-4">
-            {NAV_ITEMS.map((item) => {
+            {copy.navItems.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <a
@@ -155,17 +221,17 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#181D24] px-4 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#2A313C]"
               >
-                <span>Hubungi Saya</span>
+                <span>{copy.nav.contactCta}</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
               </a>
               <a
-                href={PROFILE.cvPath}
-                download
+                href={copy.profile.cvPath}
+                download={copy.profile.cvDownloadName}
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#181D24]/20 bg-white px-4 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#181D24] transition-colors hover:border-[#4F56B8] hover:text-[#4F56B8]"
               >
                 <FileDown className="h-3.5 w-3.5" strokeWidth={1.75} />
-                <span>Unduh CV PDF</span>
+                <span>{copy.nav.downloadCv}</span>
               </a>
             </div>
           </div>
