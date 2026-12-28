@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "@/data/portfolio";
 
@@ -10,18 +11,15 @@ export function Navbar() {
   const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 18);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const sectionIds = NAV_ITEMS.map((item) => item.href.replace("#", ""));
-    const elements = sectionIds
+    const ids = ["about", "expertise", "works", "contact"];
+    const elements = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
 
@@ -35,10 +33,7 @@ export function Navbar() {
           }
         });
       },
-      {
-        rootMargin: "-25% 0px -60% 0px",
-        threshold: 0,
-      }
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -46,74 +41,68 @@ export function Navbar() {
   }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#F5F0E6]/92 backdrop-blur-md border-b border-[#C8B48A]/65 shadow-[0_2px_16px_rgba(30,59,47,0.05)]"
-          : "bg-[#F5F0E6]/80 backdrop-blur-sm border-b border-[#C8B48A]/35"
-      }`}
-    >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-        <div className="flex h-16 sm:h-[4.25rem] items-center justify-between gap-4">
-          {/* Brand / Name */}
+    <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3.5 sm:px-6 pointer-events-none">
+      <div className="mx-auto max-w-6xl pointer-events-auto">
+        <div
+          className={`flex h-14 sm:h-[3.75rem] items-center justify-between gap-3 rounded-full border px-3.5 sm:px-5 transition-all duration-300 ${
+            scrolled
+              ? "border-white/15 bg-[#0F1B29]/92 backdrop-blur-xl shadow-[0_14px_40px_rgba(5,10,18,0.52)]"
+              : "border-white/12 bg-[#0F1B29]/78 backdrop-blur-md shadow-[0_8px_28px_rgba(5,10,18,0.35)]"
+          }`}
+        >
+          {/* Left: Brand Name */}
           <a
-            href="#beranda"
+            href="#hero"
             id="nav-brand-home"
-            className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3B2F] rounded-sm"
+            className="group flex items-center gap-2.5 shrink-0 pl-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C89B4B] rounded-full"
           >
             <span
-              className="flex h-9 w-9 items-center justify-center border border-[#1E3B2F] bg-[#1E3B2F] font-mono text-xs font-semibold tracking-wider text-[#F5F0E6] transition-colors group-hover:bg-[#F5F0E6] group-hover:text-[#1E3B2F]"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C89B4B]/60 bg-[#C89B4B]/15 font-mono text-[11px] font-bold tracking-wider text-[#C89B4B] transition-colors group-hover:bg-[#C89B4B] group-hover:text-[#0F1B29]"
               aria-hidden="true"
             >
               SW
             </span>
-            <div className="flex flex-col">
-              <span className="text-[15px] font-bold tracking-[-0.02em] text-[#1E3B2F] leading-none">
-                {PROFILE.name}
-              </span>
-              <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C6E63] leading-none">
-                Validation &amp; Qualification
-              </span>
-            </div>
+            <span className="text-[15px] sm:text-base font-bold tracking-[-0.02em] text-white">
+              {PROFILE.name}
+            </span>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-1 lg:gap-2">
+          {/* Center: Navigation Links */}
+          <nav
+            aria-label="Navigasi utama"
+            className="hidden md:flex items-center gap-1 lg:gap-2"
+          >
             {NAV_ITEMS.map((item) => {
-              const id = item.href.replace("#", "");
-              const isActive = activeId === id;
+              const targetId = item.href.replace("#", "");
+              const isActive =
+                activeId === targetId ||
+                (targetId === "experience" && activeId === "works");
               return (
                 <a
                   key={item.href}
                   href={item.href}
-                  id={`nav-link-${id}`}
-                  className={`relative px-3 py-2 text-[13px] font-medium transition-colors rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3B2F] ${
+                  id={`nav-link-${targetId}`}
+                  className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C89B4B] ${
                     isActive
-                      ? "text-[#1E3B2F]"
-                      : "text-[#42584D] hover:text-[#1E3B2F]"
+                      ? "bg-white/10 text-white"
+                      : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
                   }`}
                 >
                   {item.label}
-                  <span
-                    className={`absolute inset-x-3 bottom-0.5 h-[1.5px] bg-[#1E3B2F] transition-transform duration-200 origin-left ${
-                      isActive ? "scale-x-100" : "scale-x-0"
-                    }`}
-                    aria-hidden="true"
-                  />
                 </a>
               );
             })}
           </nav>
 
-          {/* Desktop CTA + Mobile Toggle */}
+          {/* Right: Gold Pill CTA + Mobile Toggle */}
           <div className="flex items-center gap-2 shrink-0">
             <a
               href={PROFILE.cvHref}
               download="CV-Siswanto-Validation-Qualification.pdf"
               id="nav-download-cv"
-              className="inline-flex h-10 items-center gap-1.5 sm:gap-2 whitespace-nowrap border border-[#1E3B2F] bg-[#1E3B2F] px-3 sm:px-4 text-xs sm:text-[13px] font-semibold text-[#F5F0E6] transition-all duration-200 hover:bg-[#294E3E] active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3B2F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F0E6]"
+              className="inline-flex h-9 sm:h-10 items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-full bg-[#C89B4B] px-3.5 sm:px-5 text-xs sm:text-[13px] font-bold text-[#0F1B29] transition-all duration-200 hover:bg-[#D8AD5E] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F1B29]"
             >
-              <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+              <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={2.2} />
               <span>Download CV</span>
             </a>
 
@@ -123,38 +112,46 @@ export function Navbar() {
               aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex md:hidden h-10 w-10 shrink-0 items-center justify-center border border-[#C8B48A] bg-[#FBF8F2] text-[#1E3B2F] transition-colors hover:bg-[#ECE4D5]"
+              className="inline-flex md:hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-colors hover:bg-white/12 cursor-pointer"
             >
               {mobileOpen ? (
-                <X className="h-4 w-4" strokeWidth={1.8} />
+                <X className="h-4 w-4" strokeWidth={2} />
               ) : (
-                <Menu className="h-4 w-4" strokeWidth={1.8} />
+                <Menu className="h-4 w-4" strokeWidth={2} />
               )}
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Mobile Drawer */}
-      {mobileOpen ? (
-        <div className="md:hidden border-t border-[#C8B48A]/60 bg-[#FBF8F2] px-5 py-4 shadow-md">
-          <nav aria-label="Navigasi seluler" className="flex flex-col divide-y divide-[#C8B48A]/35">
-            {NAV_ITEMS.map((item, idx) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between py-3 text-sm font-medium text-[#1E3B2F] hover:text-[#7F8C6A] transition-colors"
-              >
-                <span>{item.label}</span>
-                <span className="font-mono text-[11px] text-[#7F8C6A]">
-                  0{idx + 1}
-                </span>
-              </a>
-            ))}
-          </nav>
-        </div>
-      ) : null}
+        {/* Mobile Floating Drawer */}
+        <AnimatePresence>
+          {mobileOpen ? (
+            <motion.div
+              initial={{ opacity: 0, y: -10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="md:hidden mt-2.5 overflow-hidden rounded-2xl border border-white/15 bg-[#0F1B29]/95 backdrop-blur-xl px-4 py-3 shadow-2xl"
+            >
+              <nav aria-label="Navigasi seluler" className="flex flex-col divide-y divide-white/10">
+                {NAV_ITEMS.map((item, idx) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-between py-3 text-sm font-medium text-slate-100 hover:text-[#C89B4B] transition-colors"
+                  >
+                    <span>{item.label}</span>
+                    <span className="font-mono text-[11px] text-[#C89B4B]/80">
+                      0{idx + 1}
+                    </span>
+                  </a>
+                ))}
+              </nav>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+      </div>
     </header>
   );
 }

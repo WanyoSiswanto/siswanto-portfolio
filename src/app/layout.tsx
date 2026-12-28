@@ -17,15 +17,14 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Siswanto — Validation & Qualification Specialist | Farmasi GMP & CSV",
+  title: "Siswanto — Validation & Qualification Specialist | GMP & CSV",
   description:
-    "Portofolio profesional Siswanto, Validation & Qualification Specialist dengan pengalaman 12+ tahun di industri manufaktur farmasi (IQ, OQ, PQ, Sterilization Validation, HVAC, CSV) serta keahlian S1 Teknik Informatika & Data Analytics.",
+    "Portofolio personal branding Siswanto, Validation & Qualification Specialist dengan 12+ tahun pengalaman industri farmasi GMP (IQ, OQ, PQ, Sterilization Validation, Media Fill, HVAC, CSV) serta lulusan S1 Teknik Informatika & Data Analytics.",
   keywords: [
     "Siswanto",
     "Validation Specialist",
     "Qualification Specialist",
-    "GMP",
-    "CPOB",
+    "GMP Compliance",
     "IQ OQ PQ",
     "Sterilization Validation",
     "Media Fill",
@@ -38,9 +37,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Siswanto" }],
   openGraph: {
-    title: "Siswanto — Validation & Qualification Specialist",
+    title: "Siswanto — Your Validation & Quality Partner",
     description:
-      "12+ tahun pengalaman validasi, kualifikasi peralatan, dan kalibrasi sesuai GMP di industri farmasi, dipadukan dengan S1 Teknik Informatika & analitik data.",
+      "12+ tahun pengalaman validasi & kualifikasi farmasi GMP dipadukan dengan S1 Teknik Informatika dan analitik data.",
     type: "website",
     locale: "id_ID",
   },
@@ -56,7 +55,7 @@ export default function RootLayout({
       lang="id"
       className={`${plusJakartaSans.variable} ${jetBrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#F5F0E6] text-[#1E3B2F] font-sans selection:bg-[#1E3B2F] selection:text-[#F5F0E6]">
+      <body className="min-h-full bg-[#0F1B29] text-[#111827] font-sans selection:bg-[#C89B4B] selection:text-[#0F1B29]">
         {children}
       </body>
     </html>

@@ -1,125 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #F5F0E6;
-  --bg-surface: #FBF8F2;
-  --bg-subtle: #ECE4D5;
-  --ink-primary: #1E3B2F;
-  --ink-body: #324A3F;
-  --ink-muted: #5C6E63;
-  --accent-secondary: #7F8C6A;
-  --accent-border: #C8B48A;
-  --accent-border-soft: rgba(200, 180, 138, 0.45);
+  --navy-deep: #0F1B29;
+  --navy-elevated: #152538;
+  --navy-darker: #0B1420;
+  --gold-accent: #C89B4B;
+  --gold-hover: #D8AD5E;
+  --light-surface: #FFFFFF;
+  --light-muted: #F5F7FA;
+  --ink-dark: #111827;
+  --ink-secondary: #4B5563;
 }
 
 @theme inline {
-  --color-cream: var(--bg-primary);
-  --color-surface: var(--bg-surface);
-  --color-sand: var(--bg-subtle);
-  --color-forest: var(--ink-primary);
-  --color-pine: var(--ink-body);
-  --color-slate-ink: var(--ink-muted);
-  --color-sage: var(--accent-secondary);
-  --color-brass: var(--accent-border);
+  --color-navy: var(--navy-deep);
+  --color-navy-elevated: var(--navy-elevated);
+  --color-navy-darker: var(--navy-darker);
+  --color-gold: var(--gold-accent);
+  --color-gold-hover: var(--gold-hover);
+  --color-surface-light: var(--light-surface);
+  --color-surface-soft: var(--light-muted);
+  --color-ink: var(--ink-dark);
+  --color-ink-muted: var(--ink-secondary);
   --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-primary);
-  color: var(--ink-primary);
+  background-color: var(--navy-deep);
+  color: var(--ink-dark);
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--ink-primary);
+  background-color: var(--navy-deep);
+  color: var(--ink-dark);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Editorial warm paper surface texture (ultra-subtle, zero clutter) */
-.paper-grain {
-  background-image: radial-gradient(rgba(30, 59, 47, 0.035) 0.75px, transparent 0.75px);
-  background-size: 24px 24px;
+/* Subtle executive dark texture for Navy bands */
+.navy-texture {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(200, 155, 75, 0.08), transparent 55%),
+    radial-gradient(rgba(255, 255, 255, 0.045) 0.75px, transparent 0.75px);
+  background-size: 100% 100%, 28px 28px;
 }
 
-/* Section scroll offset for sticky navbar */
-section[id] {
-  scroll-margin-top: 5.5rem;
+/* Smooth hero backdrop gradient */
+.hero-navy-bg {
+  background:
+    radial-gradient(62% 58% at 50% 42%, rgba(30, 56, 86, 0.72) 0%, rgba(15, 27, 41, 0.94) 68%, #0B1420 100%),
+    linear-gradient(180deg, #132234 0%, #0F1B29 55%, #0B1420 100%);
+}
+
+/* Hide scrollbars cleanly for horizontal editorial carousel */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Selection styling */
 ::selection {
-  background-color: #1E3B2F;
-  color: #F5F0E6;
+  background-color: #C89B4B;
+  color: #0F1B29;
 }
 
-/* Scroll reveal transitions */
-.reveal-base {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-.reveal-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Tab panel subtle entrance */
-@keyframes panelEnter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-panel-enter {
-  animation: panelEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  .reveal-base {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .animate-panel-enter {
-    animation: none;
-  }
 }
 
-/* Custom slim scrollbar */
+/* Clean custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #EDE5D6;
+  background: #0B1420;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C8B48A;
+  background: #334861;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #7F8C6A;
+  background: #C89B4B;
 }
