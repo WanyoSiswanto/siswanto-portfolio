@@ -65,6 +65,8 @@ export const viewport: Viewport = {
   themeColor: "#F5F3EF",
 };
 
+import { LanguageProvider } from "@/context/LanguageContext";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -76,7 +78,7 @@ export default function RootLayout({
       className={`${playfairDisplay.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
       <body className="min-h-screen bg-[#F5F3EF] text-[#181D24] font-sans antialiased selection:bg-[#E9ECFA] selection:text-[#181D24]">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

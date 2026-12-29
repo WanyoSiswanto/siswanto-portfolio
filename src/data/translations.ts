@@ -46,6 +46,7 @@ export interface ProjectVisualMeta {
 export interface LocalizedProject extends Omit<ProjectItem, "category"> {
   categoryKey: Exclude<ProjectCategoryKey, "all">;
   categoryLabel: string;
+  caseStudyHref?: string;
 }
 
 export interface EducationItem {
@@ -92,6 +93,7 @@ export interface PortfolioCopy {
     downloadFullCv: string;
     filterAria: string;
     categories: { key: ProjectCategoryKey; label: string }[];
+    readCaseStudyCta: string;
     liveDemoBadge: string;
     honestNotePrefix: string;
     closeModalAria: string;
@@ -266,6 +268,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
         { key: "hvac", label: "HVAC & Utilitas" },
         { key: "data-edu", label: "Data & Edukasi" },
       ],
+      readCaseStudyCta: "Baca Studi Kasus Lengkap",
       liveDemoBadge: "Tersedia Live Demo & Akun Tamu",
       honestNotePrefix: "Catatan jujur: ",
       closeModalAria: "Tutup detail proyek",
@@ -284,161 +287,30 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
     },
     projects: [
       {
-        id: "webapp-monitoring-gmp",
-        title: "Web App Monitoring Kualifikasi, Kalibrasi & Validasi",
-        subtitle: "Live Demo · 21 CFR Part 11 & GAMP 5",
-        categoryKey: "it-csv",
-        categoryLabel: "IT & CSV",
-        period: "2025 – Sekarang",
-        organization: "Inisiatif Pribadi · Latar Belakang S1 Teknik Informatika",
-        visualType: "valtrack",
-        summary:
-          "Aplikasi web (CQ Enterprise) yang dirancang secara mandiri untuk memantau jadwal kalibrasi instrumen, kualifikasi peralatan & sarana penunjang, serta validasi secara terpusat. Dilengkapi ringkasan KPI, Master Data, Program Tahunan, dan Realisasi Eksekusi dengan mengacu pada prinsip 21 CFR Part 11 dan GAMP 5.",
-        highlights: [
-          "Tiga modul terintegrasi — Kalibrasi, Kualifikasi (IQ/OQ/PQ), dan Validasi — masing-masing dilengkapi Dashboard, Master Data, Program Tahunan, dan Realisasi Eksekusi.",
-          "Pemantauan progres bulanan, tingkat kepatuhan (Compliance Rate), serta penandaan otomatis jadwal Due Soon, In Progress, hingga Overdue.",
-          "Penerapan prinsip integritas data 21 CFR Part 11 & pendekatan GAMP 5: kontrol akses berbasis peran (termasuk Mode Tamu Read-Only), audit trail, dan struktur basis data SQL.",
-        ],
-        standards: [
-          "21 CFR Part 11",
-          "GAMP 5",
-          "CSV",
-          "SQL",
-          "Audit Trail",
-          "RBAC",
-        ],
-        cardDisclaimer:
-          "Rancangan & inisiatif pribadi (mengacu prinsip 21 CFR Part 11 & GAMP 5, tanpa klaim lulus audit regulasi).",
-        fullDisclaimer:
-          "Catatan transparansi: Aplikasi ini merupakan sistem rancangan dan inisiatif pribadi yang dibangun dengan mengacu pada prinsip 21 CFR Part 11 dan GAMP 5, tanpa klaim telah melalui atau lulus audit regulasi resmi.",
-        externalUrl: "https://cq-enterprise.vercel.app",
-        externalLabel: "Buka Sistem Monitoring",
-        guestAccess: {
-          username: "tamu2",
-          password: "Tamu123!",
-          note: "Akun tamu (Mode Read-Only) untuk meninjau tampilan dan modul aplikasi secara langsung.",
-        },
-      },
-      {
-        id: "sterilisasi-media-fill",
-        title: "Validasi Proses Sterilisasi & Media Fill",
-        subtitle: "Sterilisasi · Autoclave, Oven & Pengujian Lab",
+        id: "validasi-sterilisasi-depirogenasi",
+        title: "Validasi Proses Sterilisasi Termal & Depirogenasi",
+        subtitle:
+          "Autoclave (Moist Heat) · Dry Heat Oven · Depirogenation Tunnel (Inline)",
         categoryKey: "sterilization",
         categoryLabel: "Sterilisasi & Lab",
-        period: "2014 – 2025",
-        organization: "PT Rohto Laboratories Indonesia & PT Meprofarm",
+        period: "Studi Kasus 01",
+        organization: "Sterile Manufacturing & QC · CPOB / GMP",
         visualType: "sterilization",
+        caseStudyHref: "/proyek/validasi-sterilisasi-depirogenasi",
         summary:
-          "Pelaksanaan validasi proses sterilisasi termal pada Autoclave dan Oven serta simulasi proses aseptik (Media Fill) sesuai protokol CPOB/GMP. Mencakup pemetaan distribusi suhu, penetrasi panas, penempatan Biological Indicator (BI), hingga evaluasi hasil pengujian Endotoxin.",
+          "Perancangan protokol Kualifikasi Kinerja (PQ), pemetaan termal (empty & loaded chamber), hingga verifikasi penetrasi panas, Biological Indicator (BI), dan endotoksin pada Autoclave, Dry Heat Oven, dan Depirogenation Tunnel.",
         highlights: [
-          "Eksekusi Temperature Distribution dan Heat Penetration Test menggunakan sensor termokopel & data logger terkalibrasi pada siklus sterilisasi.",
-          "Keterlibatan aktif dalam pelaksanaan Media Fill (aseptic process simulation) dan pemantauan kesesuaian parameter kritis terhadap kriteria keberterimaan.",
-          "Evaluasi hasil Biological Indicator (BI), Endotoxin Test, serta penyusunan laporan validasi secara akurat untuk pemenuhan standar mutu farmasi.",
+          "Pemetaan kebutuhan pengguna (User Load Mapping) dan pemisahan siklus worst-case load.",
+          "Pemetaan distribusi suhu ruang kosong (staggered TC) hingga bermuatan dan uji penetrasi panas.",
+          "Verifikasi efektivitas sterilisasi & depirogenasi menggunakan Biological Indicator (BI) dan Endotoxin Indicator.",
         ],
         standards: [
-          "Sterilization Validation",
-          "Media Fill",
+          "CPOB / GMP",
+          "Thermal Mapping",
           "Heat Penetration",
           "Biological Indicator (BI)",
-          "Endotoxin Test",
-          "CPOB / GMP",
-        ],
-      },
-      {
-        id: "hvac-cleanroom-utilitas",
-        title: "Kualifikasi HVAC, Cleanroom & Compressed Air",
-        subtitle: "Sarana Penunjang · HEPA, DP, Airflow & Smoke Study",
-        categoryKey: "hvac",
-        categoryLabel: "HVAC & Utilitas",
-        period: "2014 – Sekarang",
-        organization:
-          "PT Rohto Laboratories Indonesia, PT Meprofarm & PT Holi Pharma",
-        visualType: "hvac",
-        summary:
-          "Kualifikasi sistem tata udara (HVAC), ruang bersih (Cleanroom), dan Compressed Air System untuk menjaga kaskade tekanan, kebersihan partikel, serta kestabilan suhu ruangan sesuai persyaratan CPOB/GMP.",
-        highlights: [
-          "Pengujian HEPA Filter Integrity, Differential Pressure (DP), Airflow Velocity & Volume, serta visualisasi pola aliran udara (Smoke Study).",
-          "Pelaksanaan Room Mapping dan Temperature Mapping secara berkala menggunakan data logger serta evaluasi kesesuaian titik kritis.",
-          "Pengujian parameter lingkungan cleanroom dengan Particle Counter dan Microbial Air Sampler untuk memastikan konsistensi kelas ruangan.",
-        ],
-        standards: [
-          "HVAC",
-          "HEPA Integrity",
-          "Differential Pressure (DP)",
-          "Airflow",
-          "Smoke Study",
-          "Compressed Air",
-        ],
-      },
-      {
-        id: "siklus-iq-oq-pq-fatsat",
-        title: "Siklus Kualifikasi IQ/OQ/PQ & FAT/SAT Peralatan",
-        subtitle: "Peralatan Produksi & Lab · Koordinasi Lintas Fungsi",
-        categoryKey: "hvac",
-        categoryLabel: "HVAC & Utilitas",
-        period: "2019 – Sekarang",
-        organization: "PT Meprofarm & PT Holi Pharma",
-        visualType: "lifecycle",
-        summary:
-          "Pengelolaan siklus hidup kualifikasi menyeluruh mulai dari Factory Acceptance Test (FAT), Site Acceptance Test (SAT), hingga Installation, Operational, dan Performance Qualification (IQ/OQ/PQ) pada mesin produksi farmasi dan instrumen laboratorium.",
-        highlights: [
-          "Kualifikasi peralatan produksi utama: Capsule Filling, Tablet Press, Blister Packaging, dan Stripping Machine sesuai protokol GMP.",
-          "Kualifikasi instrumen laboratorium: Climatic Chamber, Incubator, Particle Counter, Dissolution Tester, dan Microbial Air Sampler.",
-          "Pembacaan dasar P&ID dan wiring diagram, investigasi deviasi pasca-perbaikan bersama Engineering & vendor, serta koordinasi QA dan Produksi.",
-        ],
-        standards: [
-          "IQ / OQ / PQ",
-          "FAT / SAT",
-          "Process Validation",
-          "P&ID & Wiring",
-          "Deviation & RCA",
-          "CPOB / GMP",
-        ],
-      },
-      {
-        id: "seri-edukasi-linkedin",
-        title: "Seri Edukasi LinkedIn: CSV, GAMP 5 & HVAC",
-        subtitle: "Publikasi Teknis · Berbagi Praktik Validasi Farmasi",
-        categoryKey: "data-edu",
-        categoryLabel: "Data & Edukasi",
-        period: "Berkelanjutan",
-        organization: "Publikasi Mandiri · linkedin.com/in/wanyosiswanto",
-        visualType: "linkedin",
-        summary:
-          "Rangkaian tulisan edukatif di LinkedIn yang merangkum konsep praktis Computer System Validation (CSV), pendekatan berbasis risiko GAMP 5 & 21 CFR Part 11, serta parameter kunci kualifikasi HVAC Cleanroom agar mudah dipahami praktisi farmasi.",
-        highlights: [
-          "Mengulas fundamental CSV, integritas data ALCOA+, dan penerapan prinsip GAMP 5 dalam pemantauan peralatan serta sistem terkomputerisasi.",
-          "Membahas aspek praktis kualifikasi HVAC: HEPA Filter Integrity, kaskade Differential Pressure (DP), Airflow, dan pentingnya Smoke Study.",
-          "Berbagi pendekatan pengolahan log kalibrasi dan data kualifikasi menggunakan SQL, Python, dan Microsoft Excel untuk mempercepat evaluasi tren.",
-        ],
-        standards: ["CSV", "GAMP 5", "HVAC", "21 CFR Part 11", "Edukasi GMP"],
-        externalUrl:
-          "https://www.linkedin.com/in/wanyosiswanto/recent-activity/all/",
-        externalLabel: "Lihat Aktivitas & Tulisan di LinkedIn",
-      },
-      {
-        id: "analisis-kalibrasi-sql-python",
-        title: "Analisis Kalibrasi & Rekualifikasi Berbasis SQL & Python",
-        subtitle: "Data Analytics · SQL, Python & Microsoft Excel",
-        categoryKey: "data-edu",
-        categoryLabel: "Data & Edukasi",
-        period: "2023 – Sekarang",
-        organization: "Implementasi Analitik · Lulusan Refocus Academy & UNIKOM",
-        visualType: "sql-analytics",
-        summary:
-          "Pemanfaatan SQL, Python, dan Microsoft Excel untuk pembersihan data (data cleaning), evaluasi sertifikat kalibrasi, pemantauan tenggat rekualifikasi bulanan, serta deteksi anomali tren data logger hasil pengujian.",
-        highlights: [
-          "Penyusunan kueri SQL untuk mengelompokkan status kalibrasi instrumen, mengidentifikasi aset mendekati tenggat, dan menjaga konsistensi histori.",
-          "Skrip Python dan rumus Microsoft Excel untuk mengolah ratusan baris pembacaan sensor/data logger dari pengujian Temperature & Room Mapping.",
-          "Mendukung ketepatan jadwal kualifikasi bulanan dan evaluasi hasil kalibrasi dari penyedia jasa eksternal secara terstruktur.",
-        ],
-        standards: [
-          "SQL",
-          "Python",
-          "Microsoft Excel",
-          "Data Cleaning",
-          "Kalibrasi",
-          "Evaluasi Tren",
+          "Endotoxin Challenge",
+          "Autoclave · Oven · Tunnel",
         ],
       },
     ],
@@ -804,6 +676,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
         { key: "hvac", label: "HVAC & Utilities" },
         { key: "data-edu", label: "Data & Education" },
       ],
+      readCaseStudyCta: "Read Full Case Study",
       liveDemoBadge: "Live Demo & Guest Account Available",
       honestNotePrefix: "Transparency note: ",
       closeModalAria: "Close project details",
@@ -822,161 +695,30 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
     },
     projects: [
       {
-        id: "webapp-monitoring-gmp",
-        title: "Qualification, Calibration & Validation Monitoring Web App",
-        subtitle: "Live Demo · 21 CFR Part 11 & GAMP 5",
-        categoryKey: "it-csv",
-        categoryLabel: "IT & CSV",
-        period: "2025 – Present",
-        organization: "Personal Initiative · B.Sc. Informatics Engineering",
-        visualType: "valtrack",
-        summary:
-          "A self-designed web application (CQ Enterprise) built to centrally monitor instrument calibration schedules, equipment & utility qualification, and validation activities. Features KPI summaries, Master Data, Annual Programs, and Execution Realization designed with reference to 21 CFR Part 11 and GAMP 5 principles.",
-        highlights: [
-          "Three integrated modules — Calibration, Qualification (IQ/OQ/PQ), and Validation — each equipped with Dashboard, Master Data, Annual Program, and Execution Realization.",
-          "Monthly execution progress tracking, Compliance Rate overview, and automated indicators for Due Soon, In Progress, and Overdue schedules.",
-          "Implements 21 CFR Part 11 data integrity concepts & GAMP 5 risk-based thinking: role-based access control (including Read-Only Guest Mode), audit trail logging, and SQL database structure.",
-        ],
-        standards: [
-          "21 CFR Part 11",
-          "GAMP 5",
-          "CSV",
-          "SQL",
-          "Audit Trail",
-          "RBAC",
-        ],
-        cardDisclaimer:
-          "Personal design & initiative (built with reference to 21 CFR Part 11 & GAMP 5 principles, without claiming regulatory audit approval).",
-        fullDisclaimer:
-          "Transparency note: This application is a personal design and initiative built with reference to 21 CFR Part 11 and GAMP 5 principles, without claiming to have undergone or passed formal regulatory audits.",
-        externalUrl: "https://cq-enterprise.vercel.app",
-        externalLabel: "Open Monitoring System",
-        guestAccess: {
-          username: "tamu2",
-          password: "Tamu123!",
-          note: "Guest account (Read-Only Mode) to explore the live interface and modules directly.",
-        },
-      },
-      {
-        id: "sterilisasi-media-fill",
-        title: "Sterilization Process Validation & Media Fill",
-        subtitle: "Sterilization · Autoclave, Oven & Lab Evaluation",
+        id: "validasi-sterilisasi-depirogenasi",
+        title: "Thermal Sterilization & Depyrogenation Process Validation",
+        subtitle:
+          "Autoclave (Moist Heat) · Dry Heat Oven · Depyrogenation Tunnel (Inline)",
         categoryKey: "sterilization",
         categoryLabel: "Sterilization & Lab",
-        period: "2014 – 2025",
-        organization: "PT Rohto Laboratories Indonesia & PT Meprofarm",
+        period: "Case Study 01",
+        organization: "Sterile Manufacturing & QC · GMP / CPOB",
         visualType: "sterilization",
+        caseStudyHref: "/proyek/validasi-sterilisasi-depirogenasi",
         summary:
-          "Execution of thermal sterilization validation for Autoclaves and Ovens alongside aseptic process simulations (Media Fill) in accordance with GMP protocols. Covers temperature distribution mapping, heat penetration studies, Biological Indicator (BI) placement, and Endotoxin test evaluation.",
+          "Designing Performance Qualification (PQ) protocols, thermal mapping (empty & loaded chamber), through heat penetration verification, Biological Indicators (BI), and endotoxin challenges across Autoclaves, Dry Heat Ovens, and Depyrogenation Tunnels.",
         highlights: [
-          "Executed Temperature Distribution and Heat Penetration Tests using calibrated thermocouple sensors and data loggers across sterilization cycles.",
-          "Actively participated in Media Fill (aseptic process simulation) execution and monitored critical parameters against acceptance criteria.",
-          "Evaluated Biological Indicator (BI) and Endotoxin Test results, and prepared accurate validation reports to uphold pharmaceutical quality standards.",
+          "User Load Mapping and cycle segregation based on real worst-case production loads.",
+          "Empty-chamber (staggered TC) to loaded-chamber distribution mapping and heat penetration studies.",
+          "Verification of sterilization lethality & pyrogen reduction using Biological Indicators (BI) and Endotoxin Indicators.",
         ],
         standards: [
-          "Sterilization Validation",
-          "Media Fill",
+          "GMP / CPOB",
+          "Thermal Mapping",
           "Heat Penetration",
           "Biological Indicator (BI)",
-          "Endotoxin Test",
-          "GMP",
-        ],
-      },
-      {
-        id: "hvac-cleanroom-utilitas",
-        title: "HVAC, Cleanroom & Compressed Air Qualification",
-        subtitle: "Utilities · HEPA, DP, Airflow & Smoke Study",
-        categoryKey: "hvac",
-        categoryLabel: "HVAC & Utilities",
-        period: "2014 – Present",
-        organization:
-          "PT Rohto Laboratories Indonesia, PT Meprofarm & PT Holi Pharma",
-        visualType: "hvac",
-        summary:
-          "Qualification of HVAC systems, Cleanrooms, and Compressed Air Systems to maintain pressure cascades, particulate cleanliness, and room thermal stability in compliance with GMP requirements.",
-        highlights: [
-          "Performed HEPA Filter Integrity testing, Differential Pressure (DP), Airflow velocity & volume measurements, and airflow visualization (Smoke Study).",
-          "Conducted periodic Room Mapping and Temperature Mapping using calibrated data loggers and evaluated conformity across critical points.",
-          "Monitored cleanroom environmental parameters with Particle Counters and Microbial Air Samplers to verify sustained room classification.",
-        ],
-        standards: [
-          "HVAC",
-          "HEPA Integrity",
-          "Differential Pressure (DP)",
-          "Airflow",
-          "Smoke Study",
-          "Compressed Air",
-        ],
-      },
-      {
-        id: "siklus-iq-oq-pq-fatsat",
-        title: "Equipment IQ/OQ/PQ & FAT/SAT Qualification Lifecycle",
-        subtitle: "Production & Lab Equipment · Cross-Functional Coordination",
-        categoryKey: "hvac",
-        categoryLabel: "HVAC & Utilities",
-        period: "2019 – Present",
-        organization: "PT Meprofarm & PT Holi Pharma",
-        visualType: "lifecycle",
-        summary:
-          "End-to-end qualification lifecycle execution from Factory Acceptance Test (FAT) and Site Acceptance Test (SAT) through Installation, Operational, and Performance Qualification (IQ/OQ/PQ) across pharmaceutical production machinery and laboratory instruments.",
-        highlights: [
-          "Qualified core production equipment: Capsule Filling, Tablet Press, Blister Packaging, and Stripping Machines in compliance with GMP protocols.",
-          "Qualified laboratory instruments: Climatic Chamber, Incubator, Particle Counter, Dissolution Tester, and Microbial Air Sampler.",
-          "Basic reading of P&ID and wiring diagrams, post-repair performance verification, root-cause deviation follow-up with Engineering & vendors, and QA/Production coordination.",
-        ],
-        standards: [
-          "IQ / OQ / PQ",
-          "FAT / SAT",
-          "Process Validation",
-          "P&ID & Wiring",
-          "Deviation & RCA",
-          "GMP",
-        ],
-      },
-      {
-        id: "seri-edukasi-linkedin",
-        title: "LinkedIn Educational Series: CSV, GAMP 5 & HVAC",
-        subtitle: "Technical Publishing · Sharing Pharma Validation Practices",
-        categoryKey: "data-edu",
-        categoryLabel: "Data & Education",
-        period: "Ongoing",
-        organization: "Independent Publication · linkedin.com/in/wanyosiswanto",
-        visualType: "linkedin",
-        summary:
-          "An educational LinkedIn series distilling practical Computer System Validation (CSV), GAMP 5 & 21 CFR Part 11 risk-based approaches, and key HVAC Cleanroom qualification parameters for pharmaceutical practitioners.",
-        highlights: [
-          "Explores CSV fundamentals, ALCOA+ data integrity, and applying GAMP 5 principles to equipment monitoring and computerized systems.",
-          "Covers practical HVAC qualification essentials: HEPA Filter Integrity, Differential Pressure (DP) cascades, Airflow, and Smoke Studies.",
-          "Shares workflows for processing calibration logs and qualification records using SQL, Python, and Microsoft Excel to accelerate trend evaluation.",
-        ],
-        standards: ["CSV", "GAMP 5", "HVAC", "21 CFR Part 11", "GMP Education"],
-        externalUrl:
-          "https://www.linkedin.com/in/wanyosiswanto/recent-activity/all/",
-        externalLabel: "View Activity & Posts on LinkedIn",
-      },
-      {
-        id: "analisis-kalibrasi-sql-python",
-        title: "SQL & Python Calibration & Requalification Analytics",
-        subtitle: "Data Analytics · SQL, Python & Microsoft Excel",
-        categoryKey: "data-edu",
-        categoryLabel: "Data & Education",
-        period: "2023 – Present",
-        organization: "Applied Analytics · Refocus Academy & UNIKOM Graduate",
-        visualType: "sql-analytics",
-        summary:
-          "Leveraging SQL, Python, and Microsoft Excel for data cleaning, calibration certificate evaluation, monthly requalification schedule tracking, and anomaly detection across test data logger trends.",
-        highlights: [
-          "Structured SQL queries to categorize instrument calibration statuses, flag upcoming due dates, and maintain consistent historical records.",
-          "Python scripts and Microsoft Excel workflows to process hundreds of sensor/data logger readings from Temperature & Room Mapping studies.",
-          "Supports on-time monthly qualification scheduling and structured evaluation of external vendor calibration certificates.",
-        ],
-        standards: [
-          "SQL",
-          "Python",
-          "Microsoft Excel",
-          "Data Cleaning",
-          "Calibration",
-          "Trend Analysis",
+          "Endotoxin Challenge",
+          "Autoclave · Oven · Tunnel",
         ],
       },
     ],
