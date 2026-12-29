@@ -313,6 +313,33 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           "Autoclave · Oven · Tunnel",
         ],
       },
+      {
+        id: "kualifikasi-hvac-cleanroom",
+        title: "Kualifikasi Sistem Tata Udara (HVAC) & Cleanroom",
+        subtitle:
+          "Kelas Steril (A-D) & Non-Steril (E-F) · CPOB 2024 & ISO 14644",
+        categoryKey: "hvac",
+        categoryLabel: "HVAC & Utilitas",
+        period: "Studi Kasus 02",
+        organization: "HVAC & Cleanroom Qualification · CPOB 2024",
+        visualType: "hvac",
+        caseStudyHref: "/proyek/kualifikasi-hvac-cleanroom",
+        summary:
+          "Pengujian kualifikasi kinerja ruang bersih lintas kelas kebersihan (Steril & Non-Steril) berdasarkan standar CPOB 2024, ISO 14644-1:2015, dan ISO 14644-3:2019 mencakup partikel, mikroba, DP, HEPA integrity, smoke study, ACH, dan recovery time.",
+        highlights: [
+          "Pemetaan suhu & RH, jumlah partikel non-viabel (ISO 14644-1:2015), dan pemantauan mikroba viabel.",
+          "Verifikasi perbedaan tekanan (Cascade, Bubble, Sink), visualisasi asap (Smoke Study), serta uji integritas HEPA (ISO 14644-3:2019).",
+          "Perhitungan Air Change per Hour (ACH) terstandarisasi dan verifikasi Recovery Time < 15-20 menit.",
+        ],
+        standards: [
+          "CPOB 2024",
+          "ISO 14644-1:2015",
+          "ISO 14644-3:2019",
+          "HEPA Integrity",
+          "Differential Pressure",
+          "Smoke Study & ACH",
+        ],
+      },
     ],
     projectVisuals: {
       valtrack: {
@@ -719,6 +746,33 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           "Biological Indicator (BI)",
           "Endotoxin Challenge",
           "Autoclave · Oven · Tunnel",
+        ],
+      },
+      {
+        id: "kualifikasi-hvac-cleanroom",
+        title: "HVAC System & Cleanroom Qualification",
+        subtitle:
+          "Sterile (Grades A-D) & Non-Sterile (E-F) · CPOB 2024 & ISO 14644",
+        categoryKey: "hvac",
+        categoryLabel: "HVAC & Utilities",
+        period: "Case Study 02",
+        organization: "HVAC & Cleanroom Qualification · CPOB 2024",
+        visualType: "hvac",
+        caseStudyHref: "/proyek/kualifikasi-hvac-cleanroom",
+        summary:
+          "Cleanroom performance qualification across sterile and non-sterile grades per CPOB 2024, ISO 14644-1:2015, and ISO 14644-3:2019 covering particles, microbial monitoring, DP, HEPA integrity, smoke studies, ACH, and recovery time.",
+        highlights: [
+          "Temperature & RH mapping, non-viable particle counts (ISO 14644-1:2015), and viable microbial monitoring.",
+          "Differential pressure verification (Cascade, Bubble, Sink), smoke studies, and HEPA filter integrity testing (ISO 14644-3:2019).",
+          "Standardized Air Change per Hour (ACH) calculations and Recovery Time verification under 15-20 minutes.",
+        ],
+        standards: [
+          "CPOB 2024",
+          "ISO 14644-1:2015",
+          "ISO 14644-3:2019",
+          "HEPA Integrity",
+          "Differential Pressure",
+          "Smoke Study & ACH",
         ],
       },
     ],

@@ -240,7 +240,11 @@ export default function SelectedWorks() {
             })}
           </div>
         ) : (
-          <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          <div
+            className={`mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7 ${
+              filteredProjects.length >= 3 ? "lg:grid-cols-3" : ""
+            }`}
+          >
             {filteredProjects.map((project, index) => {
               const inner = (
                 <>
@@ -250,10 +254,18 @@ export default function SelectedWorks() {
                   </div>
 
                   {/* Card Body */}
-                  <div className="flex flex-1 flex-col justify-between p-5">
+                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                     <div>
-                      <div className="flex items-start justify-between gap-3">
-                        <h3 className="text-[16px] leading-[1.32] font-semibold tracking-[-0.01em] text-[#181D24] transition-colors group-hover:text-[#4F56B8]">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#4F56B8]">
+                        <span>{project.categoryLabel}</span>
+                        <span aria-hidden="true" className="text-[#747B8A]">
+                          ·
+                        </span>
+                        <span className="text-[#747B8A]">{project.period}</span>
+                      </div>
+
+                      <div className="mt-2.5 flex items-start justify-between gap-3">
+                        <h3 className="font-editorial text-[19px] leading-[1.28] font-semibold tracking-[-0.01em] text-[#181D24] transition-colors group-hover:text-[#4F56B8]">
                           {project.title}
                         </h3>
                         <ArrowUpRight
@@ -266,6 +278,12 @@ export default function SelectedWorks() {
                         {project.subtitle}
                       </p>
 
+                      {project.caseStudyHref && (
+                        <p className="mt-3 line-clamp-3 text-[13.5px] leading-[1.65] text-[#4E5563]">
+                          {project.summary}
+                        </p>
+                      )}
+
                       {project.guestAccess && (
                         <div className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-[#E9ECFA]/80 px-2.5 py-1 text-[11px] font-semibold text-[#4F56B8]">
                           <KeyRound
@@ -276,6 +294,18 @@ export default function SelectedWorks() {
                         </div>
                       )}
                     </div>
+
+                    {project.caseStudyHref && (
+                      <div className="mt-5 flex items-center justify-between border-t border-[#181D24]/[0.08] pt-4">
+                        <span className="inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#181D24] transition-colors group-hover:text-[#4F56B8]">
+                          <span>{copy.works.readCaseStudyCta}</span>
+                          <ArrowRight
+                            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                            strokeWidth={1.85}
+                          />
+                        </span>
+                      </div>
+                    )}
 
                     {project.cardDisclaimer && (
                       <div className="mt-3.5 rounded-lg border-l-2 border-[#666ED4] bg-[#F5F3EF] px-3 py-2">

@@ -436,33 +436,31 @@ export default function SterilizationCaseStudyView() {
             <div className="flex flex-col justify-between gap-6 rounded-3xl border border-[#181D24]/[0.08] bg-white p-7 shadow-[0_12px_32px_-16px_rgba(24,29,36,0.10)] sm:p-10 lg:flex-row lg:items-center">
               <div>
                 <p className="eyebrow-label">{cs.nextNav.eyebrow}</p>
-                <p className="mt-2 text-sm font-medium text-[#4E5563]">
-                  {cs.nextNav.ctaLabel}
+                <p className="font-editorial mt-2 text-2xl font-semibold text-[#181D24] sm:text-[1.75rem]">
+                  {lang === "en"
+                    ? "Continue to Next Case Study"
+                    : "Lanjut ke Studi Kasus Berikutnya"}
                 </p>
-                <div className="mt-2 flex flex-wrap items-center gap-3">
-                  <h2 className="font-editorial text-2xl font-semibold text-[#181D24] sm:text-[1.85rem]">
-                    {cs.nextNav.nextTitle}
-                  </h2>
-                  <span className="rounded-full bg-[#E9ECFA] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#4F56B8]">
-                    {cs.nextNav.comingSoonBadge}
-                  </span>
-                </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
                 <Link
-                  href="/#proyek"
+                  href="/proyek/kualifikasi-hvac-cleanroom"
                   className="inline-flex items-center gap-2 rounded-lg bg-[#181D24] px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#2A313C]"
+                >
+                  <span>
+                    {lang === "en"
+                      ? "Next Case Study"
+                      : "Studi Kasus Berikutnya"}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                </Link>
+                <Link
+                  href="/#proyek"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#181D24]/20 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#181D24] transition-colors hover:border-[#4F56B8] hover:text-[#4F56B8]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>{cs.nextNav.backAllProjects}</span>
-                </Link>
-                <Link
-                  href="/#kontak"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#181D24]/20 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#181D24] transition-colors hover:border-[#4F56B8] hover:text-[#4F56B8]"
-                >
-                  <span>{siteCopy.nav.contactCta}</span>
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </Link>
               </div>
             </div>
