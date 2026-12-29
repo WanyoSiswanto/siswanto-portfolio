@@ -242,7 +242,9 @@ export default function SelectedWorks() {
         ) : (
           <div
             className={`mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7 ${
-              filteredProjects.length >= 3 ? "lg:grid-cols-3" : ""
+              filteredProjects.length === 3 || filteredProjects.length >= 5
+                ? "lg:grid-cols-3"
+                : ""
             }`}
           >
             {filteredProjects.map((project, index) => {

@@ -367,6 +367,32 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           "Deviation & RCA",
         ],
       },
+      {
+        id: "computerized-system-validation",
+        title: "Computerized System Validation (CSV)",
+        subtitle:
+          "Intended Use · Risk-Based Validation · Mencegah Over-Validation",
+        categoryKey: "it-csv",
+        categoryLabel: "IT & CSV",
+        period: "Studi Kasus 04",
+        organization: "Data Integrity & Software Compliance",
+        visualType: "linkedin",
+        caseStudyHref: "/proyek/computerized-system-validation",
+        summary:
+          "Pendekatan berbasis risiko dan berpikir kritis dalam menentukan ruang lingkup validasi sistem terkomputerisasi, menggabungkan pengalaman praktis lapangan (SCADA/BAS, Brevetti, HPLC) serta diskusi bersama praktisi CSV.",
+        highlights: [
+          "Verifikasi lapangan pada SCADA/BAS (alarm HVAC), Brevetti visual inspection (firmware & access level), serta HPLC (business process & audit trail).",
+          "Penerapan saling melengkapi antara ISPE GAMP 5 (2nd Edition), USP <1058>, USP <1029>, dan ALCOA+ / 21 CFR Part 11.",
+          "Kajian kritis untuk mencegah over-validation: timbangan standalone vs. LIMS serta evaluasi proporsional pada Kategori 5.",
+        ],
+        standards: [
+          "ISPE GAMP 5 (2nd Ed.)",
+          "USP <1058> & <1029>",
+          "ALCOA+ / 21 CFR Part 11",
+          "Risk-Based CSV",
+          "SCADA · Brevetti · HPLC",
+        ],
+      },
     ],
     projectVisuals: {
       valtrack: {
@@ -391,8 +417,8 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       },
       linkedin: {
         ...SHARED_VISUAL_PATHS.linkedin,
-        alt: "Ilustrasi meja kerja editorial dengan laptop menampilkan skema edukasi teknis CSV dan GAMP 5 bersama buku catatan serta gambar teknik HVAC",
-        badge: "CSV · GAMP 5 · HVAC",
+        alt: "Ilustrasi meja kerja editorial dengan laptop menampilkan kerangka validasi sistem terkomputerisasi (CSV), GAMP 5, dan dokumentasi integritas data",
+        badge: "CSV · GAMP 5 · USP <1058>",
       },
       "sql-analytics": {
         ...SHARED_VISUAL_PATHS["sql-analytics"],
@@ -829,6 +855,32 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           "Deviation & RCA",
         ],
       },
+      {
+        id: "computerized-system-validation",
+        title: "Computerized System Validation (CSV)",
+        subtitle:
+          "Intended Use · Risk-Based Validation · Preventing Over-Validation",
+        categoryKey: "it-csv",
+        categoryLabel: "IT & CSV",
+        period: "Case Study 04",
+        organization: "Data Integrity & Software Compliance",
+        visualType: "linkedin",
+        caseStudyHref: "/proyek/computerized-system-validation",
+        summary:
+          "A risk-based, critical-thinking approach to scoping computerized system validation, combining hands-on field verification (SCADA/BAS, Brevetti, HPLC) with discussions among CSV practitioners.",
+        highlights: [
+          "Hands-on verification across SCADA/BAS (HVAC alarms), Brevetti visual inspection (firmware & access levels), and HPLC (business processes & audit trails).",
+          "Complementary application of ISPE GAMP 5 (2nd Edition), USP <1058>, USP <1029>, and ALCOA+ / 21 CFR Part 11.",
+          "Critical assessment to prevent over-validation: standalone vs. LIMS balances and proportional Category 5 scoping.",
+        ],
+        standards: [
+          "ISPE GAMP 5 (2nd Ed.)",
+          "USP <1058> & <1029>",
+          "ALCOA+ / 21 CFR Part 11",
+          "Risk-Based CSV",
+          "SCADA · Brevetti · HPLC",
+        ],
+      },
     ],
     projectVisuals: {
       valtrack: {
@@ -853,8 +905,8 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       },
       linkedin: {
         ...SHARED_VISUAL_PATHS.linkedin,
-        alt: "Editorial workspace illustration with a laptop displaying CSV and GAMP 5 technical education slides alongside a notebook and HVAC technical schematics",
-        badge: "CSV · GAMP 5 · HVAC",
+        alt: "Editorial workspace illustration with a laptop displaying Computerized System Validation (CSV), GAMP 5, and data integrity documentation",
+        badge: "CSV · GAMP 5 · USP <1058>",
       },
       "sql-analytics": {
         ...SHARED_VISUAL_PATHS["sql-analytics"],
