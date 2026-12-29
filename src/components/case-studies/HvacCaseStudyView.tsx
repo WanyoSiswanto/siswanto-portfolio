@@ -539,31 +539,37 @@ export default function HvacCaseStudyView() {
           </div>
         </section>
 
-        {/* SECTION 6: FOOTER NAVIGASI (Connected only to existing case studies, no speculative title) */}
+        {/* SECTION 6: FOOTER NAVIGASI (Connected directly to existing case studies) */}
         <section className="bg-[#F8F7F4] py-16 sm:py-20">
           <div className="editorial-container">
             <div className="flex flex-col justify-between gap-6 rounded-3xl border border-[#181D24]/[0.08] bg-white p-7 shadow-[0_12px_32px_-16px_rgba(24,29,36,0.10)] sm:p-10 lg:flex-row lg:items-center">
               <div>
                 <p className="eyebrow-label">{cs.nextNav.eyebrow}</p>
                 <p className="font-editorial mt-2 text-2xl font-semibold text-[#181D24] sm:text-[1.75rem]">
-                  {cs.nextNav.ctaLabel}
+                  {lang === "en"
+                    ? "Continue to Next Case Study"
+                    : "Lanjut ke Studi Kasus Berikutnya"}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
                 <Link
-                  href="/proyek/validasi-sterilisasi-depirogenasi"
+                  href="/proyek/siklus-kualifikasi-peralatan"
                   className="inline-flex items-center gap-2 rounded-lg bg-[#181D24] px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#2A313C]"
+                >
+                  <span>
+                    {lang === "en"
+                      ? "Next Case Study"
+                      : "Studi Kasus Berikutnya"}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                </Link>
+                <Link
+                  href="/proyek/validasi-sterilisasi-depirogenasi"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#181D24]/20 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#181D24] transition-colors hover:border-[#4F56B8] hover:text-[#4F56B8]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>{cs.nextNav.prevStudyButton}</span>
-                </Link>
-                <Link
-                  href="/#proyek"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#181D24]/20 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#181D24] transition-colors hover:border-[#4F56B8] hover:text-[#4F56B8]"
-                >
-                  <span>{cs.nextNav.backAllProjects}</span>
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </Link>
               </div>
             </div>

@@ -340,6 +340,33 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           "Smoke Study & ACH",
         ],
       },
+      {
+        id: "siklus-kualifikasi-peralatan",
+        title: "Siklus Kualifikasi Peralatan: Dari URS, FAT/SAT hingga IQ/OQ/PQ",
+        subtitle:
+          "Peralatan Produksi & Lab · Risk-Based Qualification & Kajian CSV",
+        categoryKey: "hvac",
+        categoryLabel: "HVAC & Utilitas",
+        period: "Studi Kasus 03",
+        organization: "Equipment Qualification & Lifecycle Management",
+        visualType: "lifecycle",
+        caseStudyHref: "/proyek/siklus-kualifikasi-peralatan",
+        summary:
+          "Pengelolaan siklus hidup kualifikasi peralatan produksi dan laboratorium sejak analisis kebutuhan (URS), FAT/SAT hingga IQ/OQ/PQ, termasuk pembelajaran lapangan dari mesin Tube Filling dan kajian awal CSV.",
+        highlights: [
+          "Penyelarasan URS dan FAT sejak awal untuk menangkap celah mekanis, keselamatan, dan kontrol digital.",
+          "Studi kasus nyata mesin Tube Filling: modifikasi pintu pengaman, re-coding firmware kontrol, dan justifikasi parameter kecepatan di tahap OQ.",
+          "Verifikasi P&ID/wiring diagram, koordinasi deviasi lintas fungsi, serta skrining awal kebutuhan CSV.",
+        ],
+        standards: [
+          "URS & FAT/SAT",
+          "IQ / OQ / PQ",
+          "P&ID & Wiring",
+          "Hardware & Firmware",
+          "CSV Assessment",
+          "Deviation & RCA",
+        ],
+      },
     ],
     projectVisuals: {
       valtrack: {
@@ -773,6 +800,33 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           "HEPA Integrity",
           "Differential Pressure",
           "Smoke Study & ACH",
+        ],
+      },
+      {
+        id: "siklus-kualifikasi-peralatan",
+        title: "Equipment Qualification Lifecycle: From URS and FAT/SAT to IQ/OQ/PQ",
+        subtitle:
+          "Production & Lab Equipment · Risk-Based Qualification & CSV Review",
+        categoryKey: "hvac",
+        categoryLabel: "HVAC & Utilities",
+        period: "Case Study 03",
+        organization: "Equipment Qualification & Lifecycle Management",
+        visualType: "lifecycle",
+        caseStudyHref: "/proyek/siklus-kualifikasi-peralatan",
+        summary:
+          "End-to-end qualification lifecycle management for pharmaceutical production and lab equipment from URS and FAT/SAT to IQ/OQ/PQ, featuring real field lessons from a Tube Filling machine and early CSV screening.",
+        highlights: [
+          "Aligning URS and FAT early to catch mechanical, safety, and digital control gaps.",
+          "Real Tube Filling field lesson: physical safety guarding, control firmware re-coding, and speed parameter re-justification during OQ.",
+          "P&ID and wiring diagram verification, cross-functional deviation handling, and early CSV risk assessment.",
+        ],
+        standards: [
+          "URS & FAT/SAT",
+          "IQ / OQ / PQ",
+          "P&ID & Wiring",
+          "Hardware & Firmware",
+          "CSV Assessment",
+          "Deviation & RCA",
         ],
       },
     ],
