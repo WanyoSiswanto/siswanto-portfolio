@@ -134,6 +134,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         lang === "en"
           ? "Case Study: Computerized System Validation (CSV) | Siswanto"
           : "Studi Kasus: Computerized System Validation (CSV) | Siswanto";
+    } else if (path.startsWith("/proyek/cq-enterprise")) {
+      document.title =
+        lang === "en"
+          ? "CQ Enterprise: Calibration, Qualification & Validation Monitoring System | Siswanto"
+          : "CQ Enterprise: Sistem Monitoring Kalibrasi, Kualifikasi & Validasi | Siswanto";
     }
   }, [lang]);
 
