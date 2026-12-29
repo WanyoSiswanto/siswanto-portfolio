@@ -9,7 +9,6 @@ import {
   FileDown,
   Mail,
   MapPin,
-  Phone,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PORTFOLIO_COPY } from "@/data/translations";
@@ -33,7 +32,7 @@ export default function Footer() {
     <footer id="kontak" className="bg-[#F5F3EF] pt-20 pb-10 sm:pt-24">
       <div className="editorial-container">
         {/* Elevated Editorial Contact Card */}
-        <div className="relative overflow-hidden rounded-3xl border border-[#181D24]/[0.07] bg-white p-7 shadow-[0_14px_38px_-18px_rgba(24,29,36,0.10)] sm:p-11 lg:p-14">
+        <div className="relative overflow-hidden rounded-3xl border border-[#181D24]/[0.07] bg-white p-6 shadow-[0_14px_38px_-18px_rgba(24,29,36,0.10)] sm:p-11 lg:p-14">
           {/* Subtle ambient lavender-blush wash in top-right corner */}
           <div
             aria-hidden="true"
@@ -41,31 +40,39 @@ export default function Footer() {
           />
 
           <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left Invitation & Primary Actions */}
+            {/* Left Invitation & Primary Professional Actions (Privacy-Safe: Email, LinkedIn, CV) */}
             <div className="lg:col-span-6">
               <p className="eyebrow-label">{footer.eyebrow}</p>
-              <h2 className="font-editorial mt-3 text-[1.9rem] leading-[1.14] font-medium tracking-[-0.018em] text-[#181D24] sm:text-[2.45rem]">
+              <h2 className="font-editorial mt-3 text-[1.85rem] leading-[1.14] font-medium tracking-[-0.018em] text-[#181D24] sm:text-[2.45rem]">
                 {footer.heading}
               </h2>
               <p className="mt-4 max-w-md text-[15px] leading-[1.68] text-[#4E5563]">
                 {footer.description}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
-                  href={profile.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`mailto:${profile.email}`}
                   className="inline-flex items-center gap-2 rounded-lg bg-[#181D24] px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#2A313C]"
                 >
-                  <span>{footer.whatsappCta}</span>
+                  <Mail className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <span>{footer.emailCta}</span>
+                </a>
+
+                <a
+                  href={profile.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#181D24]/20 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#181D24] transition-colors hover:border-[#4F56B8] hover:text-[#4F56B8]"
+                >
+                  <span>{footer.linkedinCta}</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </a>
 
                 <a
                   href={profile.cvPath}
                   download={profile.cvDownloadName}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#181D24]/20 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#181D24] transition-colors hover:border-[#4F56B8] hover:text-[#4F56B8]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#181D24]/20 bg-[#F8F7F4] px-5 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#181D24] transition-colors hover:border-[#4F56B8] hover:bg-white hover:text-[#4F56B8]"
                 >
                   <FileDown className="h-3.5 w-3.5" strokeWidth={1.75} />
                   <span>{footer.downloadCv}</span>
@@ -73,20 +80,20 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Right Direct Contact Rows */}
+            {/* Right Direct Contact Rows (Email, LinkedIn, Location) */}
             <div className="lg:col-span-6">
               <dl className="divide-y divide-[#181D24]/[0.08]">
                 {/* Email + 1-click Copy */}
-                <div className="flex flex-col justify-between gap-2 py-4 first:pt-0 sm:flex-row sm:items-center">
+                <div className="flex flex-col justify-between gap-2.5 py-4 first:pt-0 sm:flex-row sm:items-center">
                   <div className="flex items-start gap-3">
                     <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E9ECFA] text-[#4F56B8]">
                       <Mail className="h-4 w-4" strokeWidth={1.7} />
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#747B8A]">
                         {footer.emailLabel}
                       </dt>
-                      <dd className="mt-0.5">
+                      <dd className="mt-0.5 break-all">
                         <a
                           href={`mailto:${profile.email}`}
                           className="text-[14.5px] font-medium text-[#181D24] transition-colors hover:text-[#4F56B8]"
@@ -119,26 +126,6 @@ export default function Footer() {
                   </button>
                 </div>
 
-                {/* Phone / WhatsApp */}
-                <div className="flex items-start gap-3 py-4">
-                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E9ECFA] text-[#4F56B8]">
-                    <Phone className="h-4 w-4" strokeWidth={1.7} />
-                  </span>
-                  <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#747B8A]">
-                      {footer.phoneLabel}
-                    </dt>
-                    <dd className="mt-0.5">
-                      <a
-                        href={profile.phoneHref}
-                        className="text-[14.5px] font-medium text-[#181D24] transition-colors hover:text-[#4F56B8]"
-                      >
-                        {profile.phone}
-                      </a>
-                    </dd>
-                  </div>
-                </div>
-
                 {/* LinkedIn */}
                 <div className="flex items-start gap-3 py-4">
                   <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E9ECFA] text-[#4F56B8]">
@@ -157,11 +144,11 @@ export default function Footer() {
                       <circle cx="4" cy="4" r="2" />
                     </svg>
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#747B8A]">
                       {footer.linkedinLabel}
                     </dt>
-                    <dd className="mt-0.5">
+                    <dd className="mt-0.5 break-all">
                       <a
                         href={profile.linkedinUrl}
                         target="_blank"

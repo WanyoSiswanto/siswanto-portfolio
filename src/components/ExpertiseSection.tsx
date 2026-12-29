@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Award } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { PORTFOLIO_COPY } from "@/data/translations";
 
@@ -87,6 +88,47 @@ export default function ExpertiseSection() {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        {/* Certifications & Regulatory Training Block */}
+        <div className="mt-10 rounded-2xl border border-[#181D24]/[0.08] bg-white p-6 shadow-[0_2px_12px_-6px_rgba(24,29,36,0.05)] sm:p-8">
+          <div className="flex flex-col justify-between gap-2 border-b border-[#181D24]/[0.08] pb-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4F56B8]">
+                {expertise.certificationsEyebrow}
+              </p>
+              <h3 className="font-editorial mt-1.5 text-xl font-semibold text-[#181D24] sm:text-2xl">
+                {expertise.certificationsTitle}
+              </h3>
+            </div>
+            <p className="max-w-md text-xs leading-relaxed text-[#747B8A]">
+              {expertise.certificationsNote}
+            </p>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {expertise.certifications.map((cert) => (
+              <div
+                key={cert.id}
+                className="flex items-start gap-3.5 rounded-xl border border-[#181D24]/[0.07] bg-[#F8F7F4] p-4 sm:p-5"
+              >
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E9ECFA] text-[#4F56B8]">
+                  <Award className="h-4 w-4" strokeWidth={1.8} />
+                </span>
+                <div>
+                  <p className="text-[14.5px] font-semibold text-[#181D24]">
+                    {cert.title}
+                  </p>
+                  <p className="mt-0.5 font-mono text-[11.5px] text-[#4F56B8]">
+                    {cert.issuer} · {cert.period}
+                  </p>
+                  <p className="mt-2 text-[13px] leading-[1.6] text-[#4E5563]">
+                    {cert.focus}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

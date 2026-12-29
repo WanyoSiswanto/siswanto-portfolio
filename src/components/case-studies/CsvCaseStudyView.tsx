@@ -22,6 +22,7 @@ import {
   RiskProportionalityDiagram,
   SameToolScopeDiagram,
 } from "@/components/case-studies/CsvDiagrams";
+import KeyOutcomesStrip from "@/components/case-studies/KeyOutcomesStrip";
 
 function CompactLangToggle({
   lang,
@@ -189,7 +190,7 @@ export default function CsvCaseStudyView() {
               </div>
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#181D24]/[0.08] lg:col-span-5">
                 <Image
-                  src="/images/thumb-linkedin.png"
+                  src="/images/thumb-csv.png"
                   alt={siteCopy.projectVisuals.linkedin.alt}
                   fill
                   priority
@@ -198,6 +199,11 @@ export default function CsvCaseStudyView() {
                 />
               </div>
             </div>
+
+            <KeyOutcomesStrip
+              label={cs.keyOutcomes.label}
+              items={cs.keyOutcomes.items}
+            />
           </div>
         </section>
 

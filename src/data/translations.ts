@@ -21,9 +21,6 @@ export interface BilingualProfile {
   currentRole: string;
   company: string;
   location: string;
-  phone: string;
-  phoneHref: string;
-  whatsappHref: string;
   email: string;
   linkedinUrl: string;
   linkedinActivityUrl: string;
@@ -47,6 +44,8 @@ export interface LocalizedProject extends Omit<ProjectItem, "category"> {
   categoryKey: Exclude<ProjectCategoryKey, "all">;
   categoryLabel: string;
   caseStudyHref?: string;
+  /** Set false for upcoming draft case studies so they stay hidden until authored. */
+  published?: boolean;
 }
 
 export interface EducationItem {
@@ -59,6 +58,23 @@ export interface EducationItem {
 export interface ProfileAttribute {
   label: string;
   value: string;
+}
+
+export interface FeaturedInsightItem {
+  id: string;
+  series: string;
+  title: string;
+  summary: string;
+  tags: string[];
+  url: string;
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  period: string;
+  focus: string;
 }
 
 export interface PortfolioCopy {
@@ -85,6 +101,7 @@ export interface PortfolioCopy {
     secondaryCta: string;
     scrollCue: string;
     statusOpen: string;
+    statusRole: string;
     statusCta: string;
   };
   works: {
@@ -153,17 +170,28 @@ export interface PortfolioCopy {
     intro: string;
     pillarTag: string;
     pillars: ExpertisePillar[];
+    certificationsEyebrow: string;
+    certificationsTitle: string;
+    certificationsNote: string;
+    certifications: CertificationItem[];
+  };
+  insights: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    readOnLinkedinCta: string;
+    items: FeaturedInsightItem[];
   };
   footer: {
     eyebrow: string;
     heading: string;
     description: string;
-    whatsappCta: string;
+    emailCta: string;
+    linkedinCta: string;
     downloadCv: string;
     emailLabel: string;
     copy: string;
     copied: string;
-    phoneLabel: string;
     linkedinLabel: string;
     locationLabel: string;
     backToTop: string;
@@ -192,7 +220,7 @@ const SHARED_VISUAL_PATHS: Record<
     objectPosition: "object-center",
   },
   linkedin: {
-    src: "/images/thumb-linkedin.png",
+    src: "/images/thumb-csv.png",
     objectPosition: "object-center",
   },
   "sql-analytics": {
@@ -208,11 +236,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       title: "Validation & Qualification Specialist",
       currentRole: "Qualification Staff",
       company: "PT Holi Pharma",
-      location: "Cisarua, Kabupaten Bandung Barat",
-      phone: "081214625570",
-      phoneHref: "tel:+6281214625570",
-      whatsappHref:
-        "https://wa.me/6281214625570?text=Halo%20Pak%20Siswanto%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi.",
+      location: "Bandung Area, Indonesia",
       email: "wanyosiswanto@gmail.com",
       linkedinUrl: "https://www.linkedin.com/in/wanyosiswanto",
       linkedinActivityUrl:
@@ -230,6 +254,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       { id: "proyek", label: "PROYEK", href: "#proyek" },
       { id: "tentang", label: "TENTANG", href: "#tentang" },
       { id: "pengalaman", label: "PENGALAMAN", href: "#pengalaman" },
+      { id: "keahlian", label: "KEAHLIAN", href: "#keahlian" },
       { id: "kontak", label: "KONTAK", href: "#kontak" },
     ],
     nav: {
@@ -243,17 +268,19 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
     },
     hero: {
       eyebrow: "HALO, SAYA SISWANTO",
-      headlinePrefix: "Menjaga mutu farmasi dengan validasi yang ",
-      headlineAccent: "presisi",
+      headlinePrefix:
+        "Menjaga mutu dan kepatuhan industri farmasi melalui validasi yang ",
+      headlineAccent: "terukur",
       headlineSuffix: ".",
-      bioPart1: "Validation & Qualification Specialist dengan ",
-      bioHighlight: "12+ tahun pengalaman CPOB/GMP",
+      bioPart1: "Praktisi kualifikasi dan validasi dengan pengalaman ",
+      bioHighlight: "12+ tahun di lingkungan CPOB/GMP",
       bioPart2:
-        ", mencakup IQ/OQ/PQ, validasi sterilisasi dan Media Fill, HVAC cleanroom, kalibrasi, CSV, serta pengolahan data SQL.",
+        ", mencakup siklus sistem, peralatan, serta integrasi data yang andal.",
       primaryCta: "Lihat Portofolio",
       secondaryCta: "Unduh CV (ID)",
       scrollCue: "Scroll Down",
       statusOpen: "Terbuka Untuk Peluang",
+      statusRole: "Validation & Qualification Specialist · 12+ Tahun GMP",
       statusCta: "Hubungi Saya",
     },
     works: {
@@ -392,6 +419,63 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           "Risk-Based CSV",
           "SCADA · Brevetti · HPLC",
         ],
+      },
+      // --- DRAFT STUDI KASUS LANJUTAN (published: false hingga naskah siap) ---
+      {
+        id: "aseptic-process-simulation-media-fill",
+        title: "Aseptic Process Simulation (Media Fill)",
+        subtitle: "Simulasi Proses Aseptik · Terpisah dari Sterilisasi Peralatan",
+        categoryKey: "sterilization",
+        categoryLabel: "Sterilisasi & Lab",
+        period: "Draft Studi Kasus",
+        organization: "Sterile Manufacturing · CPOB / GMP",
+        visualType: "sterilization",
+        published: false,
+        summary:
+          "Draft slot untuk studi kasus simulasi proses aseptik (Media Fill) mencakup desain intervensi, inkubasi, inspeksi visual, dan evaluasi kriteria keberterimaan.",
+        highlights: [],
+        standards: ["Media Fill", "Aseptic Process", "CPOB / GMP"],
+      },
+      {
+        id: "utility-qualification",
+        title: "Kualifikasi Sistem Utilitas (PW, WFI, Pure Steam & Compressed Air)",
+        subtitle: "Sarana Penunjang Kritis · Purified Water, WFI, Pure Steam & CA",
+        categoryKey: "hvac",
+        categoryLabel: "HVAC & Utilitas",
+        period: "Draft Studi Kasus",
+        organization: "Utility Qualification · CPOB / GMP",
+        visualType: "hvac",
+        published: false,
+        summary:
+          "Draft slot untuk studi kasus kualifikasi sistem utilitas farmasi mencakup Purified Water, WFI, Pure Steam, dan Compressed Air.",
+        highlights: [],
+        standards: ["Purified Water", "WFI", "Pure Steam", "Compressed Air"],
+      },
+      {
+        id: "cq-monitoring-webapp",
+        title: "CQ Monitoring Web App & Data Analytics",
+        subtitle: "Inisiatif Pribadi · Prinsip GAMP 5 & 21 CFR Part 11",
+        categoryKey: "it-csv",
+        categoryLabel: "IT & CSV",
+        period: "Draft Studi Kasus",
+        organization: "Inisiatif Pribadi · S1 Teknik Informatika",
+        visualType: "valtrack",
+        published: false,
+        summary:
+          "Draft slot untuk studi kasus aplikasi web monitoring kalibrasi, kualifikasi, dan validasi beserta analitik data SQL dan Python.",
+        highlights: [],
+        standards: ["GAMP 5", "21 CFR Part 11", "SQL", "Python"],
+        cardDisclaimer:
+          "Proyek inisiatif pribadi yang berupaya menerapkan prinsip GAMP 5 dan 21 CFR Part 11, tanpa mengklaim verifikasi audit penuh atau full regulatory compliance.",
+        fullDisclaimer:
+          "Catatan transparansi: Proyek ini merupakan inisiatif pribadi yang berupaya menerapkan prinsip GAMP 5 dan 21 CFR Part 11, tanpa mengklaim telah melalui verifikasi audit regulasi penuh atau full regulatory compliance.",
+        externalUrl: "https://cq-enterprise.vercel.app",
+        externalLabel: "Buka Sistem Monitoring",
+        guestAccess: {
+          username: "tamu2",
+          password: "Tamu123!",
+          note: "Akun tamu (Mode Read-Only) untuk meninjau modul aplikasi secara langsung.",
+        },
       },
     ],
     projectVisuals: {
@@ -672,18 +756,76 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           ],
         },
       ],
+      certificationsEyebrow: "SERTIFIKASI & PELATIHAN REGULASI",
+      certificationsTitle: "Pelatihan Teknis & Pengembangan Kompetensi",
+      certificationsNote:
+        "Daftar ini hanya memuat pelatihan dan pendidikan terverifikasi. Sertifikasi pelatihan regulasi CPOB/GMP resmi dapat ditambahkan sesuai arsip sertifikat.",
+      certifications: [
+        {
+          id: "refocus-data-analyst",
+          title: "Data Analyst Course",
+          issuer: "Refocus Academy Digital",
+          period: "Juni 2023 - September 2023",
+          focus:
+            "Pengolahan data pengukuran, pembersihan data (data cleaning), serta evaluasi tren menggunakan Microsoft Excel, SQL, dan Python.",
+        },
+        // TODO: Tambahkan entri sertifikasi pelatihan regulasi (CPOB/GMP, ISO 14644, GAMP 5) yang telah terkonfirmasi di sini:
+        // {
+        //   id: "cert-cpob-example",
+        //   title: "Nama Pelatihan / Sertifikasi Resmi",
+        //   issuer: "Nama Lembaga Penyelenggara",
+        //   period: "Bulan Tahun",
+        //   focus: "Ringkasan cakupan materi regulasi atau teknis.",
+        // },
+      ],
+    },
+    insights: {
+      eyebrow: "TULISAN & DISKUSI TEKNIS",
+      heading: "Berbagi Praktik Validasi di LinkedIn",
+      intro:
+        "Ringkasan catatan lapangan dan seri diskusi profesional seputar validasi farmasi, integritas data, serta pendekatan berbasis risiko.",
+      readOnLinkedinCta: "Baca & Diskusi di LinkedIn",
+      items: [
+        {
+          id: "critical-thinking-validation",
+          series: "Critical Thinking in Validation",
+          title: "Menentukan Ruang Lingkup Validasi Berdasarkan Intended Use",
+          summary:
+            "Mengapa praktisi validasi perlu menilai risiko proses, failure mode, dan cara penggunaan alat sebelum menarik seluruh sistem ke dalam protokol yang seragam.",
+          tags: ["Critical Thinking", "Risk-Based Validation", "Intended Use"],
+          url: "https://www.linkedin.com/in/wanyosiswanto",
+        },
+        {
+          id: "usp-1058-standalone",
+          series: "Critical Thinking in Validation",
+          title: "Kualifikasi Instrumen Analitik dengan USP <1058> vs. Jalur CSV",
+          summary:
+            "Diskusi praktis mengenai batas penerapan USP <1058> untuk instrumen standalone (seperti timbangan analitik) dibanding saat instrumen terintegrasi ke LIMS.",
+          tags: ["USP <1058>", "LIMS Integration", "Data Integrity"],
+          url: "https://www.linkedin.com/in/wanyosiswanto",
+        },
+        {
+          id: "gamp5-cat3-overvalidation",
+          series: "Critical Thinking in Validation",
+          title: "GAMP 5 Kategori 3 & Cara Menghindari Over-Validation",
+          summary:
+            "Pelajaran dari diskusi bersama praktisi CSV tentang penerapan pendekatan ringkas untuk perangkat berbasis firmware serta pengujian proporsional pada perangkat lunak.",
+          tags: ["GAMP 5 Category 3", "CSV", "Avoid Over-Validation"],
+          url: "https://www.linkedin.com/in/wanyosiswanto",
+        },
+      ],
     },
     footer: {
       eyebrow: "KONTAK",
       heading: "Mari berdiskusi tentang validasi atau peluang kolaborasi.",
       description:
         "Terbuka untuk diskusi seputar peran Validation & Qualification, pemenuhan CPOB/GMP, maupun kolaborasi proyek data dan sistem pemantauan kalibrasi.",
-      whatsappCta: "Kirim WhatsApp",
+      emailCta: "Kirim Email",
+      linkedinCta: "Kunjungi LinkedIn",
       downloadCv: "Unduh CV PDF (ID)",
       emailLabel: "Email",
       copy: "Salin",
       copied: "Tersalin",
-      phoneLabel: "Telepon / WhatsApp",
       linkedinLabel: "LinkedIn",
       locationLabel: "Lokasi",
       backToTop: "Kembali ke atas",
@@ -696,11 +838,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       title: "Validation & Qualification Specialist",
       currentRole: "Qualification Staff",
       company: "PT Holi Pharma",
-      location: "Cisarua, West Bandung Regency, Indonesia",
-      phone: "081214625570",
-      phoneHref: "tel:+6281214625570",
-      whatsappHref:
-        "https://wa.me/6281214625570?text=Hello%20Siswanto%2C%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20connect.",
+      location: "West Java, Indonesia",
       email: "wanyosiswanto@gmail.com",
       linkedinUrl: "https://www.linkedin.com/in/wanyosiswanto",
       linkedinActivityUrl:
@@ -718,6 +856,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       { id: "proyek", label: "PROJECTS", href: "#proyek" },
       { id: "tentang", label: "ABOUT", href: "#tentang" },
       { id: "pengalaman", label: "EXPERIENCE", href: "#pengalaman" },
+      { id: "keahlian", label: "SKILLS", href: "#keahlian" },
       { id: "kontak", label: "CONTACT", href: "#kontak" },
     ],
     nav: {
@@ -730,18 +869,20 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       langSwitchAria: "Select site language",
     },
     hero: {
-      eyebrow: "HELLO, I AM SISWANTO",
-      headlinePrefix: "Safeguarding pharma quality through ",
-      headlineAccent: "precision",
+      eyebrow: "HELLO, I'M SISWANTO",
+      headlinePrefix:
+        "Safeguarding pharmaceutical quality and compliance through ",
+      headlineAccent: "precise",
       headlineSuffix: " validation.",
-      bioPart1: "Validation & Qualification Specialist with ",
-      bioHighlight: "12+ years of GMP manufacturing experience",
+      bioPart1: "Qualification and validation specialist with ",
+      bioHighlight: "12+ years of GMP experience",
       bioPart2:
-        ", covering IQ/OQ/PQ, sterilization validation and Media Fill, HVAC cleanrooms, calibration, CSV, and SQL data processing.",
+        " across end-to-end systems, equipment, and data-driven quality integrity.",
       primaryCta: "View Portfolio",
       secondaryCta: "Download CV (EN)",
       scrollCue: "Scroll Down",
       statusOpen: "Open to Opportunities",
+      statusRole: "Validation & Qualification Specialist · 12+ Yrs GMP",
       statusCta: "Contact Me",
     },
     works: {
@@ -880,6 +1021,63 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           "Risk-Based CSV",
           "SCADA · Brevetti · HPLC",
         ],
+      },
+      // --- UPCOMING DRAFT CASE STUDIES (published: false until authored) ---
+      {
+        id: "aseptic-process-simulation-media-fill",
+        title: "Aseptic Process Simulation (Media Fill)",
+        subtitle: "Aseptic Process Simulation · Separate from Equipment Sterilization",
+        categoryKey: "sterilization",
+        categoryLabel: "Sterilization & Lab",
+        period: "Draft Case Study",
+        organization: "Sterile Manufacturing · GMP / CPOB",
+        visualType: "sterilization",
+        published: false,
+        summary:
+          "Draft slot for Aseptic Process Simulation (Media Fill) covering intervention design, incubation, visual inspection, and acceptance criteria evaluation.",
+        highlights: [],
+        standards: ["Media Fill", "Aseptic Process", "GMP / CPOB"],
+      },
+      {
+        id: "utility-qualification",
+        title: "Utility Qualification (PW, WFI, Pure Steam & Compressed Air)",
+        subtitle: "Critical Utilities · Purified Water, WFI, Pure Steam & CA",
+        categoryKey: "hvac",
+        categoryLabel: "HVAC & Utilities",
+        period: "Draft Case Study",
+        organization: "Utility Qualification · GMP / CPOB",
+        visualType: "hvac",
+        published: false,
+        summary:
+          "Draft slot for pharmaceutical utility qualification covering Purified Water, WFI, Pure Steam, and Compressed Air systems.",
+        highlights: [],
+        standards: ["Purified Water", "WFI", "Pure Steam", "Compressed Air"],
+      },
+      {
+        id: "cq-monitoring-webapp",
+        title: "CQ Monitoring Web App & Data Analytics",
+        subtitle: "Personal Initiative · GAMP 5 & 21 CFR Part 11 Principles",
+        categoryKey: "it-csv",
+        categoryLabel: "IT & CSV",
+        period: "Draft Case Study",
+        organization: "Personal Initiative · B.Sc. Informatics Engineering",
+        visualType: "valtrack",
+        published: false,
+        summary:
+          "Draft slot for the calibration, qualification, and validation monitoring web application paired with SQL and Python analytics.",
+        highlights: [],
+        standards: ["GAMP 5", "21 CFR Part 11", "SQL", "Python"],
+        cardDisclaimer:
+          "Personal initiative applying GAMP 5 and 21 CFR Part 11 principles without claiming full regulatory audit verification or full regulatory compliance.",
+        fullDisclaimer:
+          "Transparency note: This personal initiative applies GAMP 5 and 21 CFR Part 11 principles in its design, without claiming formal regulatory audit verification or full regulatory compliance.",
+        externalUrl: "https://cq-enterprise.vercel.app",
+        externalLabel: "Open Monitoring System",
+        guestAccess: {
+          username: "tamu2",
+          password: "Tamu123!",
+          note: "Guest account (Read-Only Mode) to explore the application modules directly.",
+        },
       },
     ],
     projectVisuals: {
@@ -1161,18 +1359,76 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           ],
         },
       ],
+      certificationsEyebrow: "CERTIFICATIONS & TRAINING",
+      certificationsTitle: "Technical Training & Competency Development",
+      certificationsNote:
+        "This list includes only verified training and formal education. Official GMP/ISO/CPOB regulatory training certificates can be added directly from verified records.",
+      certifications: [
+        {
+          id: "refocus-data-analyst",
+          title: "Data Analyst Course",
+          issuer: "Refocus Academy Digital",
+          period: "June 2023 - September 2023",
+          focus:
+            "Measurement data processing, data cleaning, and trend evaluation using Microsoft Excel, SQL, and Python.",
+        },
+        // TODO: Add confirmed regulatory training certificates (CPOB/GMP, ISO 14644, GAMP 5) here:
+        // {
+        //   id: "cert-gmp-example",
+        //   title: "Official Training / Certification Title",
+        //   issuer: "Issuing Organization",
+        //   period: "Month Year",
+        //   focus: "Brief summary of regulatory or technical scope.",
+        // },
+      ],
+    },
+    insights: {
+      eyebrow: "FEATURED WRITING & INSIGHTS",
+      heading: "Sharing Validation Practices on LinkedIn",
+      intro:
+        "Selected field notes and professional discussion threads on pharmaceutical validation, data integrity, and risk-based thinking.",
+      readOnLinkedinCta: "Read & Discuss on LinkedIn",
+      items: [
+        {
+          id: "critical-thinking-validation",
+          series: "Critical Thinking in Validation",
+          title: "Scoping Validation Effort Around Intended Use",
+          summary:
+            "Why validation practitioners should evaluate process risk, failure modes, and actual equipment usage before applying identical protocols to every system.",
+          tags: ["Critical Thinking", "Risk-Based Validation", "Intended Use"],
+          url: "https://www.linkedin.com/in/wanyosiswanto",
+        },
+        {
+          id: "usp-1058-standalone",
+          series: "Critical Thinking in Validation",
+          title: "Analytical Instrument Qualification: USP <1058> vs. CSV Path",
+          summary:
+            "Practical discussion on where USP <1058> suffices for standalone instruments (such as analytical balances) versus when LIMS integration warrants CSV controls.",
+          tags: ["USP <1058>", "LIMS Integration", "Data Integrity"],
+          url: "https://www.linkedin.com/in/wanyosiswanto",
+        },
+        {
+          id: "gamp5-cat3-overvalidation",
+          series: "Critical Thinking in Validation",
+          title: "GAMP 5 Category 3 & Avoiding Over-Validation",
+          summary:
+            "Takeaways from discussions with CSV practitioners on streamlined firmware verification and keeping software testing proportional to patient and data risk.",
+          tags: ["GAMP 5 Category 3", "CSV", "Avoid Over-Validation"],
+          url: "https://www.linkedin.com/in/wanyosiswanto",
+        },
+      ],
     },
     footer: {
       eyebrow: "CONTACT",
       heading: "Let's discuss validation or collaboration opportunities.",
       description:
         "Open to discussions regarding Validation & Qualification roles, GMP compliance, or data and calibration monitoring system initiatives.",
-      whatsappCta: "Message on WhatsApp",
+      emailCta: "Send Email",
+      linkedinCta: "Visit LinkedIn",
       downloadCv: "Download CV PDF (EN)",
       emailLabel: "Email",
       copy: "Copy",
       copied: "Copied",
-      phoneLabel: "Phone / WhatsApp",
       linkedinLabel: "LinkedIn",
       locationLabel: "Location",
       backToTop: "Back to top",

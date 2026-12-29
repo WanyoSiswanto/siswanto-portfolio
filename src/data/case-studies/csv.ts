@@ -40,6 +40,10 @@ export interface CsvCaseStudyCopy {
   };
   executiveSummaryLabel: string;
   executiveSummary: string;
+  keyOutcomes: {
+    label: string;
+    items: string[];
+  };
   fieldExperience: {
     eyebrow: string;
     title: string;
@@ -101,6 +105,15 @@ export const CSV_CASE_STUDY: Record<Language, CsvCaseStudyCopy> = {
     executiveSummaryLabel: "Ringkasan Eksekutif",
     executiveSummary:
       "Saya tidak mengklaim telah menangani siklus CSV end-to-end untuk seluruh jenis sistem enterprise. Namun, melalui pengalaman verifikasi fungsi kritis di lapangan dan diskusi mendalam bersama para praktisi CSV di LinkedIn, saya membangun cara pandang yang realistis: validasi tidak boleh kaku pada label kategori semata, melainkan berpijak pada tujuan penggunaan (intended use), risiko terhadap mutu produk serta integritas data, dan referensi regulasi yang paling relevan.",
+    keyOutcomes: {
+      // TODO: isi metrik aman jika diperlukan
+      label: "Dampak Utama (Key Outcomes)",
+      items: [
+        "Verifikasi praktis fungsi kritis pada SCADA/BAS (alarm HVAC), Brevetti visual inspection (access level & firmware), dan HPLC (business process & audit trail).",
+        "Penerapan kerangka saling melengkapi antara ISPE GAMP 5 (2nd Ed.), USP <1058>, USP <1029>, dan ALCOA+ / 21 CFR Part 11.",
+        "Penentuan strategi validasi proporsional berbasis risiko dan intended use untuk mencegah over-validation.",
+      ],
+    },
     fieldExperience: {
       eyebrow: "PENGALAMAN PRAKTIS DI LAPANGAN",
       title: "Tiga Ruang Lingkup Verifikasi Nyata",
@@ -268,6 +281,15 @@ export const CSV_CASE_STUDY: Record<Language, CsvCaseStudyCopy> = {
     executiveSummaryLabel: "Executive Summary",
     executiveSummary:
       "I do not claim to have managed end-to-end CSV lifecycles across every type of enterprise system. Through hands-on verification of critical functions in the field and in-depth discussions with CSV practitioners on LinkedIn, I built a grounded perspective: validation must never rely rigidly on category labels alone, but on intended use, risks to product quality and data integrity, and the most applicable regulatory references.",
+    keyOutcomes: {
+      // TODO: isi metrik aman jika diperlukan
+      label: "Key Outcomes",
+      items: [
+        "Hands-on verification of critical functions across SCADA/BAS (HVAC alarms), Brevetti visual inspection (access levels & firmware), and HPLC (business process & audit trails).",
+        "Complementary application of ISPE GAMP 5 (2nd Ed.), USP <1058>, USP <1029>, and ALCOA+ / 21 CFR Part 11.",
+        "Proportional, risk-based scoping centered on intended use to avoid over-validation.",
+      ],
+    },
     fieldExperience: {
       eyebrow: "HANDS-ON FIELD EXPERIENCE",
       title: "Three Real Verification Scopes",

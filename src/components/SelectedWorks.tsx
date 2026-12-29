@@ -56,18 +56,23 @@ export default function SelectedWorks() {
     setCopiedField(null);
   };
 
-  // Only show category tabs that have at least one project (and only when > 1 project)
+  const publishedProjects = copy.projects.filter(
+    (project) => project.published !== false
+  );
+
+  // Only show category tabs that have at least one published project (and only when > 1 project)
   const availableCategories = copy.works.categories.filter(
     (cat) =>
       cat.key === "all" ||
-      copy.projects.some((project) => project.categoryKey === cat.key)
+      publishedProjects.some((project) => project.categoryKey === cat.key)
   );
-  const showFilters = copy.projects.length > 1 && availableCategories.length > 2;
+  const showFilters =
+    publishedProjects.length > 1 && availableCategories.length > 2;
 
   const filteredProjects =
     !showFilters || activeCategory === "all"
-      ? copy.projects
-      : copy.projects.filter(
+      ? publishedProjects
+      : publishedProjects.filter(
           (project) => project.categoryKey === activeCategory
         );
 

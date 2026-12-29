@@ -21,6 +21,7 @@ import {
   DepyrogenationTunnelDiagram,
   DryHeatOvenDiagram,
 } from "@/components/case-studies/SterilizationDiagrams";
+import KeyOutcomesStrip from "@/components/case-studies/KeyOutcomesStrip";
 
 function CompactLangToggle({
   lang,
@@ -197,6 +198,11 @@ export default function SterilizationCaseStudyView() {
                 />
               </div>
             </div>
+
+            <KeyOutcomesStrip
+              label={cs.keyOutcomes.label}
+              items={cs.keyOutcomes.items}
+            />
           </div>
         </section>
 

@@ -3,11 +3,7 @@ export const PROFILE = {
   title: "Validation & Qualification Specialist",
   currentRole: "Qualification Staff",
   company: "PT Holi Pharma",
-  location: "Cisarua, Kabupaten Bandung Barat",
-  phone: "081214625570",
-  phoneHref: "tel:+6281214625570",
-  whatsappHref:
-    "https://wa.me/6281214625570?text=Halo%20Pak%20Siswanto%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi.",
+  location: "Bandung Area, Indonesia",
   email: "wanyosiswanto@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/wanyosiswanto",
   linkedinActivityUrl:
@@ -31,6 +27,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "proyek", label: "PROYEK", href: "#proyek" },
   { id: "tentang", label: "TENTANG", href: "#tentang" },
   { id: "pengalaman", label: "PENGALAMAN", href: "#pengalaman" },
+  { id: "keahlian", label: "KEAHLIAN", href: "#keahlian" },
   { id: "kontak", label: "KONTAK", href: "#kontak" },
 ];
 

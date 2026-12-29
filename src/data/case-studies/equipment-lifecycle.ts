@@ -23,6 +23,10 @@ export interface EquipmentLifecycleCopy {
   };
   executiveSummaryLabel: string;
   executiveSummary: string;
+  keyOutcomes: {
+    label: string;
+    items: string[];
+  };
   lifecycle: {
     eyebrow: string;
     title: string;
@@ -95,6 +99,15 @@ export const EQUIPMENT_LIFECYCLE_STUDY: Record<
     executiveSummaryLabel: "Ringkasan Eksekutif",
     executiveSummary:
       "Kualifikasi peralatan menuntut jauh lebih dari pengisian checklist dokumen demi audit. Pengalaman lapangan menunjukkan bahwa banyak kendala besar di tahap OQ sebenarnya berakar dari spesifikasi awal (URS) dan kajian FAT yang kurang tajam. Halaman ini merangkum pendekatan saya dalam mengawal siklus hidup kualifikasi sejak analisis kebutuhan hingga mesin stabil digunakan oleh tim produksi.",
+    keyOutcomes: {
+      // TODO: isi metrik aman jika diperlukan
+      label: "Dampak Utama (Key Outcomes)",
+      items: [
+        "Pengawalan menyeluruh dari URS, FAT/SAT hingga IQ/OQ/PQ pada beragam peralatan produksi dan instrumen laboratorium.",
+        "Penyelesaian lintas fungsi atas temuan fisik, firmware kontrol, dan parameter kecepatan pada mesin Tube Filling hingga memenuhi kriteria kualifikasi.",
+        "Penerapan kajian awal kebutuhan CSV serta pembacaan P&ID/wiring diagram guna menekan risiko keterlambatan di fase OQ.",
+      ],
+    },
     lifecycle: {
       eyebrow: "ALUR SIKLUS HIDUP KUALIFIKASI",
       title: "Lima Tahap Keputusan Praktis Kualifikasi",
@@ -253,6 +266,15 @@ export const EQUIPMENT_LIFECYCLE_STUDY: Record<
     executiveSummaryLabel: "Executive Summary",
     executiveSummary:
       "Equipment qualification requires far more than completing audit checklists. Field experience shows that many major setbacks during OQ originate from weak initial specifications (URS) and superficial FAT reviews. This case study outlines my approach to guiding the qualification lifecycle from requirements analysis until equipment operates reliably for production.",
+    keyOutcomes: {
+      // TODO: isi metrik aman jika diperlukan
+      label: "Key Outcomes",
+      items: [
+        "End-to-end qualification oversight from URS and FAT/SAT through IQ/OQ/PQ across production machinery and laboratory instruments.",
+        "Cross-functional resolution of physical guarding, control firmware, and operating speed findings on a Tube Filling line through full re-testing.",
+        "Early CSV screening and P&ID/wiring verification embedded upfront to reduce downstream schedule risk during OQ.",
+      ],
+    },
     lifecycle: {
       eyebrow: "QUALIFICATION LIFECYCLE FLOW",
       title: "Five Practical Decision Stages",

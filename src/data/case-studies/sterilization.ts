@@ -45,6 +45,10 @@ export interface SterilizationCaseStudyCopy {
   };
   executiveSummaryLabel: string;
   executiveSummary: string;
+  keyOutcomes: {
+    label: string;
+    items: string[];
+  };
   methodology: {
     eyebrow: string;
     title: string;
@@ -106,6 +110,15 @@ export const STERILIZATION_CASE_STUDY: Record<
     executiveSummaryLabel: "Ringkasan Eksekutif",
     executiveSummary:
       "Setiap peralatan sterilisasi dan depirogenasi memiliki perilaku perpindahan panas dan profil penggunaan aktual yang berbeda. Studi kasus ini merangkum pendekatan sistematis saya dalam membagi konfigurasi siklus berdasarkan worst-case load, memetakan distribusi suhu pada ruang kosong dan ruang bermuatan, serta memverifikasi efektivitas proses melalui tantangan biologis dan endotoksin.",
+    keyOutcomes: {
+      // TODO: isi metrik aman jika diperlukan
+      label: "Dampak Utama (Key Outcomes)",
+      items: [
+        "Pemisahan konfigurasi siklus (media cair vs. peralatan, sterilisasi vs. depirogenasi) selaras dengan worst-case load aktual.",
+        "Penempatan sensor termokopel staggered memetakan cold spot secara terukur dari ruang kosong hingga penetrasi panas inti beban.",
+        "Verifikasi tantangan Biological Indicator (BI) dan Endotoxin Indicator memastikan kesiapan operasional sebelum produksi steril dan Media Fill.",
+      ],
+    },
     methodology: {
       eyebrow: "PENDEKATAN & ALUR KERJA VALIDASI",
       title: "Metodologi Kualifikasi Kinerja (PQ)",
@@ -317,6 +330,15 @@ export const STERILIZATION_CASE_STUDY: Record<
     executiveSummaryLabel: "Executive Summary",
     executiveSummary:
       "Every sterilization and depyrogenation unit exhibits distinct heat-transfer behavior and actual usage profiles. This case study summarizes my systematic approach to separating cycle configurations based on worst-case loads, mapping empty and loaded chamber thermal distribution, and verifying process efficacy through biological and endotoxin challenges.",
+    keyOutcomes: {
+      // TODO: isi metrik aman jika diperlukan
+      label: "Key Outcomes",
+      items: [
+        "Cycle separation (liquid media vs. equipment, sterilization vs. depyrogenation) aligned directly with worst-case production loads.",
+        "Staggered thermocouple placement maps natural cold spots systematically from empty chamber through load-core heat penetration.",
+        "Biological Indicator (BI) and Endotoxin Indicator verification confirm operational readiness prior to sterile manufacturing and Media Fill.",
+      ],
+    },
     methodology: {
       eyebrow: "VALIDATION APPROACH & WORKFLOW",
       title: "Performance Qualification (PQ) Methodology",

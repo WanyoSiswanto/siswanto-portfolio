@@ -41,6 +41,10 @@ export interface HvacCaseStudyCopy {
   };
   executiveSummaryLabel: string;
   executiveSummary: string;
+  keyOutcomes: {
+    label: string;
+    items: string[];
+  };
   parameters: {
     eyebrow: string;
     title: string;
@@ -124,6 +128,15 @@ export const HVAC_CASE_STUDY: Record<Language, HvacCaseStudyCopy> = {
     executiveSummaryLabel: "Ringkasan Eksekutif",
     executiveSummary:
       "Sistem tata udara (HVAC) berperan vital dalam mencegah kontaminasi silang, mengendalikan partikel non-viabel dan viabel, serta menjaga kenyamanan dan stabilitas produk. Halaman ini merangkum parameter kritis yang diuji saat kualifikasi HVAC, metode perhitungan, serta kriteria keberterimaan untuk area steril maupun non-steril.",
+    keyOutcomes: {
+      // TODO: isi metrik aman jika diperlukan
+      label: "Dampak Utama (Key Outcomes)",
+      items: [
+        "Kualifikasi lintas kelas kebersihan (Steril A-D dan Non-Steril E-F) selaras dengan CPOB 2024, ISO 14644-1:2015, dan ISO 14644-3:2019.",
+        "Standarisasi kalkulasi ACH, jumlah titik partikel (NL), serta verifikasi Recovery Time < 15-20 menit memperkuat konsistensi evaluasi data.",
+        "Verifikasi integritas filter HEPA (<= 0,01%), kaskade tekanan (Cascade, Bubble, Sink), dan Smoke Study memitigasi risiko kontaminasi silang.",
+      ],
+    },
     parameters: {
       eyebrow: "PARAMETER KRITIS PENGUJIAN",
       title: "Cakupan Pengujian Lapangan HVAC & Ruang Bersih",
@@ -429,6 +442,15 @@ export const HVAC_CASE_STUDY: Record<Language, HvacCaseStudyCopy> = {
     executiveSummaryLabel: "Executive Summary",
     executiveSummary:
       "HVAC systems play a vital role in preventing cross-contamination, controlling non-viable and viable particulates, and maintaining product stability and operator comfort. This page summarizes the critical parameters tested during HVAC qualification, calculation methods, and acceptance criteria for sterile and non-sterile areas.",
+    keyOutcomes: {
+      // TODO: isi metrik aman jika diperlukan
+      label: "Key Outcomes",
+      items: [
+        "Cross-grade cleanroom qualification (Sterile A-D and Non-Sterile E-F) aligned with CPOB 2024, ISO 14644-1:2015, and ISO 14644-3:2019.",
+        "Standardized ACH calculations, sampling point determination (NL), and Recovery Time verification (< 15-20 min) strengthen data consistency.",
+        "HEPA filter integrity testing (<= 0.01%), pressure cascades (Cascade, Bubble, Sink), and Smoke Studies mitigate cross-contamination risk.",
+      ],
+    },
     parameters: {
       eyebrow: "CRITICAL QUALIFICATION PARAMETERS",
       title: "Field Testing Scope for HVAC & Cleanrooms",

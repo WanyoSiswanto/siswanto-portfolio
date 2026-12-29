@@ -4,6 +4,7 @@ import SelectedWorks from "@/components/SelectedWorks";
 import AboutSection from "@/components/AboutSection";
 import CareerSection from "@/components/CareerSection";
 import ExpertiseSection from "@/components/ExpertiseSection";
+import InsightsSection from "@/components/InsightsSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
         <AboutSection />
         <CareerSection />
         <ExpertiseSection />
+        <InsightsSection />
       </main>
       <Footer />
     </div>

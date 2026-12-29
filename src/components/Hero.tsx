@@ -153,7 +153,7 @@ function StatusCard() {
         </span>
       </div>
       <p className="mt-2 text-[13.5px] font-semibold leading-snug text-[#181D24]">
-        {copy.profile.currentRole} · {copy.profile.company}
+        {copy.hero.statusRole}
       </p>
       <p className="mt-0.5 text-[12px] leading-relaxed text-[#4E5563]">
         {copy.profile.location}

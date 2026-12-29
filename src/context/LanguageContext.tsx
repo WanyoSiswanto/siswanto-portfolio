@@ -101,6 +101,16 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get("lang");
+      if (urlLang === "en" || urlLang === "id") {
+        window.localStorage.setItem(STORAGE_KEY, urlLang);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+
     const path = window.location.pathname;
     if (path === "/" || path === "") {
       document.title = "Siswanto | Validation & Qualification Specialist";
@@ -109,6 +119,21 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         lang === "en"
           ? "Case Study: Thermal Sterilization & Depyrogenation Validation | Siswanto"
           : "Studi Kasus: Validasi Proses Sterilisasi Termal & Depirogenasi | Siswanto";
+    } else if (path.startsWith("/proyek/kualifikasi-hvac-cleanroom")) {
+      document.title =
+        lang === "en"
+          ? "Case Study: HVAC System & Cleanroom Qualification | Siswanto"
+          : "Studi Kasus: Kualifikasi Sistem Tata Udara (HVAC) & Cleanroom | Siswanto";
+    } else if (path.startsWith("/proyek/siklus-kualifikasi-peralatan")) {
+      document.title =
+        lang === "en"
+          ? "Case Study: Equipment Qualification Lifecycle | Siswanto"
+          : "Studi Kasus: Siklus Kualifikasi Peralatan | Siswanto";
+    } else if (path.startsWith("/proyek/computerized-system-validation")) {
+      document.title =
+        lang === "en"
+          ? "Case Study: Computerized System Validation (CSV) | Siswanto"
+          : "Studi Kasus: Computerized System Validation (CSV) | Siswanto";
     }
   }, [lang]);
 

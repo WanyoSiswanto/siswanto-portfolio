@@ -22,6 +22,7 @@ import {
   ParticleGridSmokeDiagram,
   PressureCascadeDiagram,
 } from "@/components/case-studies/HvacDiagrams";
+import KeyOutcomesStrip from "@/components/case-studies/KeyOutcomesStrip";
 
 function CompactLangToggle({
   lang,
@@ -198,6 +199,11 @@ export default function HvacCaseStudyView() {
                 />
               </div>
             </div>
+
+            <KeyOutcomesStrip
+              label={cs.keyOutcomes.label}
+              items={cs.keyOutcomes.items}
+            />
           </div>
         </section>
 
