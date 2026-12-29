@@ -212,7 +212,7 @@ export const CQ_ENTERPRISE_STUDY: Record<Language, CqEnterpriseCopy> = {
           title: "Tampilan Dashboard & KPI Monitoring",
           caption:
             "Ringkasan progres kalibrasi, kualifikasi, dan validasi lengkap dengan kartu KPI, tingkat kepatuhan (Compliance Rate), dan grafik status eksekusi bulanan.",
-          src: "/images/thumb-cq-enterprise.png",
+          src: "/images/cq-dashboard.png",
           alt: "Tangkapan layar asli Dashboard & KPI Monitoring CQ Enterprise menampilkan total program, compliance rate, dan status eksekusi bulanan",
         },
         {
@@ -373,7 +373,7 @@ export const CQ_ENTERPRISE_STUDY: Record<Language, CqEnterpriseCopy> = {
           title: "Dashboard & KPI Monitoring View",
           caption:
             "Overview of calibration, qualification, and validation progress with KPI summary cards, Compliance Rate, and monthly execution status charts.",
-          src: "/images/thumb-cq-enterprise.png",
+          src: "/images/cq-dashboard.png",
           alt: "Live screenshot of CQ Enterprise Dashboard and KPI Monitoring showing total programs, compliance rate, and monthly execution chart",
         },
         {

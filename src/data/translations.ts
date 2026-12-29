@@ -146,10 +146,8 @@ export interface PortfolioCopy {
       beforeUnikom: string;
       unikom: string;
       afterUnikom: string;
-      refocus: string;
-      afterRefocus: string;
-      skills: string;
-      afterSkills: string;
+      focus: string;
+      afterFocus: string;
     };
     readinessTitle: string;
     educationTitle: string;
@@ -490,7 +488,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
     projectVisuals: {
       valtrack: {
         ...SHARED_VISUAL_PATHS.valtrack,
-        alt: "Tangkapan layar antarmuka aplikasi web CQ Enterprise menampilkan dasbor monitoring kualifikasi, tingkat kepatuhan, kartu KPI, dan grafik status eksekusi program bulanan",
+        alt: "Ilustrasi meja kerja editorial dengan laptop menampilkan dasbor monitoring kepatuhan CQ Enterprise di samping binder dokumen validasi dan kartu checklist",
         badge: "Live App · 21 CFR Part 11",
       },
       sterilization: {
@@ -522,31 +520,29 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
     about: {
       eyebrow: "TENTANG SAYA",
       heading:
-        "Dua belas tahun menjaga kepatuhan CPOB/GMP, memadukan ketelitian validasi farmasi dengan pengolahan data SQL dan sistem informasi.",
+        "Dua belas tahun menjaga kepatuhan CPOB/GMP, memadukan ketelitian validasi farmasi dengan sistem informasi.",
       paragraph1: {
-        beforeSmk: "Berawal dari latar belakang Analis Kimia di ",
+        beforeSmk: "Berangkat dari fondasi Analis Kimia di ",
         smk: "SMK Chemica Bandung",
         afterSmk:
           ", saya telah berkarya lebih dari 12 tahun di industri manufaktur farmasi GMP melalui peran di ",
         rohto: "PT Rohto Laboratories Indonesia",
         meprofarm: "PT Meprofarm",
-        beforeHoli: ", hingga saat ini sebagai Qualification Staff di ",
+        beforeHoli: ", hingga saat ini di ",
         holi: "PT Holi Pharma",
         afterHoli:
-          ". Pengalaman lapangan tersebut membentuk ketelitian saya dalam eksekusi IQ/OQ/PQ, validasi sterilisasi & Media Fill, kualifikasi HVAC cleanroom, kalibrasi, hingga koordinasi lintas fungsi bersama QA, Produksi, Engineering, dan vendor.",
+          ". Perjalanan panjang di lingkungan produksi yang teregulasi membentuk ketajaman saya dalam menjaga standar mutu, mengelola risiko kepatuhan, serta membangun koordinasi lintas fungsi bersama QA, Produksi, Engineering, dan vendor.",
       },
       paragraph2: {
         beforeUnikom:
-          "Untuk mendukung pengelolaan data mutu farmasi yang lebih terstruktur, saya menyelesaikan pendidikan ",
+          "Menyadari bahwa tantangan kepatuhan farmasi modern menuntut tata kelola data yang semakin rapi dan mudah ditelusuri, saya menuntaskan pendidikan ",
         unikom:
           "S1 Teknik Informatika di Universitas Komputer Indonesia (UNIKOM)",
-        afterUnikom: " pada November 2025 serta pelatihan ",
-        refocus: "Data Analyst Course di Refocus Academy Digital",
-        afterRefocus:
-          " (Juni–September 2023). Perpaduan domain GMP dengan keahlian ",
-        skills: "SQL, Python, dan Microsoft Excel",
-        afterSkills:
-          " memungkinkan saya mengolah data pengukuran validasi, memantau jadwal kalibrasi, serta mendukung penerapan CSV berbasis prinsip 21 CFR Part 11 dan GAMP 5 secara sistematis.",
+        afterUnikom:
+          " pada November 2025. Perpaduan pengalaman praktis di bidang mutu farmasi dan pemahaman rekayasa sistem informasi inilah yang saya gunakan untuk mendorong ",
+        focus: "digitalisasi data dan alur kerja validasi",
+        afterFocus:
+          " agar lebih terstruktur, transparan, dan siap menghadapi audit.",
       },
       readinessTitle: "Ringkasan Kesiapan & Profil Pribadi",
       educationTitle: "Pendidikan & Pelatihan",
@@ -570,9 +566,10 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           icon: "graduation",
         },
         {
-          value: "SQL · Python",
-          label: "Pengolahan Data Validasi & Kalibrasi",
-          detail: "Analisis data pengukuran & penjadwalan dengan SQL, Python, dan Excel",
+          value: "Digitalisasi",
+          label: "Digitalisasi Data Validasi & Mutu",
+          detail:
+            "Mentransformasi pelacakan manual menjadi sistem digital terstruktur seperti CQ Enterprise",
           icon: "database",
         },
       ],
@@ -1097,7 +1094,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
     projectVisuals: {
       valtrack: {
         ...SHARED_VISUAL_PATHS.valtrack,
-        alt: "Screenshot of CQ Enterprise web application showing qualification monitoring dashboard, compliance rate, KPI cards, and monthly program execution status chart",
+        alt: "Editorial workspace illustration with a laptop displaying the CQ Enterprise compliance monitoring dashboard next to a validation binder and checklist card",
         badge: "Live App · 21 CFR Part 11",
       },
       sterilization: {
@@ -1129,32 +1126,30 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
     about: {
       eyebrow: "ABOUT ME",
       heading:
-        "Twelve years upholding GMP compliance, combining pharmaceutical validation rigor with SQL data processing and informatics.",
+        "Twelve years upholding GMP compliance, combining pharmaceutical validation rigor with information systems.",
       paragraph1: {
         beforeSmk:
-          "Starting from a Chemical Analyst vocational foundation at ",
+          "Building on a Chemical Analyst vocational foundation from ",
         smk: "SMK Chemica Bandung",
         afterSmk:
-          ", I have spent over 12 years in GMP pharmaceutical manufacturing across roles at ",
+          ", I have spent over 12 years in GMP-regulated pharmaceutical manufacturing across ",
         rohto: "PT Rohto Laboratories Indonesia",
         meprofarm: "PT Meprofarm",
-        beforeHoli: ", and currently as Qualification Staff at ",
+        beforeHoli: ", and currently at ",
         holi: "PT Holi Pharma",
         afterHoli:
-          ". Hands-on field execution shaped my attention to detail across IQ/OQ/PQ, sterilization validation & Media Fill, HVAC cleanroom qualification, calibration, and cross-functional coordination with QA, Production, Engineering, and vendors.",
+          ". More than a decade on the manufacturing floor shaped my discipline in quality assurance, regulatory risk management, data integrity, and cross-functional collaboration with QA, Production, Engineering, and vendors.",
       },
       paragraph2: {
         beforeUnikom:
-          "To support more structured pharmaceutical quality data management, I completed my ",
+          "Recognizing that modern pharmaceutical compliance demands structured and traceable quality records, I completed a ",
         unikom:
           "Bachelor of Informatics Engineering (S1) at Universitas Komputer Indonesia (UNIKOM)",
-        afterUnikom: " in November 2025 alongside the ",
-        refocus: "Data Analyst Course at Refocus Academy Digital",
-        afterRefocus:
-          " (June–September 2023). Combining GMP domain depth with ",
-        skills: "SQL, Python, and Microsoft Excel",
-        afterSkills:
-          " enables me to process validation measurement data, track calibration schedules, and support CSV initiatives grounded in 21 CFR Part 11 and GAMP 5 principles.",
+        afterUnikom:
+          " in November 2025. Combining practical pharmaceutical quality experience with information systems engineering enables me to drive ",
+        focus: "validation workflow and quality data digitalization",
+        afterFocus:
+          " so operations remain structured, transparent, and audit-ready.",
       },
       readinessTitle: "Profile Summary & Readiness",
       educationTitle: "Education & Training",
@@ -1178,9 +1173,10 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           icon: "graduation",
         },
         {
-          value: "SQL · Python",
-          label: "Validation & Calibration Data Processing",
-          detail: "Measurement data analysis & schedule tracking with SQL, Python, and Excel",
+          value: "Digitalization",
+          label: "Validation & Quality Data Digitalization",
+          detail:
+            "Transforming manual tracking into structured digital systems such as CQ Enterprise",
           icon: "database",
         },
       ],

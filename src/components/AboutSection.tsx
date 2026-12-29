@@ -77,13 +77,9 @@ export default function AboutSection() {
                 </span>
                 {about.paragraph2.afterUnikom}
                 <span className="font-medium text-[#181D24]">
-                  {about.paragraph2.refocus}
+                  {about.paragraph2.focus}
                 </span>
-                {about.paragraph2.afterRefocus}
-                <span className="font-medium text-[#181D24]">
-                  {about.paragraph2.skills}
-                </span>
-                {about.paragraph2.afterSkills}
+                {about.paragraph2.afterFocus}
               </p>
             </div>
 
