@@ -3,9 +3,9 @@ import SterilizationCaseStudyView from "@/components/case-studies/SterilizationC
 
 export const metadata: Metadata = {
   title:
-    "Validasi Proses Sterilisasi Termal & Depirogenasi — Studi Kasus | Siswanto",
+    "Studi Kasus: Validasi Proses Sterilisasi Termal & Depirogenasi | Siswanto",
   description:
-    "Studi kasus Kualifikasi Kinerja (PQ) Autoclave, Dry Heat Oven, dan Depirogenation Tunnel: pemetaan termal empty & loaded chamber, uji penetrasi panas, Biological Indicator (BI), dan verifikasi endotoksin sesuai CPOB/GMP.",
+    "Studi kasus Kualifikasi Kinerja (PQ) Autoclave, Dry Heat Oven, dan Depyrogenation Tunnel: pemetaan termal empty dan loaded chamber, uji penetrasi panas, Biological Indicator (BI), serta verifikasi endotoksin sesuai CPOB/GMP.",
 };
 
 export default function SterilizationCaseStudyPage() {

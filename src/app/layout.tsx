@@ -29,7 +29,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Siswanto — Validation & Qualification Specialist",
+  title: "Siswanto | Validation & Qualification Specialist",
   description:
     "Portofolio profesional Siswanto, Validation & Qualification Specialist dengan 12+ tahun pengalaman manufaktur farmasi CPOB/GMP (IQ/OQ/PQ, Sterilisasi, Media Fill, HVAC Cleanroom, Kalibrasi, CSV) serta pengolahan data SQL, Python, dan Microsoft Excel. Berdomisili di Cisarua, Kabupaten Bandung Barat.",
   keywords: [
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Siswanto" }],
   openGraph: {
-    title: "Siswanto — Validation & Qualification Specialist",
+    title: "Siswanto | Validation & Qualification Specialist",
     description:
       "12+ tahun pengalaman validasi & kualifikasi farmasi GMP/CPOB, dipadukan dengan rekayasa sistem dan pengolahan data SQL, Python, dan Excel.",
     type: "website",

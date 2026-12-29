@@ -332,10 +332,10 @@ export default function SterilizationCaseStudyView() {
               {cs.deepDive.items.map((item) => (
                 <article
                   key={item.id}
-                  className="grid grid-cols-1 items-start gap-8 rounded-3xl border border-[#181D24]/[0.08] bg-white p-6 shadow-[0_6px_24px_-14px_rgba(24,29,36,0.08)] sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10"
+                  className="grid grid-cols-1 items-start gap-7 rounded-3xl border border-[#181D24]/[0.08] bg-white p-4 shadow-[0_6px_24px_-14px_rgba(24,29,36,0.08)] sm:p-7 lg:grid-cols-12 lg:gap-10 lg:p-9"
                 >
                   {/* Left Column: Technical Narrative */}
-                  <div className="lg:col-span-6">
+                  <div className="lg:col-span-5">
                     <div className="flex items-center gap-2.5">
                       <span className="rounded-md bg-[#E9ECFA] px-2.5 py-1 font-mono text-xs font-semibold text-[#4F56B8]">
                         {item.code}
@@ -357,7 +357,7 @@ export default function SterilizationCaseStudyView() {
                     </div>
 
                     <div className="mt-6">
-                      <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#747B8A]">
+                      <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4E5563]">
                         {item.strategyLabel}
                       </h4>
                       <ul className="mt-3.5 space-y-3">
@@ -383,13 +383,13 @@ export default function SterilizationCaseStudyView() {
                   </div>
 
                   {/* Right Column: Precision SVG Engineering Diagram */}
-                  <div className="lg:col-span-6">
+                  <div className="lg:col-span-7 lg:sticky lg:top-24">
                     {item.id === "autoclave" && <AutoclaveDiagram lang={lang} />}
                     {item.id === "oven" && <DryHeatOvenDiagram lang={lang} />}
                     {item.id === "tunnel" && (
                       <DepyrogenationTunnelDiagram lang={lang} />
                     )}
-                    <p className="mt-3 text-center text-xs leading-relaxed text-[#747B8A]">
+                    <p className="mt-3 text-center text-xs leading-relaxed text-[#4E5563]">
                       {item.diagramCaption}
                     </p>
                   </div>

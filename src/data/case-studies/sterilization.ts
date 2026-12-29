@@ -91,11 +91,11 @@ export const STERILIZATION_CASE_STUDY: Record<
     kicker: "Studi Kasus Validasi • Sterile Manufacturing & QC",
     title: "Validasi Proses Sterilisasi Termal & Depirogenasi",
     subtitle:
-      "Perancangan protokol Kualifikasi Kinerja (PQ), pemetaan termal (empty & loaded chamber), hingga verifikasi penetrasi panas, Biological Indicator (BI), dan endotoksin pada Autoclave, Dry Heat Oven, dan Depirogenation Tunnel.",
+      "Perancangan protokol Kualifikasi Kinerja (PQ), pemetaan termal ruang kosong dan bermuatan (empty & loaded chamber), uji penetrasi panas, serta verifikasi Biological Indicator (BI) dan endotoksin pada Autoclave, Dry Heat Oven, dan Depyrogenation Tunnel.",
     metadata: {
       equipmentLabel: "Peralatan",
       equipmentValue:
-        "Autoclave (Moist Heat) • Oven (Dry Heat) • Depirogenation Tunnel (Inline)",
+        "Autoclave (Moist Heat) • Oven (Dry Heat) • Depyrogenation Tunnel (Inline)",
       roleLabel: "Peran",
       roleValue:
         "Penyusunan Protokol PQ • Perancangan Konfigurasi Muatan & Titik Sensor • Eksekusi & Evaluasi Data • Laporan Validasi",
@@ -105,18 +105,18 @@ export const STERILIZATION_CASE_STUDY: Record<
     },
     executiveSummaryLabel: "Ringkasan Eksekutif",
     executiveSummary:
-      "Setiap peralatan sterilisasi dan depirogenasi memiliki perilaku perpindahan panas dan profil penggunaan aktual yang berbeda. Studi kasus ini merangkum pendekatan sistematis saya dalam membagi konfigurasi siklus berdasarkan worst-case load, memetakan distribusi suhu ruang kosong hingga bermuatan, dan memastikan efektivitas proses melalui tantangan biologis serta endotoksin.",
+      "Setiap peralatan sterilisasi dan depirogenasi memiliki perilaku perpindahan panas dan profil penggunaan aktual yang berbeda. Studi kasus ini merangkum pendekatan sistematis saya dalam membagi konfigurasi siklus berdasarkan worst-case load, memetakan distribusi suhu pada ruang kosong dan ruang bermuatan, serta memverifikasi efektivitas proses melalui tantangan biologis dan endotoksin.",
     methodology: {
       eyebrow: "PENDEKATAN & ALUR KERJA VALIDASI",
       title: "Metodologi Kualifikasi Kinerja (PQ)",
       description:
-        "Sebelum pengujian dimulai, protokol disusun agar mencerminkan kondisi pemakaian aktual di lapangan—bukan sekadar menyalin spesifikasi bawaan mesin.",
+        "Sebelum pengujian dimulai, protokol disusun berdasarkan kondisi pemakaian aktual di lapangan, bukan hanya mengacu pada spesifikasi bawaan mesin.",
       steps: [
         {
           number: "01",
           title: "Identifikasi Kebutuhan Pengguna (User Load Mapping)",
           description:
-            "Memetakan seluruh jenis muatan (load) yang rutin diproses—seperti media cair, peralatan produksi/gelas kosong, hingga ampul—lalu memisahkannya ke dalam konfigurasi siklus yang relevan.",
+            "Memetakan seluruh jenis muatan (load) yang rutin diproses, seperti media cair, peralatan produksi atau gelas kosong, dan ampul, lalu mengelompokkannya ke dalam konfigurasi siklus worst-case yang relevan.",
         },
         {
           number: "02",
@@ -128,14 +128,14 @@ export const STERILIZATION_CASE_STUDY: Record<
           number: "03",
           title: "Pemetaan Distribusi Bermuatan (Loaded Chamber Distribution)",
           description:
-            "Menguji kembali pola aliran panas saat ruang diisi beban aktual untuk melihat apakah massa muatan menghambat sirkulasi uap atau udara panas.",
+            "Menguji kembali pola aliran panas saat ruang diisi beban aktual untuk menilai apakah massa muatan menghambat sirkulasi uap atau udara panas.",
         },
         {
           number: "04",
           title:
             "Uji Penetrasi Panas & Verifikasi Tantangan (Heat Penetration & Challenge Test)",
           description:
-            "Memasang sensor di dalam inti beban terdingin yang didampingi Biological Indicator (BI) atau Endotoxin Indicator guna membuktikan tercapainya letalitas sterilisasi maupun reduksi pirogen.",
+            "Memasang sensor di dalam inti beban terdingin yang didampingi Biological Indicator (BI) atau Endotoxin Indicator untuk membuktikan tercapainya letalitas sterilisasi atau reduksi pirogen.",
         },
       ],
     },
@@ -146,7 +146,7 @@ export const STERILIZATION_CASE_STUDY: Record<
         parameter: "Parameter Teknis",
         autoclave: "Autoclave (Moist Heat)",
         oven: "Dry Heat Oven",
-        tunnel: "Depirogenation Tunnel (Inline)",
+        tunnel: "Depyrogenation Tunnel (Inline)",
       },
       rows: [
         {
@@ -186,7 +186,7 @@ export const STERILIZATION_CASE_STUDY: Record<
       ],
     },
     deepDive: {
-      eyebrow: "BEDAH MENDALAM PER PERALATAN",
+      eyebrow: "DETAIL VALIDASI PER PERALATAN",
       title: "Strategi Pengujian & Konfigurasi Sensor",
       items: [
         {
@@ -216,7 +216,7 @@ export const STERILIZATION_CASE_STUDY: Record<
             },
           ],
           diagramCaption:
-            "Skema penempatan termokopel (TC) staggered tidak segaris & Biological Indicator (BI) pada Autoclave vertikal bertingkat.",
+            "Skema penempatan termokopel (TC) tidak segaris (staggered) dan Biological Indicator (BI) pada Autoclave vertikal bertingkat.",
         },
         {
           id: "oven",
@@ -224,7 +224,7 @@ export const STERILIZATION_CASE_STUDY: Record<
           title: "Oven (Dry Heat Sterilization & Depyrogenation)",
           contextLabel: "Konteks & Tantangan",
           context:
-            "Pada fasilitas steril, satu unit oven sering digunakan untuk dua tujuan berbeda—misalnya untuk muatan ampul yang hanya butuh steril atau harus bebas pirogen (endotoksin).",
+            "Pada fasilitas steril, satu unit oven sering digunakan untuk dua kebutuhan berbeda: sterilisasi wadah atau ampul saja, serta depirogenasi agar bebas pirogen (endotoksin).",
           strategyLabel: "Konfigurasi & Strategi Pengujian",
           points: [
             {
@@ -233,7 +233,7 @@ export const STERILIZATION_CASE_STUDY: Record<
             },
             {
               label: "Mode Depirogenasi (≥ 250 °C, 60 menit)",
-              text: "Membutuhkan suhu jauh lebih tinggi dan diverifikasi menggunakan sampel endotoksin (Endotoxin Indicator) untuk memastikan efektivitas penghancuran pirogen.",
+              text: "Membutuhkan suhu jauh lebih tinggi dan diverifikasi menggunakan sampel endotoksin (Endotoxin Indicator) untuk memastikan efektivitas reduksi pirogen.",
             },
             {
               label: "Tahapan Uji",
@@ -241,15 +241,15 @@ export const STERILIZATION_CASE_STUDY: Record<
             },
           ],
           diagramCaption:
-            "Pemisahan visual dua jalur kualifikasi pada Dry Heat Oven: Mode Sterilisasi (BI) vs. Mode Depirogenasi (Endotoksin).",
+            "Dua jalur kualifikasi pada Dry Heat Oven: Mode Sterilisasi (BI) dan Mode Depirogenasi (Endotoksin).",
         },
         {
           id: "tunnel",
           code: "4C",
-          title: "Depirogenation Tunnel (Inline Washing & Depyrogenation)",
+          title: "Depyrogenation Tunnel (Inline Washing & Depyrogenation)",
           contextLabel: "Konteks & Tantangan",
           context:
-            "Berbeda dengan autoclave dan oven yang bersifat batch, tunnel bekerja secara kontinu dan terhubung langsung (inline) dengan mesin pencucian wadah (misalnya ampul). Keberhasilan depirogenasi bergantung pada keseimbangan suhu puncak dan durasi waktu tinggal (residence time) wadah di dalam zona panas.",
+            "Berbeda dengan autoclave dan oven yang bersifat batch, tunnel bekerja secara kontinu dan terhubung langsung (inline) dengan mesin pencucian wadah (misalnya ampul). Keberhasilan depirogenasi bergantung pada keseimbangan suhu puncak dan waktu tinggal (residence time) wadah di dalam zona panas.",
           strategyLabel: "Konfigurasi & Strategi Pengujian",
           points: [
             {
@@ -262,7 +262,7 @@ export const STERILIZATION_CASE_STUDY: Record<
             },
           ],
           diagramCaption:
-            "Alur kontinu kiri-ke-kanan pada Depirogenation Tunnel dengan termokopel berjalan (travelling TC) dan sampel Endotoxin Indicator.",
+            "Alur kontinu pada Depyrogenation Tunnel dengan termokopel berjalan (travelling TC) dan sampel Endotoxin Indicator.",
         },
       ],
     },
@@ -273,7 +273,7 @@ export const STERILIZATION_CASE_STUDY: Record<
         {
           title: "Protokol Berbasis Risiko Nyata",
           description:
-            "Konfigurasi pengujian selaras dengan beban aktual pengguna, sehingga mencegah pengujian berulang yang tidak perlu maupun celah validasi.",
+            "Konfigurasi pengujian selaras dengan beban aktual pengguna, sehingga mencegah pengujian berulang yang tidak perlu dan celah validasi.",
         },
         {
           title: "Keterlacakan Data Termal",
@@ -283,7 +283,7 @@ export const STERILIZATION_CASE_STUDY: Record<
         {
           title: "Kesiapan Operasional Aseptik",
           description:
-            "Menjamin keandalan peralatan sterilisasi dan depirogenasi sebelum mendukung produksi maupun simulasi Media Fill.",
+            "Memastikan kesiapan peralatan sterilisasi dan depirogenasi sebelum mendukung produksi rutin atau simulasi Media Fill.",
         },
       ],
     },
@@ -302,7 +302,7 @@ export const STERILIZATION_CASE_STUDY: Record<
     kicker: "Validation Case Study • Sterile Manufacturing & QC",
     title: "Thermal Sterilization & Depyrogenation Process Validation",
     subtitle:
-      "Designing Performance Qualification (PQ) protocols, thermal mapping (empty & loaded chamber), through heat penetration verification, Biological Indicators (BI), and endotoxin challenges across Autoclaves, Dry Heat Ovens, and Depyrogenation Tunnels.",
+      "Performance Qualification (PQ) protocol design, empty and loaded chamber thermal mapping, heat penetration testing, and Biological Indicator (BI) and endotoxin verification across Autoclaves, Dry Heat Ovens, and Depyrogenation Tunnels.",
     metadata: {
       equipmentLabel: "Equipment",
       equipmentValue:
@@ -316,18 +316,18 @@ export const STERILIZATION_CASE_STUDY: Record<
     },
     executiveSummaryLabel: "Executive Summary",
     executiveSummary:
-      "Every sterilization and depyrogenation unit exhibits distinct heat-transfer behavior and actual usage profiles. This case study summarizes my systematic approach to separating cycle configurations based on worst-case loads, mapping empty-to-loaded thermal distribution, and proving process efficacy through biological and endotoxin challenges.",
+      "Every sterilization and depyrogenation unit exhibits distinct heat-transfer behavior and actual usage profiles. This case study summarizes my systematic approach to separating cycle configurations based on worst-case loads, mapping empty and loaded chamber thermal distribution, and verifying process efficacy through biological and endotoxin challenges.",
     methodology: {
       eyebrow: "VALIDATION APPROACH & WORKFLOW",
       title: "Performance Qualification (PQ) Methodology",
       description:
-        "Before testing begins, protocols are structured to mirror real production usage—rather than merely copying default vendor specifications.",
+        "Before testing begins, protocols are designed around actual production usage rather than default vendor specifications alone.",
       steps: [
         {
           number: "01",
           title: "User Load Mapping",
           description:
-            "Cataloging every routine load type—such as liquid media, production equipment/empty glassware, and ampoules—and segregating them into relevant worst-case cycle configurations.",
+            "Cataloging every routine load type, such as liquid media, production equipment or empty glassware, and ampoules, then grouping them into relevant worst-case cycle configurations.",
         },
         {
           number: "02",
@@ -420,7 +420,7 @@ export const STERILIZATION_CASE_STUDY: Record<
             },
             {
               label: "Testing Sequence",
-              text: "Executed sequentially from Empty Chamber Distribution, Loaded Chamber Distribution, through Heat Penetration Testing.",
+              text: "Executed sequentially from Empty Chamber Distribution and Loaded Chamber Distribution to Heat Penetration Testing.",
             },
             {
               label: "Final Verification",
@@ -428,7 +428,7 @@ export const STERILIZATION_CASE_STUDY: Record<
             },
           ],
           diagramCaption:
-            "Staggered (non-aligned) thermocouple (TC) & Biological Indicator (BI) placement schematic across a tiered vertical Autoclave.",
+            "Staggered (non-aligned) thermocouple (TC) and Biological Indicator (BI) placement schematic across a tiered vertical Autoclave.",
         },
         {
           id: "oven",
@@ -436,7 +436,7 @@ export const STERILIZATION_CASE_STUDY: Record<
           title: "Oven (Dry Heat Sterilization & Depyrogenation)",
           contextLabel: "Context & Challenge",
           context:
-            "In sterile facilities, a single dry-heat oven often serves two distinct purposes—for ampoule loads requiring sterilization only, or full pyrogen (endotoxin) removal.",
+            "In sterile facilities, a single dry-heat oven often serves two distinct purposes: sterilizing container or ampoule loads, and depyrogenating them to remove pyrogens (endotoxins).",
           strategyLabel: "Configuration & Testing Strategy",
           points: [
             {
@@ -445,7 +445,7 @@ export const STERILIZATION_CASE_STUDY: Record<
             },
             {
               label: "Depyrogenation Mode (≥ 250 °C, 60 min)",
-              text: "Requires substantially higher temperatures and is verified using Endotoxin Indicator samples to prove pyrogen destruction.",
+              text: "Requires substantially higher temperatures and is verified using Endotoxin Indicator samples to demonstrate pyrogen reduction.",
             },
             {
               label: "Testing Sequence",
@@ -466,7 +466,7 @@ export const STERILIZATION_CASE_STUDY: Record<
           points: [
             {
               label: "Process Flow",
-              text: "Ampoules pass through initial washing and enter the ~300 °C heating tunnel directly for roughly 10 minutes of heat exposure before entering the cooling zone and aseptic area.",
+              text: "Ampoules pass through initial washing and enter the ~300 °C heating tunnel directly for approximately 10 minutes of heat exposure before entering the cooling zone and aseptic area.",
             },
             {
               label: "Qualification Focus",
@@ -495,7 +495,7 @@ export const STERILIZATION_CASE_STUDY: Record<
         {
           title: "Aseptic Operational Readiness",
           description:
-            "Ensures sterilization and depyrogenation equipment reliability prior to routine production and Media Fill simulations.",
+            "Verifies sterilization and depyrogenation equipment reliability prior to routine production and Media Fill simulations.",
         },
       ],
     },

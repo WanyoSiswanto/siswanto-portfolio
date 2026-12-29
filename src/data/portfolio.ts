@@ -16,7 +16,7 @@ export const PROFILE = {
   cvPath: "/cv-siswanto.pdf",
   portraitPath: "/images/siswanto-hero.png",
   portraitAlt:
-    "Siswanto — Validation & Qualification Specialist dengan pengalaman 12+ tahun di industri manufaktur farmasi GMP",
+    "Siswanto, Validation & Qualification Specialist dengan pengalaman 12+ tahun di industri manufaktur farmasi GMP",
   experienceYears: "12+ tahun",
 } as const;
 
@@ -88,7 +88,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Aplikasi web (CQ Enterprise) yang dirancang secara mandiri untuk memantau jadwal kalibrasi instrumen, kualifikasi peralatan & sarana penunjang, serta validasi secara terpusat. Dilengkapi ringkasan KPI, Master Data, Program Tahunan, dan Realisasi Eksekusi dengan mengacu pada prinsip 21 CFR Part 11 dan GAMP 5.",
     highlights: [
-      "Tiga modul terintegrasi — Kalibrasi, Kualifikasi (IQ/OQ/PQ), dan Validasi — masing-masing dilengkapi Dashboard, Master Data, Program Tahunan, dan Realisasi Eksekusi.",
+      "Tiga modul terintegrasi (Kalibrasi, Kualifikasi IQ/OQ/PQ, dan Validasi) yang masing-masing dilengkapi Dashboard, Master Data, Program Tahunan, dan Realisasi Eksekusi.",
       "Pemantauan progres bulanan, tingkat kepatuhan (Compliance Rate), serta penandaan otomatis jadwal Due Soon, In Progress, hingga Overdue.",
       "Penerapan prinsip integritas data 21 CFR Part 11 & pendekatan GAMP 5: kontrol akses berbasis peran (termasuk Mode Tamu Read-Only), audit trail, dan struktur basis data SQL.",
     ],
@@ -449,7 +449,7 @@ export const EDUCATION_AND_READINESS = {
     {
       label: "Bahasa",
       value:
-        "Bahasa Indonesia (Native) · Bahasa Inggris (Pasif — membaca dokumen teknis, SOP, protokol & regulasi)",
+        "Bahasa Indonesia (Native) · Bahasa Inggris (Pasif: membaca dokumen teknis, SOP, protokol, dan regulasi)",
     },
     {
       label: "Mobilitas & Kesiapan",

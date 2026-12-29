@@ -101,10 +101,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title =
-      lang === "en"
-        ? "Siswanto — Validation & Qualification Specialist"
-        : "Siswanto — Validation & Qualification Specialist";
+    const path = window.location.pathname;
+    if (path === "/" || path === "") {
+      document.title = "Siswanto | Validation & Qualification Specialist";
+    } else if (path.startsWith("/proyek/validasi-sterilisasi-depirogenasi")) {
+      document.title =
+        lang === "en"
+          ? "Case Study: Thermal Sterilization & Depyrogenation Validation | Siswanto"
+          : "Studi Kasus: Validasi Proses Sterilisasi Termal & Depirogenasi | Siswanto";
+    }
   }, [lang]);
 
   return (

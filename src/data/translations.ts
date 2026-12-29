@@ -222,7 +222,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       cvDownloadName: "CV-Siswanto-Validation-ID.pdf",
       portraitPath: "/images/siswanto-hero.png",
       portraitAlt:
-        "Siswanto — Validation & Qualification Specialist dengan pengalaman 12+ tahun di industri manufaktur farmasi GMP",
+        "Siswanto, Validation & Qualification Specialist dengan pengalaman 12+ tahun di industri manufaktur farmasi GMP",
       experienceYears: "12+ tahun",
     },
     navItems: [
@@ -233,7 +233,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       { id: "kontak", label: "KONTAK", href: "#kontak" },
     ],
     nav: {
-      homeAria: "Siswanto — Beranda",
+      homeAria: "Beranda Siswanto",
       mainNavAria: "Navigasi utama",
       contactCta: "Hubungi Saya",
       downloadCv: "Unduh CV PDF (ID)",
@@ -249,7 +249,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       bioPart1: "Validation & Qualification Specialist dengan ",
       bioHighlight: "12+ tahun pengalaman CPOB/GMP",
       bioPart2:
-        " — mencakup IQ/OQ/PQ, validasi sterilisasi & Media Fill, HVAC cleanroom, kalibrasi, CSV, serta pengolahan data SQL.",
+        ", mencakup IQ/OQ/PQ, validasi sterilisasi dan Media Fill, HVAC cleanroom, kalibrasi, CSV, serta pengolahan data SQL.",
       primaryCta: "Lihat Portofolio",
       secondaryCta: "Unduh CV (ID)",
       scrollCue: "Scroll Down",
@@ -290,7 +290,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
         id: "validasi-sterilisasi-depirogenasi",
         title: "Validasi Proses Sterilisasi Termal & Depirogenasi",
         subtitle:
-          "Autoclave (Moist Heat) · Dry Heat Oven · Depirogenation Tunnel (Inline)",
+          "Autoclave (Moist Heat) · Dry Heat Oven · Depyrogenation Tunnel (Inline)",
         categoryKey: "sterilization",
         categoryLabel: "Sterilisasi & Lab",
         period: "Studi Kasus 01",
@@ -298,7 +298,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
         visualType: "sterilization",
         caseStudyHref: "/proyek/validasi-sterilisasi-depirogenasi",
         summary:
-          "Perancangan protokol Kualifikasi Kinerja (PQ), pemetaan termal (empty & loaded chamber), hingga verifikasi penetrasi panas, Biological Indicator (BI), dan endotoksin pada Autoclave, Dry Heat Oven, dan Depirogenation Tunnel.",
+          "Mencakup perancangan protokol Kualifikasi Kinerja (PQ), pemetaan termal ruang kosong dan bermuatan, uji penetrasi panas, serta verifikasi Biological Indicator (BI) dan endotoksin pada Autoclave, Dry Heat Oven, dan Depyrogenation Tunnel.",
         highlights: [
           "Pemetaan kebutuhan pengguna (User Load Mapping) dan pemisahan siklus worst-case load.",
           "Pemetaan distribusi suhu ruang kosong (staggered TC) hingga bermuatan dan uji penetrasi panas.",
@@ -349,9 +349,9 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
     about: {
       eyebrow: "TENTANG SAYA",
       heading:
-        "Dua belas tahun menjaga kepatuhan CPOB/GMP — memadukan ketelitian validasi farmasi dengan rekayasa data SQL & sistem.",
+        "Dua belas tahun menjaga kepatuhan CPOB/GMP, memadukan ketelitian validasi farmasi dengan pengolahan data SQL dan sistem informasi.",
       paragraph1: {
-        beforeSmk: "Memulai perjalanan dari latar belakang Analis Kimia di ",
+        beforeSmk: "Berawal dari latar belakang Analis Kimia di ",
         smk: "SMK Chemica Bandung",
         afterSmk:
           ", saya telah berkarya lebih dari 12 tahun di industri manufaktur farmasi GMP melalui peran di ",
@@ -364,7 +364,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       },
       paragraph2: {
         beforeUnikom:
-          "Untuk menjawab kebutuhan digitalisasi mutu farmasi modern, saya menyelesaikan pendidikan ",
+          "Untuk mendukung pengelolaan data mutu farmasi yang lebih terstruktur, saya menyelesaikan pendidikan ",
         unikom:
           "S1 Teknik Informatika di Universitas Komputer Indonesia (UNIKOM)",
         afterUnikom: " pada November 2025 serta pelatihan ",
@@ -431,7 +431,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
         {
           label: "Bahasa",
           value:
-            "Bahasa Indonesia (Native) · Bahasa Inggris (Pasif — membaca dokumen teknis, SOP, protokol & regulasi)",
+            "Bahasa Indonesia (Native) · Bahasa Inggris (Pasif: membaca dokumen teknis, SOP, protokol, dan regulasi)",
         },
         {
           label: "Mobilitas & Kesiapan",
@@ -469,7 +469,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           role: "Qualification Staff",
           period: "Mei 2019 – November 2025",
           summary:
-            "Bertanggung jawab penuh atas kualifikasi peralatan produksi, instrumen laboratorium, sarana penunjang, Process Validation, CSV, serta kalibrasi dan investigasi deviasi selama 6,5 tahun.",
+            "Menangani kualifikasi peralatan produksi, instrumen laboratorium, sarana penunjang, Process Validation, CSV, kalibrasi, serta investigasi deviasi selama 6,5 tahun.",
           responsibilities: [
             "Melaksanakan kualifikasi IQ/OQ/PQ peralatan produksi (Capsule Filling, Tablet Press, Blister, Stripping), peralatan lab (Climatic Chamber, Incubator, Dissolution Tester, Particle Counter), dan sarana penunjang sesuai GMP.",
             "Mendukung Process Validation dan Computer System Validation (CSV), serta menyusun dan meninjau protokol, laporan pengujian, dan dokumentasi kalibrasi.",
@@ -580,7 +580,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           items: [
             "Computer System Validation (CSV) berbasis pemahaman prinsip 21 CFR Part 11 dan pendekatan berbasis risiko GAMP 5.",
             "Pengolahan data pengukuran, pembersihan data (data cleaning), dan evaluasi tren validasi & kalibrasi menggunakan SQL, Python, dan Microsoft Excel.",
-            "Perancangan aplikasi web monitoring jadwal kualifikasi, kalibrasi, dan validasi (inisiatif pribadi) serta berbagi seri edukasi teknis di LinkedIn.",
+            "Perancangan aplikasi web pemantauan jadwal kualifikasi, kalibrasi, dan validasi sebagai inisiatif pribadi berbasis prinsip 21 CFR Part 11 dan GAMP 5 (tanpa klaim lulus audit regulasi), serta berbagi seri edukasi teknis di LinkedIn.",
           ],
           tools: [
             "SQL",
@@ -630,7 +630,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       cvDownloadName: "CV-Siswanto-Validation-EN.pdf",
       portraitPath: "/images/siswanto-hero.png",
       portraitAlt:
-        "Siswanto — Validation & Qualification Specialist with 12+ years of GMP pharmaceutical manufacturing experience",
+        "Siswanto, Validation & Qualification Specialist with 12+ years of GMP pharmaceutical manufacturing experience",
       experienceYears: "12+ years",
     },
     navItems: [
@@ -641,7 +641,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       { id: "kontak", label: "CONTACT", href: "#kontak" },
     ],
     nav: {
-      homeAria: "Siswanto — Home",
+      homeAria: "Siswanto Home",
       mainNavAria: "Main navigation",
       contactCta: "Contact Me",
       downloadCv: "Download CV PDF (EN)",
@@ -657,7 +657,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       bioPart1: "Validation & Qualification Specialist with ",
       bioHighlight: "12+ years of GMP manufacturing experience",
       bioPart2:
-        " — covering IQ/OQ/PQ, sterilization validation & Media Fill, HVAC cleanrooms, calibration, CSV, and SQL data processing.",
+        ", covering IQ/OQ/PQ, sterilization validation and Media Fill, HVAC cleanrooms, calibration, CSV, and SQL data processing.",
       primaryCta: "View Portfolio",
       secondaryCta: "Download CV (EN)",
       scrollCue: "Scroll Down",
@@ -706,7 +706,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
         visualType: "sterilization",
         caseStudyHref: "/proyek/validasi-sterilisasi-depirogenasi",
         summary:
-          "Designing Performance Qualification (PQ) protocols, thermal mapping (empty & loaded chamber), through heat penetration verification, Biological Indicators (BI), and endotoxin challenges across Autoclaves, Dry Heat Ovens, and Depyrogenation Tunnels.",
+          "Covers Performance Qualification (PQ) protocol design, empty- and loaded-chamber thermal mapping, heat penetration verification, Biological Indicator (BI) evaluation, and endotoxin challenges across Autoclaves, Dry Heat Ovens, and Depyrogenation Tunnels.",
         highlights: [
           "User Load Mapping and cycle segregation based on real worst-case production loads.",
           "Empty-chamber (staggered TC) to loaded-chamber distribution mapping and heat penetration studies.",
@@ -757,7 +757,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
     about: {
       eyebrow: "ABOUT ME",
       heading:
-        "Twelve years upholding GMP compliance — combining pharmaceutical validation rigor with SQL & systems engineering.",
+        "Twelve years upholding GMP compliance, combining pharmaceutical validation rigor with SQL data processing and informatics.",
       paragraph1: {
         beforeSmk:
           "Starting from a Chemical Analyst vocational foundation at ",
@@ -773,7 +773,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       },
       paragraph2: {
         beforeUnikom:
-          "To bridge modern pharmaceutical quality digitalization, I completed my ",
+          "To support more structured pharmaceutical quality data management, I completed my ",
         unikom:
           "Bachelor of Informatics Engineering (S1) at Universitas Komputer Indonesia (UNIKOM)",
         afterUnikom: " in November 2025 alongside the ",
@@ -840,7 +840,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
         {
           label: "Languages",
           value:
-            "Indonesian (Native) · English (Passive — reading & understanding technical documents, SOPs, protocols & guidelines)",
+            "Indonesian (Native) · English (Passive: reading and understanding technical documents, SOPs, protocols, and guidelines)",
         },
         {
           label: "Mobility & Readiness",
@@ -878,7 +878,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           role: "Qualification Staff",
           period: "May 2019 – November 2025",
           summary:
-            "Led qualification of production equipment, laboratory instruments, and pharmaceutical utilities alongside Process Validation, CSV, calibration, and deviation investigations for 6.5 years.",
+            "Executed and coordinated qualification of production equipment, laboratory instruments, and pharmaceutical utilities alongside Process Validation, CSV, calibration, and deviation investigations over 6.5 years.",
           responsibilities: [
             "Executed IQ/OQ/PQ qualification for production equipment (Capsule Filling, Tablet Press, Blister, Stripping), lab instruments (Climatic Chamber, Incubator, Dissolution Tester, Particle Counter), and utilities per GMP standards.",
             "Supported Process Validation and Computer System Validation (CSV), and prepared/reviewed testing protocols, qualification reports, and calibration documentation.",
@@ -989,7 +989,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           items: [
             "Computer System Validation (CSV) grounded in 21 CFR Part 11 data integrity principles and GAMP 5 risk-based methodology.",
             "Measurement data processing, data cleaning, and validation/calibration trend evaluation using SQL, Python, and Microsoft Excel.",
-            "Personal web application development for monitoring qualification, calibration, and validation schedules, plus technical knowledge sharing on LinkedIn.",
+            "Personal web application for tracking qualification, calibration, and validation schedules built around 21 CFR Part 11 and GAMP 5 principles (personal initiative, without claiming regulatory audit approval), alongside technical knowledge sharing on LinkedIn.",
           ],
           tools: [
             "SQL",
