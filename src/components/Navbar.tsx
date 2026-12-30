@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowRight, FileDown, Globe, Menu, X } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 import { useLanguage, type Language } from "@/context/LanguageContext";
 import { PORTFOLIO_COPY } from "@/data/translations";
 
@@ -99,13 +100,13 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#181D24]/[0.07] bg-[#F5F3EF]/85 backdrop-blur-md">
       <div className="editorial-container flex h-[72px] items-center justify-between gap-4">
-        {/* Left: Editorial Monogram */}
+        {/* Left: Personal Branding Logo */}
         <a
           href="#beranda"
           aria-label={copy.nav.homeAria}
-          className="font-editorial text-[26px] font-bold leading-none tracking-tight text-[#181D24] transition-opacity hover:opacity-80"
+          className="inline-flex items-center transition-transform duration-200 hover:scale-[1.03] hover:opacity-90"
         >
-          S<span className="text-[#666ED4]">.</span>
+          <BrandLogo size={38} priority />
         </a>
 
         {/* Center: Desktop Uppercase Tracked Navigation */}

@@ -10,6 +10,7 @@ import {
   Mail,
   MapPin,
 } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 import { useLanguage } from "@/context/LanguageContext";
 import { PORTFOLIO_COPY } from "@/data/translations";
 
@@ -183,9 +184,7 @@ export default function Footer() {
         {/* Minimal Footer Bottom Bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#181D24]/[0.08] pt-6 text-xs text-[#747B8A] sm:flex-row">
           <div className="flex items-center gap-3">
-            <span className="font-editorial text-lg font-bold text-[#181D24]">
-              S<span className="text-[#666ED4]">.</span>
-            </span>
+            <BrandLogo size={28} />
             <span>
               © {new Date().getFullYear()} {profile.name} · {profile.title}
             </span>

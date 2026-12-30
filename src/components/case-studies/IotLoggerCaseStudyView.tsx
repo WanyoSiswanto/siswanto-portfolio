@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -37,13 +38,26 @@ export default function IotLoggerCaseStudyView() {
       {/* Sticky Minimal Case Study Header */}
       <header className="sticky top-0 z-40 border-b border-[#181D24]/[0.07] bg-[#F5F3EF]/92 backdrop-blur-md">
         <div className="editorial-container flex h-[72px] items-center justify-between gap-3">
-          <Link
-            href="/#proyek"
-            className="inline-flex items-center gap-2 rounded-full border border-[#181D24]/12 bg-white px-3.5 py-2 text-xs font-medium text-[#181D24] transition-colors hover:border-[#4F56B8]/40 hover:text-[#4F56B8]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.9} />
-            <span>{study.backToPortfolio}</span>
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/"
+              aria-label={nav.homeAria}
+              className="inline-flex items-center transition-transform duration-200 hover:scale-[1.03] hover:opacity-90"
+            >
+              <BrandLogo size={36} priority />
+            </Link>
+            <span
+              aria-hidden="true"
+              className="hidden h-5 w-px bg-[#181D24]/15 sm:inline-block"
+            />
+            <Link
+              href="/#proyek"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#4E5563] transition-colors hover:text-[#181D24]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.85} />
+              <span>{study.backToPortfolio}</span>
+            </Link>
+          </div>
 
           <div className="flex items-center gap-2 sm:gap-2.5">
             <div

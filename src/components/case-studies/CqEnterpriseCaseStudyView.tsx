@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
@@ -96,9 +97,9 @@ export default function CqEnterpriseCaseStudyView() {
             <Link
               href="/"
               aria-label={siteCopy.nav.homeAria}
-              className="font-editorial text-[26px] font-bold leading-none tracking-tight text-[#181D24] transition-opacity hover:opacity-80"
+              className="inline-flex items-center transition-transform duration-200 hover:scale-[1.03] hover:opacity-90"
             >
-              S<span className="text-[#666ED4]">.</span>
+              <BrandLogo size={36} priority />
             </Link>
             <span
               aria-hidden="true"
