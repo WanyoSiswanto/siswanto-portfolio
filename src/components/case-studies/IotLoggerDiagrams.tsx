@@ -8,7 +8,7 @@ interface DiagramProps {
 
 /**
  * Diagram 4A: System Architecture Block Diagram
- * PT100 Sensor -> ESP32 (Arduino Code + Wi-Fi / Battery) -> Cloud DB (Supabase/Neon/Firebase) -> Monitoring Dashboard
+ * DS18B20 Sensor -> ESP32 (Arduino Code + Wi-Fi / Battery) -> Cloud DB (Supabase/Neon/Firebase) -> Monitoring Dashboard
  */
 export function IotArchitectureDiagram({ lang }: DiagramProps) {
   const isEn = lang === "en";
@@ -18,8 +18,8 @@ export function IotArchitectureDiagram({ lang }: DiagramProps) {
       x: 16,
       w: 112,
       code: "01",
-      title: "PT100 Sensor",
-      sub1: isEn ? "Industrial RTD" : "Sensor Suhu",
+      title: "DS18B20",
+      sub1: isEn ? "Digital 1-Wire" : "Sensor Digital",
       sub2: isEn ? "Periodic Read" : "Baca Periodik",
       fill: "#F0FDFA",
       stroke: "#0F766E",
@@ -65,7 +65,7 @@ export function IotArchitectureDiagram({ lang }: DiagramProps) {
             : "DIAGRAM 01 · BLOK ARSITEKTUR SISTEM"}
         </span>
         <span className="font-mono text-[10.5px] font-medium text-[#5B6270]">
-          PT100 · ESP32 · Cloud · Web
+          DS18B20 · ESP32 · Cloud · Web
         </span>
       </div>
 
@@ -75,8 +75,8 @@ export function IotArchitectureDiagram({ lang }: DiagramProps) {
           role="img"
           aria-label={
             isEn
-              ? "IoT temperature data logger architecture diagram from PT100 sensor through ESP32 with Wi-Fi and battery support to Cloud Database and Web Monitoring Dashboard"
-              : "Diagram arsitektur IoT data logger suhu dari sensor PT100 melalui ESP32 dengan Wi-Fi dan baterai menuju Cloud Database dan Web Monitoring Dashboard"
+              ? "IoT temperature data logger architecture diagram from DS18B20 sensor through ESP32 with Wi-Fi and battery support to Cloud Database and Web Monitoring Dashboard"
+              : "Diagram arsitektur IoT data logger suhu dari sensor DS18B20 melalui ESP32 dengan Wi-Fi dan baterai menuju Cloud Database dan Web Monitoring Dashboard"
           }
           className="h-auto w-full"
         >
@@ -162,7 +162,7 @@ export function IotArchitectureDiagram({ lang }: DiagramProps) {
             fontSize="8"
             fontFamily="var(--font-mono), monospace"
           >
-            SPI / ADC
+            1-Wire
           </text>
           <text
             x="280"
@@ -264,8 +264,8 @@ export function IotPrototypeDashboardDiagram({ lang }: DiagramProps) {
           role="img"
           aria-label={
             isEn
-              ? "Hardware prototype wiring overview of PT100 probe connected to ESP32 paired with a simulated warehouse temperature monitoring trend between 20 and 25 degrees Celsius"
-              : "Gambaran rangkaian prototipe probe PT100 terhubung ke ESP32 disertai simulasi grafik pemantauan suhu gudang pada rentang 20 hingga 25 derajat Celsius"
+              ? "Hardware prototype wiring overview of DS18B20 probe connected to ESP32 paired with a simulated warehouse temperature monitoring trend between 20 and 25 degrees Celsius"
+              : "Gambaran rangkaian prototipe probe DS18B20 terhubung ke ESP32 disertai simulasi grafik pemantauan suhu gudang pada rentang 20 hingga 25 derajat Celsius"
           }
           className="h-auto w-full"
         >
@@ -291,7 +291,7 @@ export function IotPrototypeDashboardDiagram({ lang }: DiagramProps) {
             {isEn ? "HARDWARE NODE" : "NODE PERANGKAT KERAS"}
           </text>
 
-          {/* PT100 Probe Box */}
+          {/* DS18B20 Probe Box */}
           <rect
             x="30"
             y="46"
@@ -310,7 +310,7 @@ export function IotPrototypeDashboardDiagram({ lang }: DiagramProps) {
             fontSize="10.2"
             fontWeight="700"
           >
-            PT100 RTD Probe
+            DS18B20 Digital Probe
           </text>
           <text
             x="112"
@@ -320,7 +320,7 @@ export function IotPrototypeDashboardDiagram({ lang }: DiagramProps) {
             fontSize="8.5"
             fontFamily="var(--font-mono), monospace"
           >
-            {isEn ? "Stainless Probe -> RTD Amp" : "Probe Stainless -> Modul RTD"}
+            {isEn ? "1-Wire Bus · 4.7k Pull-Up" : "Bus 1-Wire · Pull-Up 4,7k"}
           </text>
 
           {/* Connector line */}

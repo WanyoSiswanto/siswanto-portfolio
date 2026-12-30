@@ -78,7 +78,7 @@ export const IOT_DATA_LOGGER_STUDY: Record<Language, IotDataLoggerStudyCopy> = {
     kicker: "Karya & Prototipe • IoT, Informatics & Pharmaceutical Utility",
     title: "Prototipe IoT Data Logger Suhu Gudang",
     subtitle:
-      "Perancangan sistem pemantau suhu berbasis mikrokontroler ESP32 dan sensor PT100 yang terintegrasi ke database cloud untuk menekan biaya pengadaan serta memudahkan monitoring real-time.",
+      "Perancangan sistem pemantau suhu berbasis mikrokontroler ESP32 dan sensor DS18B20 yang terintegrasi ke database cloud untuk menekan biaya pengadaan serta memudahkan monitoring real-time.",
     metadata: {
       statusLabel: "Status",
       statusValue: "Prototipe Fungsional (Proof of Concept Berhasil)",
@@ -87,7 +87,7 @@ export const IOT_DATA_LOGGER_STUDY: Record<Language, IotDataLoggerStudyCopy> = {
         "Perancang Arsitektur Hardware-Software & Pemrogram (Arduino IDE)",
       componentsLabel: "Komponen Utama",
       componentsValue:
-        "ESP32 • Sensor PT100 • Wi-Fi • Cloud Database (Supabase / Neon / Firebase) • Web Dashboard",
+        "ESP32 • Sensor DS18B20 • Wi-Fi • Cloud Database (Supabase / Neon / Firebase) • Web Dashboard",
     },
     executiveSummaryLabel: "Ringkasan Eksekutif",
     executiveSummary:
@@ -96,7 +96,7 @@ export const IOT_DATA_LOGGER_STUDY: Record<Language, IotDataLoggerStudyCopy> = {
       // TODO: isi metrik aman jika diperlukan
       label: "Dampak Utama (Key Outcomes)",
       items: [
-        "Membuktikan kelayakan teknis (Proof of Concept) pemantauan suhu gudang berbasis ESP32 dan sensor PT100 yang terkoneksi ke cloud database secara real-time.",
+        "Membuktikan kelayakan teknis (Proof of Concept) pemantauan suhu gudang berbasis ESP32 dan sensor DS18B20 yang terkoneksi ke cloud database secara real-time.",
         "Menawarkan arsitektur modular dan hemat biaya dengan dukungan catu daya listrik maupun baterai untuk fleksibilitas penempatan titik ukur.",
         "Memetakan secara realistis prasyarat kesiapan GxP (kalibrasi tertelusur, local buffering ALCOA+, alarm excursion, dan kualifikasi) sebelum adopsi resmi di fasilitas farmasi.",
       ],
@@ -110,9 +110,9 @@ export const IOT_DATA_LOGGER_STUDY: Record<Language, IotDataLoggerStudyCopy> = {
         {
           number: "01",
           tag: "Akuisisi Data",
-          title: "Sensor PT100",
+          title: "Sensor DS18B20",
           description:
-            "Sensor suhu industri PT100 membaca kondisi suhu lingkungan secara periodik sesuai interval waktu yang dikonfigurasi.",
+            "Sensor suhu digital DS18B20 (protokol 1-Wire) membaca kondisi suhu lingkungan secara periodik sesuai interval waktu yang dikonfigurasi.",
         },
         {
           number: "02",
@@ -169,7 +169,7 @@ export const IOT_DATA_LOGGER_STUDY: Record<Language, IotDataLoggerStudyCopy> = {
         {
           title: "Kalibrasi Sensor Tertelusur (Traceable Calibration)",
           description:
-            "Setiap probe PT100 dan modul konverter wajib dikalibrasi terhadap standar tertelusur pada rentang suhu penyimpanan gudang.",
+            "Setiap probe sensor DS18B20 wajib dikalibrasi terhadap standar tertelusur pada rentang suhu penyimpanan gudang untuk memastikan akurasi pembacaan.",
         },
         {
           title: "Penyimpanan Lokal (Local Buffering / ALCOA+)",
@@ -192,13 +192,13 @@ export const IOT_DATA_LOGGER_STUDY: Record<Language, IotDataLoggerStudyCopy> = {
       eyebrow: "DOKUMENTASI & DIAGRAM PROTOTIPE",
       title: "Blok Arsitektur & Ilustrasi Telemetri Prototipe",
       subtitle:
-        "Visualisasi alur perangkat keras hingga cloud serta gambaran rangkaian ESP32-PT100 dan profil grafik suhu gudang hasil perekaman.",
+        "Visualisasi alur perangkat keras hingga cloud serta gambaran rangkaian ESP32-DS18B20 dan profil grafik suhu gudang hasil perekaman.",
       diagram1Title: "Diagram Blok Arsitektur Sistem",
       diagram1Caption:
-        "Alur terpadu dari sensor industri PT100, pemrosesan ESP32 (kode Arduino IDE dengan Wi-Fi dan opsi baterai), penyimpanan Cloud Database (Supabase, Neon, atau Firebase), hingga Monitoring Dashboard.",
+        "Alur terpadu dari sensor industri DS18B20, pemrosesan ESP32 (kode Arduino IDE dengan Wi-Fi dan opsi baterai), penyimpanan Cloud Database (Supabase, Neon, atau Firebase), hingga Monitoring Dashboard.",
       diagram2Title: "Skema Rangkaian Prototipe & Simulasi Grafik Suhu",
       diagram2Caption:
-        "Representasi susunan rangkaian ESP32 + modul PT100 beserta tampilan contoh kurva perekaman suhu gudang terhadap batas operasional 20 sampai 25 °C (siap dilengkapi foto rangkaian fisik atau tangkapan Wokwi).",
+        "Representasi susunan rangkaian ESP32 + modul DS18B20 beserta tampilan contoh kurva perekaman suhu gudang terhadap batas operasional 20 sampai 25 °C (siap dilengkapi foto rangkaian fisik atau tangkapan Wokwi).",
     },
     footerNav: {
       eyebrow: "EKSPLORASI PORTOFOLIO",
@@ -213,7 +213,7 @@ export const IOT_DATA_LOGGER_STUDY: Record<Language, IotDataLoggerStudyCopy> = {
     kicker: "Prototype & Engineering • IoT, Informatics & Pharmaceutical Utility",
     title: "Warehouse Temperature IoT Data Logger Prototype",
     subtitle:
-      "Designing a temperature monitoring system built on ESP32 microcontrollers and industrial PT100 sensors integrated with cloud databases to lower procurement cost and enable real-time visibility.",
+      "Designing a temperature monitoring system built on ESP32 microcontrollers and industrial DS18B20 sensors integrated with cloud databases to lower procurement cost and enable real-time visibility.",
     metadata: {
       statusLabel: "Status",
       statusValue: "Functional Prototype (Verified Proof of Concept)",
@@ -222,7 +222,7 @@ export const IOT_DATA_LOGGER_STUDY: Record<Language, IotDataLoggerStudyCopy> = {
         "Hardware-Software Architect & Firmware Programmer (Arduino IDE)",
       componentsLabel: "Core Stack",
       componentsValue:
-        "ESP32 • PT100 Sensor • Wi-Fi • Cloud Database (Supabase / Neon / Firebase) • Web Dashboard",
+        "ESP32 • DS18B20 Sensor • Wi-Fi • Cloud Database (Supabase / Neon / Firebase) • Web Dashboard",
     },
     executiveSummaryLabel: "Executive Summary",
     executiveSummary:
@@ -231,7 +231,7 @@ export const IOT_DATA_LOGGER_STUDY: Record<Language, IotDataLoggerStudyCopy> = {
       // TODO: isi metrik aman jika diperlukan
       label: "Key Outcomes",
       items: [
-        "Validated a functional Proof of Concept for real-time warehouse temperature acquisition and cloud logging using ESP32 and industrial PT100 sensors.",
+        "Validated a functional Proof of Concept for real-time warehouse temperature acquisition and cloud logging using ESP32 and industrial DS18B20 sensors.",
         "Established a modular, budget-friendly architecture supporting AC mains or portable battery power for flexible multi-point deployment.",
         "Defined realistic GxP readiness prerequisites (traceable calibration, ALCOA+ local buffering, excursion alerts, and qualification) required before regulated pharmaceutical adoption.",
       ],
@@ -245,9 +245,9 @@ export const IOT_DATA_LOGGER_STUDY: Record<Language, IotDataLoggerStudyCopy> = {
         {
           number: "01",
           tag: "Data Acquisition",
-          title: "PT100 Sensor",
+          title: "DS18B20 Sensor",
           description:
-            "An industrial PT100 temperature probe reads ambient storage conditions periodically at configurable sampling intervals.",
+            "An industrial DS18B20 temperature probe reads ambient storage conditions periodically at configurable sampling intervals.",
         },
         {
           number: "02",
@@ -304,7 +304,7 @@ export const IOT_DATA_LOGGER_STUDY: Record<Language, IotDataLoggerStudyCopy> = {
         {
           title: "Traceable Sensor Calibration",
           description:
-            "Each PT100 probe and signal converter must be calibrated against traceable reference standards across the target storage temperature range.",
+            "Each DS18B20 digital temperature probe must be calibrated against traceable reference standards across the target storage temperature range.",
         },
         {
           title: "Local Buffering (ALCOA+ Data Integrity)",
@@ -327,13 +327,13 @@ export const IOT_DATA_LOGGER_STUDY: Record<Language, IotDataLoggerStudyCopy> = {
       eyebrow: "PROTOTYPE DOCUMENTATION & DIAGRAMS",
       title: "System Block Architecture & Telemetry Visuals",
       subtitle:
-        "Technical block diagram from hardware to cloud alongside the ESP32-PT100 wiring layout and simulated warehouse temperature logging curve.",
+        "Technical block diagram from hardware to cloud alongside the ESP32-DS18B20 wiring layout and simulated warehouse temperature logging curve.",
       diagram1Title: "System Architecture Block Diagram",
       diagram1Caption:
-        "End-to-end flow connecting the industrial PT100 sensor, ESP32 processing (Arduino firmware with Wi-Fi and battery support), Cloud Database (Supabase, Neon, or Firebase), and Web Monitoring Dashboard.",
+        "End-to-end flow connecting the industrial DS18B20 sensor, ESP32 processing (Arduino firmware with Wi-Fi and battery support), Cloud Database (Supabase, Neon, or Firebase), and Web Monitoring Dashboard.",
       diagram2Title: "Prototype Circuit Schematic & Temperature Curve Simulation",
       diagram2Caption:
-        "Technical overview of the ESP32 + PT100 interface paired with an example warehouse temperature monitoring profile against a 20 to 25 °C operating band (ready to pair with bench photos or Wokwi captures).",
+        "Technical overview of the ESP32 + DS18B20 interface paired with an example warehouse temperature monitoring profile against a 20 to 25 °C operating band (ready to pair with bench photos or Wokwi captures).",
     },
     footerNav: {
       eyebrow: "EXPLORE PORTFOLIO",

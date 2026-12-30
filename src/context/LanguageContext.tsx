@@ -142,8 +142,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } else if (path.startsWith("/proyek/iot-data-logger-suhu-gudang")) {
       document.title =
         lang === "en"
-          ? "Warehouse Temperature IoT Data Logger Prototype (ESP32, PT100 & Cloud) | Siswanto"
-          : "Prototipe IoT Data Logger Suhu Gudang (ESP32, PT100 & Cloud) | Siswanto";
+          ? "Warehouse Temperature IoT Data Logger Prototype (ESP32, DS18B20 & Cloud) | Siswanto"
+          : "Prototipe IoT Data Logger Suhu Gudang (ESP32, DS18B20 & Cloud) | Siswanto";
     }
   }, [lang]);
 

@@ -490,7 +490,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       },
       {
         id: "iot-data-logger-suhu-gudang",
-        title: "Prototipe IoT Data Logger Suhu Gudang (ESP32, PT100 & Cloud)",
+        title: "Prototipe IoT Data Logger Suhu Gudang (ESP32, DS18B20 & Cloud)",
         subtitle: "Karya & Prototipe · IoT, Informatics & Pharmaceutical Utility",
         categoryKey: "it-csv",
         categoryLabel: "IT & CSV",
@@ -500,12 +500,12 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
         published: true,
         caseStudyHref: "/proyek/iot-data-logger-suhu-gudang",
         summary:
-          "Perancangan sistem pemantau suhu gudang berbasis mikrokontroler ESP32 dan sensor PT100 yang terintegrasi ke database cloud untuk menekan biaya pengadaan serta memudahkan monitoring real-time.",
+          "Perancangan sistem pemantau suhu gudang berbasis mikrokontroler ESP32 dan sensor DS18B20 yang terintegrasi ke database cloud untuk menekan biaya pengadaan serta memudahkan monitoring real-time.",
         highlights: [
-          "Alur 4 tahap: akuisisi sensor PT100, pemrosesan ESP32 (Arduino IDE + Wi-Fi/Baterai), penyimpanan Cloud DB, dan Web Dashboard.",
+          "Alur 4 tahap: akuisisi sensor DS18B20, pemrosesan ESP32 (Arduino IDE + Wi-Fi/Baterai), penyimpanan Cloud DB, dan Web Dashboard.",
           "Catatan kesiapan GxP/farmasi: kalibrasi sensor tertelusur, local buffering (ALCOA+), alarm excursion, dan dokumentasi kualifikasi.",
         ],
-        standards: ["ESP32", "PT100", "Cloud DB", "IoT", "GxP Readiness"],
+        standards: ["ESP32", "DS18B20", "Cloud DB", "IoT", "GxP Readiness"],
       },
     ],
     projectVisuals: {
@@ -541,8 +541,8 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       },
       "iot-logger": {
         ...SHARED_VISUAL_PATHS["iot-logger"],
-        alt: "Ilustrasi meja kerja editorial dengan laptop menampilkan grafik pemantauan suhu real-time di samping papan mikrokontroler ESP32 dan probe sensor PT100",
-        badge: "ESP32 · PT100 · Cloud",
+        alt: "Ilustrasi meja kerja editorial dengan laptop menampilkan grafik pemantauan suhu real-time di samping papan mikrokontroler ESP32 dan probe sensor DS18B20",
+        badge: "ESP32 · DS18B20 · Cloud",
       },
     },
     about: {
@@ -1120,7 +1120,7 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       },
       {
         id: "iot-data-logger-suhu-gudang",
-        title: "Warehouse Temperature IoT Data Logger Prototype (ESP32, PT100 & Cloud)",
+        title: "Warehouse Temperature IoT Data Logger Prototype (ESP32, DS18B20 & Cloud)",
         subtitle: "Prototype & Engineering · IoT, Informatics & Pharmaceutical Utility",
         categoryKey: "it-csv",
         categoryLabel: "IT & CSV",
@@ -1130,12 +1130,12 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
         published: true,
         caseStudyHref: "/proyek/iot-data-logger-suhu-gudang",
         summary:
-          "Designing a cost-efficient warehouse temperature monitoring system built on ESP32 microcontrollers, industrial PT100 sensors, and cloud databases for real-time visibility.",
+          "Designing a cost-efficient warehouse temperature monitoring system built on ESP32 microcontrollers, industrial DS18B20 sensors, and cloud databases for real-time visibility.",
         highlights: [
-          "4-stage pipeline: PT100 temperature acquisition, ESP32 processing (Arduino IDE + Wi-Fi/Battery), Cloud DB storage, and Web Dashboard.",
+          "4-stage pipeline: DS18B20 temperature acquisition, ESP32 processing (Arduino IDE + Wi-Fi/Battery), Cloud DB storage, and Web Dashboard.",
           "Validation Engineer GxP readiness roadmap: traceable calibration, local buffering (ALCOA+), automated excursion alerts, and qualification.",
         ],
-        standards: ["ESP32", "PT100", "Cloud DB", "IoT", "GxP Readiness"],
+        standards: ["ESP32", "DS18B20", "Cloud DB", "IoT", "GxP Readiness"],
       },
     ],
     projectVisuals: {
@@ -1171,8 +1171,8 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
       },
       "iot-logger": {
         ...SHARED_VISUAL_PATHS["iot-logger"],
-        alt: "Editorial workspace illustration with a laptop displaying real-time temperature monitoring curves beside an ESP32 microcontroller and industrial PT100 probe",
-        badge: "ESP32 · PT100 · Cloud",
+        alt: "Editorial workspace illustration with a laptop displaying real-time temperature monitoring curves beside an ESP32 microcontroller and industrial DS18B20 probe",
+        badge: "ESP32 · DS18B20 · Cloud",
       },
     },
     about: {
