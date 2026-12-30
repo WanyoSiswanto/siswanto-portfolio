@@ -47,7 +47,8 @@ export type ProjectVisualType =
   | "hvac"
   | "lifecycle"
   | "linkedin"
-  | "sql-analytics";
+  | "sql-analytics"
+  | "iot-logger";
 
 export interface GuestAccess {
   username: string;

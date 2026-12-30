@@ -225,6 +225,10 @@ const SHARED_VISUAL_PATHS: Record<
     src: "/images/thumb-sql-analytics.png",
     objectPosition: "object-center",
   },
+  "iot-logger": {
+    src: "/images/thumb-iot-logger.png",
+    objectPosition: "object-center",
+  },
 };
 
 export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
@@ -484,6 +488,25 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           note: "Akun tamu (Mode Read-Only) untuk meninjau modul aplikasi secara langsung.",
         },
       },
+      {
+        id: "iot-data-logger-suhu-gudang",
+        title: "Prototipe IoT Data Logger Suhu Gudang (ESP32, PT100 & Cloud)",
+        subtitle: "Karya & Prototipe · IoT, Informatics & Pharmaceutical Utility",
+        categoryKey: "it-csv",
+        categoryLabel: "IT & CSV",
+        period: "Studi Kasus 06",
+        organization: "Prototipe Fungsional · Proof of Concept",
+        visualType: "iot-logger",
+        published: true,
+        caseStudyHref: "/proyek/iot-data-logger-suhu-gudang",
+        summary:
+          "Perancangan sistem pemantau suhu gudang berbasis mikrokontroler ESP32 dan sensor PT100 yang terintegrasi ke database cloud untuk menekan biaya pengadaan serta memudahkan monitoring real-time.",
+        highlights: [
+          "Alur 4 tahap: akuisisi sensor PT100, pemrosesan ESP32 (Arduino IDE + Wi-Fi/Baterai), penyimpanan Cloud DB, dan Web Dashboard.",
+          "Catatan kesiapan GxP/farmasi: kalibrasi sensor tertelusur, local buffering (ALCOA+), alarm excursion, dan dokumentasi kualifikasi.",
+        ],
+        standards: ["ESP32", "PT100", "Cloud DB", "IoT", "GxP Readiness"],
+      },
     ],
     projectVisuals: {
       valtrack: {
@@ -515,6 +538,11 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
         ...SHARED_VISUAL_PATHS["sql-analytics"],
         alt: "Ilustrasi layar monitor menampilkan grafik tren suhu dan kepatuhan kalibrasi berbasis SQL dan Python bersama data logger laboratorium di meja kerja",
         badge: "SQL · Python · Excel",
+      },
+      "iot-logger": {
+        ...SHARED_VISUAL_PATHS["iot-logger"],
+        alt: "Ilustrasi meja kerja editorial dengan laptop menampilkan grafik pemantauan suhu real-time di samping papan mikrokontroler ESP32 dan probe sensor PT100",
+        badge: "ESP32 · PT100 · Cloud",
       },
     },
     about: {
@@ -1090,6 +1118,25 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
           note: "Guest account (Read-Only Mode) to explore Calibration, Qualification, and Validation modules directly.",
         },
       },
+      {
+        id: "iot-data-logger-suhu-gudang",
+        title: "Warehouse Temperature IoT Data Logger Prototype (ESP32, PT100 & Cloud)",
+        subtitle: "Prototype & Engineering · IoT, Informatics & Pharmaceutical Utility",
+        categoryKey: "it-csv",
+        categoryLabel: "IT & CSV",
+        period: "Case Study 06",
+        organization: "Functional Prototype · Proof of Concept",
+        visualType: "iot-logger",
+        published: true,
+        caseStudyHref: "/proyek/iot-data-logger-suhu-gudang",
+        summary:
+          "Designing a cost-efficient warehouse temperature monitoring system built on ESP32 microcontrollers, industrial PT100 sensors, and cloud databases for real-time visibility.",
+        highlights: [
+          "4-stage pipeline: PT100 temperature acquisition, ESP32 processing (Arduino IDE + Wi-Fi/Battery), Cloud DB storage, and Web Dashboard.",
+          "Validation Engineer GxP readiness roadmap: traceable calibration, local buffering (ALCOA+), automated excursion alerts, and qualification.",
+        ],
+        standards: ["ESP32", "PT100", "Cloud DB", "IoT", "GxP Readiness"],
+      },
     ],
     projectVisuals: {
       valtrack: {
@@ -1121,6 +1168,11 @@ export const PORTFOLIO_COPY: Record<Language, PortfolioCopy> = {
         ...SHARED_VISUAL_PATHS["sql-analytics"],
         alt: "Illustration of a studio monitor displaying SQL and Python temperature trend curves and calibration compliance charts next to a laboratory data logger",
         badge: "SQL · Python · Excel",
+      },
+      "iot-logger": {
+        ...SHARED_VISUAL_PATHS["iot-logger"],
+        alt: "Editorial workspace illustration with a laptop displaying real-time temperature monitoring curves beside an ESP32 microcontroller and industrial PT100 probe",
+        badge: "ESP32 · PT100 · Cloud",
       },
     },
     about: {
